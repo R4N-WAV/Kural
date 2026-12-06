@@ -1,8 +1,7 @@
 name: Build Kural (Windows x64 VST3)
 
 # Runs on every push, and manually: Actions tab -> "Build Kural (Windows x64 VST3)" -> "Run workflow".
-# Builds on main that pass every check are published as the "latest" GitHub release (marked as a
-# pre-release while Kural is in development).
+# A pushed version tag (vX.Y.Z) also publishes release vX.Y.Z (see the publish job).
 on:
   push:
   workflow_dispatch:
@@ -182,37 +181,46 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+  # Publishes an immutable GitHub release when a version tag (vX.Y.Z) is pushed, from any branch:
+  #   git tag v1.0.1 <commit> && git push origin v1.0.1
+  # The tag must equal project(Kural VERSION ...). Ordinary branch pushes still build and test, but publish nothing.
+  # The release carries r4n-manifest.json, which the R4N Launcher uses to install, verify and repair this build.
   publish:
     needs: [dsp-tests, windows-vst3]
-    if: github.ref == 'refs/heads/main'
+    if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     permissions:
       contents: write
     concurrency:
-      group: publish-latest
+      group: publish-${{ github.ref }}
     steps:
-      - name: Get the release files
+      - uses: actions/checkout@v4
+
+      - name: Get the Windows build
         uses: actions/download-artifact@v4
         with:
           name: release-windows
+          path: build-out
 
-      - name: Publish as the "latest" development build
+      - name: Get the editor snapshot (artwork)
+        uses: actions/download-artifact@v4
+        with:
+          name: editor-snapshots
+          path: build-out
+
+      - name: Publish (draft, verify the uploads, then publish)
         env:
           GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-        run: |
-          set -e
-          mv installer/Kural-Setup-Windows.exe .
-          ls -l Kural-Setup-Windows.exe Kural-VST3-Windows.zip
-          gh release delete latest --yes --cleanup-tag 2>/dev/null || true
-          notes=$(printf '%s\n' \
-            "Development build from commit ${{ github.sha }}. Passed the DSP tests, the robustness checks, pluginval (strictness 10) and an install/uninstall test on a clean Windows runner." \
-            "" \
-            "**What works in this build:** live pitch tracking of the incoming vocal with the pitch display, output level, bypass, state saving." \
-            "**Not in this build yet:** the harmony voices (see DEVELOPMENT_PLAN.md)." \
-            "" \
-            "- **Kural-Setup-Windows.exe** (VST3, 64-bit): run it and click through (Windows may show *Windows protected your PC*: click *More info* > *Run anyway*), then rescan plugins in your host." \
-            "- **Kural-VST3-Windows.zip**: portable; copy Kural.vst3 into C:\\Program Files\\Common Files\\VST3." \
-            "" \
-            "Guide: INSTALL.md (also inside the zip).")
-          gh release create latest Kural-Setup-Windows.exe Kural-VST3-Windows.zip --target "${{ github.sha }}" --title "Kural - development build" --notes "$notes" --prerelease
+          PRODUCT_ID: r4n.kural
+          DISPLAY_NAME: Kural
+          DESCRIPTION: "Vocal harmonizer: follows your vocal and sings up to four harmony voices in the key you choose."
+          CATEGORY: Effect
+          FAMILY: inno
+          UNINSTALL_KEY: "{5E2B9C71-4F0A-4D8E-9B3C-71A6D2E84F19}_is1"
+          BUNDLE_NAME: Kural.vst3
+          SETUP: build-out/installer/Kural-Setup-Windows.exe
+          ZIP: build-out/Kural-VST3-Windows.zip
+          ARTWORK: build-out/kural-editor-1x.png
+          VERSION_FILE: CMakeLists.txt
+          VERSION_REGEX: 'project\(Kural VERSION ([0-9][0-9A-Za-z.-]*)'
+        run: bash .github/r4n/publish.sh
