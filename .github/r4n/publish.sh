@@ -1,8 +1,13 @@
 #!/usr/bin/env bash
-# R4N release publisher (runs in GitHub Actions on a pushed tag vX.Y.Z, from any branch).
+# R4N release publisher (GitHub Actions, any branch). A release is requested in one of three ways:
+#   - push a tag vX.Y.Z                                  (git tag v1.0.1 && git push origin v1.0.1)
+#   - Actions > the build workflow > Run workflow, with "release" = 1.0.1   (RELEASE_VERSION)
+#   - commit .github/r4n/release.json {"version": "1.0.1"} on the branch to ship (works from the GitHub
+#     website too). This one is declarative: once v1.0.1 exists, later pushes of the branch publish nothing.
+# Without any of these the job only reports "nothing to publish".
 #
 # Turns the files the Windows build job produced into an immutable GitHub release:
-#   1. the tag must equal the version in the source (VERSION_FILE / VERSION_REGEX), and must not exist as a release yet
+#   1. the version must equal the version in the source (VERSION_FILE / VERSION_REGEX), and must not exist as a release yet
 #   2. the files get versioned names: <Name>-<ver>-Windows-x64-Setup.exe, <Name>-<ver>-VST3-Windows-x64.zip (+ extras)
 #   3. r4n-manifest.json is generated from those final files (r4n_manifest.py)
 #   4. a DRAFT release is created with every file, the uploads are downloaded again and compared byte for byte,
@@ -16,14 +21,30 @@
 set -euo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-tag="${GITHUB_REF_NAME:?}"
-[[ "$tag" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?$ ]] || { echo "::error::tag $tag is not vMAJOR.MINOR.PATCH[-pre]"; exit 1; }
+request=.github/r4n/release.json
+if [ "${GITHUB_REF_TYPE:-}" = tag ]; then
+  tag="$GITHUB_REF_NAME"; how="tag"
+elif [ -n "${RELEASE_VERSION:-}" ]; then
+  tag="v${RELEASE_VERSION#v}"; how="manual run"
+elif [ -f "$request" ]; then
+  tag="v$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["version"].lstrip("v"))' "$request")"; how="$request"
+else
+  echo "nothing to publish (no version tag, no release input, no $request)"; exit 0
+fi
+[[ "$tag" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?$ ]] || { echo "::error::$tag is not vMAJOR.MINOR.PATCH[-pre]"; exit 1; }
 version="${tag#v}"
-src_version=$(python3 -c 'import re,sys; m=re.search(sys.argv[1], open(sys.argv[2], encoding="utf-8").read(), re.M); print(m.group(1) if m else "")' "$VERSION_REGEX" "$VERSION_FILE")
-[ "$src_version" = "$version" ] || { echo "::error::tag $tag does not match the source version '$src_version' in $VERSION_FILE"; exit 1; }
+echo "release $tag requested by $how, commit $GITHUB_SHA"
 
 if gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" >/dev/null 2>&1; then
+  if [ "$how" = "$request" ]; then echo "$tag is already published; nothing to do"; exit 0; fi
   echo "::error::a release $tag already exists. Releases are immutable: publish a new version number instead."; exit 1
+fi
+src_version=$(python3 -c 'import re,sys; m=re.search(sys.argv[1], open(sys.argv[2], encoding="utf-8").read(), re.M); print(m.group(1) if m else "")' "$VERSION_REGEX" "$VERSION_FILE")
+[ "$src_version" = "$version" ] || { echo "::error::$tag does not match the source version '$src_version' in $VERSION_FILE"; exit 1; }
+# an existing tag must point at the commit that was just built
+existing=$(gh api "repos/$GITHUB_REPOSITORY/commits/$tag" --jq .sha 2>/dev/null || true)
+if [ -n "$existing" ] && [ "$existing" != "$GITHUB_SHA" ]; then
+  echo "::error::tag $tag already points at $existing, not at the built commit $GITHUB_SHA"; exit 1
 fi
 
 out=release-out; rm -rf "$out"; mkdir -p "$out"
@@ -57,7 +78,7 @@ if [ -z "$notes" ] || [ ! -f "$notes" ]; then
     "- **r4n-manifest.json**: file list and SHA-256 digests used by the R4N Launcher to install, verify and repair this exact build." > "$notes"
 fi
 
-gh release create "$tag" --verify-tag --draft "${prerelease[@]}" --title "$DISPLAY_NAME $version" --notes-file "$notes" \
+gh release create "$tag" --target "$GITHUB_SHA" --draft "${prerelease[@]}" --title "$DISPLAY_NAME $version" --notes-file "$notes" \
   "$setup" "$zip" "$out/r4n-manifest.json" "${extras[@]}"
 
 # compare what GitHub stores with what was built, before anyone can download it
