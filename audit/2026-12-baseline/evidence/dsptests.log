@@ -1,0 +1,83 @@
+---- pitch detection
+ok    sine 65 Hz – 1.3 kHz @ 44.1 kHz: worst median 0.23 c, worst p95 0.31 c, min voiced 100.0 %, gross 0
+ok    sine 65 Hz – 1.3 kHz @ 48.0 kHz: worst median 0.16 c, worst p95 0.21 c, min voiced 100.0 %, gross 0
+ok    sine 65 Hz – 1.3 kHz @ 88.2 kHz: worst median 0.24 c, worst p95 0.31 c, min voiced 100.0 %, gross 0
+ok    sine 65 Hz – 1.3 kHz @ 96.0 kHz: worst median 0.16 c, worst p95 0.21 c, min voiced 100.0 %, gross 0
+ok    sine 65 Hz – 1.3 kHz @ 176.4 kHz: worst median 0.23 c, worst p95 0.31 c, min voiced 100.0 %, gross 0
+ok    sine 65 Hz – 1.3 kHz @ 192.0 kHz: worst median 0.21 c, worst p95 0.31 c, min voiced 100.0 %, gross 0
+ok    vowel /a/ 82 Hz – 1 kHz @ 44.1 kHz: worst median 0.04 c, worst p95 0.10 c, min voiced 100.0 %, gross 0
+ok    vowel /i/ 82 Hz – 1 kHz @ 44.1 kHz: worst median 0.15 c, worst p95 0.32 c, min voiced 100.0 %, gross 0
+ok    vowel /a/ 82 Hz – 1 kHz @ 48.0 kHz: worst median 0.03 c, worst p95 0.08 c, min voiced 100.0 %, gross 0
+ok    vowel /i/ 82 Hz – 1 kHz @ 48.0 kHz: worst median 0.15 c, worst p95 0.27 c, min voiced 100.0 %, gross 0
+ok    vowel /a/ 82 Hz – 1 kHz @ 96.0 kHz: worst median 0.03 c, worst p95 0.08 c, min voiced 100.0 %, gross 0
+ok    vowel /i/ 82 Hz – 1 kHz @ 96.0 kHz: worst median 0.16 c, worst p95 0.27 c, min voiced 100.0 %, gross 0
+ok    vibrato ±50 c @ 5.5 Hz on 130.8 Hz: median 1.06 c, p95 3.38 c, gross 0
+ok    vibrato ±50 c @ 5.5 Hz on 261.6 Hz: median 1.73 c, p95 2.82 c, gross 0
+ok    vibrato ±50 c @ 5.5 Hz on 523.3 Hz: median 1.67 c, p95 3.00 c, gross 0
+ok    glide + octave jumps: 212 voiced frames, 0 octave errors
+ok    octave traps at 98.0 Hz: strong H2 gross 0/104, missing fundamental gross 0/104
+ok    octave traps at 150.0 Hz: strong H2 gross 0/104, missing fundamental gross 0/104
+ok    octave traps at 233.1 Hz: strong H2 gross 0/104, missing fundamental gross 0/104
+ok    octave traps at 392.0 Hz: strong H2 gross 0/103, missing fundamental gross 0/103
+ok    vowel + white noise at 20 dB SNR: voiced 100.0 %, gross errors 0.00 %
+ok    vowel + white noise at 12 dB SNR: voiced 100.0 %, gross errors 0.00 %
+ok    breathy vowel, aspiration -20 dB, 36 noise realisations: voiced 100.0 %, gross errors 0.000 %
+ok    breathy vowel, aspiration -14 dB, 36 noise realisations: voiced 95.1 %, gross errors 0.142 %
+ok    octave drop with breath noise followed: 0 of 1272 frames still on the old note
+ok    white noise (fricative-like): 0 of 194 frames voiced
+ok    digital silence: 0 of 194 frames not silent
+ok    very quiet tone below the gate treated as silence (0 frames not silent)
+ok    identical frames with block sizes 1, 37 and 4096
+ok    pitch step at 500 ms reported at 509.7 ms
+
+---- harmony planning
+ok    scale sizes (7,7,7,7,5,5,6,12) and membership (C major, A harmonic minor)
+ok    C major, third above: C4->E4 D4->F4 E4->G4 F4->A4 G4->B4 A4->C5 B4->D5 C5->E5 
+ok    G major, third below: G4->E4 A4->F#4 B4->G4 C5->A4 D5->B4 E5->C5 F#5->D5 
+ok    G major, fifth above (B -> F#, F# -> C): G4->D5 A4->E5 B4->F#5 C5->G5 D5->A5 E5->B5 F#5->C6 
+ok    A harmonic minor, third above: A4->C5 B4->D5 C5->E5 E5->G#5 E4->G#4 
+ok    A melodic minor, third above: A4->C5 D5->F#5 E5->G#5 
+ok    C major pentatonic, one step above: C4->D4 D4->E4 E4->G4 G4->A4 A4->C5 
+ok    E4: octave up E5, octave down E3, +3 semitones G4, third + octave G5 (E5, E3, G4, G5)
+ok    vibrato ±45 c around D4+30c: shift stays a minor third (max deviation 0.00000 semitones)
+ok    wide vibrato (±65 c) centred between C and D: 0 harmony note changes in 3 s
+ok    normal vibrato (±50 c) on D: 0 harmony note changes in 3 s
+ok    note changes followed after: step 25 ms, 60 ms scoop 80 ms (from its start), leap 25 ms
+ok    passing tone D#4-10c over E: harmony moves in parallel (target 66.10)
+ok    all 12 keys: major/minor third and fifth above the root, 7 steps = one octave
+ok    D minor: degree <-> note round trip from far below MIDI 0 to above MIDI 120
+ok    custom scale {E, G} becomes {C, E, G}
+
+---- pitch shifting
+ok    PSOLA unshifted rebuilds the input: worst aligned SNR 69.4 dB (98 / 220 / 523 Hz)
+ok    PSOLA -12...+12 st on 110/220/440 Hz vowels: worst median error 0.37 c, gross 0, worst level change 0.42 dB
+ok    PSOLA +4 st on a vibrato line with a glide: median 1.1 c, gross 0 of 256 frames
+ok    PSOLA first formant (input 754 Hz): pitch +7 st x0.974, -7 st x0.995 (kept); formant +5 st x1.313, -5 st x0.719 (expected x1.335 / x0.749)
+ok    PSOLA unvoiced noise: -0.01 dB at level 1, -12.05 dB at level 0.25 (expected -12.04)
+ok    PSOLA output identical with block sizes 1 and 4096
+ok    PSOLA latency at 48 kHz: 1493 samples (31.1 ms)
+ok    phase vocoder: unshifted SNR 87.9 dB; -7/+4/+7 st worst median error 0.35 c
+
+---- pitch correction
+ok    hard tune: a note 40 c flat with +-30 c vibrato -> C4 exactly, no flips (max deviation 0.0000 st)
+ok    natural tune: centre 59.999 (expected 60), vibrato 0.60 st peak to peak (expected 0.6)
+ok    retune 100 ms: error after 100 ms 0.105 st (expected 0.110), after 500 ms 0.0019
+ok    hard tune follows a C D E F line sung 20 c sharp: 60.00 62.00 64.00 65.00 
+ok    C#4+10c: C major -> 62.00 (a scale note), chromatic -> 61.00 (C#)
+ok    flex 100 %: 40 c off left at 60.400, 3 c off corrected to 60.006
+ok    humanize: drift left on a held note 0.078 st vs 0.015 without
+ok    tune off: pitch unchanged
+ok    audio, natural: mean 56.999 (expected 57.000), vibrato 0.53 st p-p (input 0.49)
+ok    audio, hard: mean 56.999 (expected 57.000), wobble 0.08 st p-p (input 0.50)
+ok    audio, transpose +5: 62.000 (expected 62.000)
+ok    audio, in-tune voice through natural tune: pitch unchanged within 0.6 c on average (< 4)
+
+---- effects
+ok    EQ: low cut 120 Hz takes 60 Hz down 24.1 dB (> 20), 1 kHz 0.00 dB; presence +6 dB gives +6.00 dB
+ok    compressor: off is bit-exact; full turns a 24.4 dB jump into 6.9 dB
+ok    tube: off is bit-exact; drive 0.8 adds H2 -13 dB, H3 -13 dB; alias of a 9 kHz tone -46 dB
+ok    mutate: 440 Hz x 100 Hz -> sidebands 91 / 91 dB above what is left at 440 Hz
+ok    delay 250 ms, feedback 0.5: echoes 0.57 then 0.22
+ok    reverb: decay 0.5 -> measured T60 2.00 s (expected ~2.3); longest decay on noise stays finite, peak 0.55
+
+72 of 72 checks passed

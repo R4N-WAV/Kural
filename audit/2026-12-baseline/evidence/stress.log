@@ -1,0 +1,99 @@
+ok      44.1 kHz, block    1         , 1->1 ch: finite, 0 allocs on audio thread, 94 frames (94 voiced)
+ok      44.1 kHz, block    1         , 1->2 ch: finite, 0 allocs on audio thread, 94 frames (94 voiced)
+ok      44.1 kHz, block    1         , 2->2 ch: finite, 0 allocs on audio thread, 94 frames (94 voiced)
+ok      44.1 kHz, block   64 (random), 1->1 ch: finite, 0 allocs on audio thread, 1196 frames (1012 voiced)
+ok      44.1 kHz, block   64 (random), 1->2 ch: finite, 0 allocs on audio thread, 1196 frames (1012 voiced)
+ok      44.1 kHz, block   64 (random), 2->2 ch: finite, 0 allocs on audio thread, 1196 frames (1012 voiced)
+ok      44.1 kHz, block  512 (random), 1->1 ch: finite, 0 allocs on audio thread, 1196 frames (1012 voiced)
+ok      44.1 kHz, block  512 (random), 1->2 ch: finite, 0 allocs on audio thread, 1196 frames (1012 voiced)
+ok      44.1 kHz, block  512 (random), 2->2 ch: finite, 0 allocs on audio thread, 1196 frames (1012 voiced)
+ok      44.1 kHz, block 4096 (random), 1->1 ch: finite, 0 allocs on audio thread, 1196 frames (1012 voiced)
+ok      44.1 kHz, block 4096 (random), 1->2 ch: finite, 0 allocs on audio thread, 1196 frames (1012 voiced)
+ok      44.1 kHz, block 4096 (random), 2->2 ch: finite, 0 allocs on audio thread, 1196 frames (1012 voiced)
+ok      48.0 kHz, block    1         , 1->1 ch: finite, 0 allocs on audio thread, 94 frames (94 voiced)
+ok      48.0 kHz, block    1         , 1->2 ch: finite, 0 allocs on audio thread, 94 frames (94 voiced)
+ok      48.0 kHz, block    1         , 2->2 ch: finite, 0 allocs on audio thread, 94 frames (94 voiced)
+ok      48.0 kHz, block   64 (random), 1->1 ch: finite, 0 allocs on audio thread, 1194 frames (1005 voiced)
+ok      48.0 kHz, block   64 (random), 1->2 ch: finite, 0 allocs on audio thread, 1194 frames (1005 voiced)
+ok      48.0 kHz, block   64 (random), 2->2 ch: finite, 0 allocs on audio thread, 1194 frames (1005 voiced)
+ok      48.0 kHz, block  512 (random), 1->1 ch: finite, 0 allocs on audio thread, 1194 frames (1005 voiced)
+ok      48.0 kHz, block  512 (random), 1->2 ch: finite, 0 allocs on audio thread, 1194 frames (1005 voiced)
+ok      48.0 kHz, block  512 (random), 2->2 ch: finite, 0 allocs on audio thread, 1194 frames (1005 voiced)
+ok      48.0 kHz, block 4096 (random), 1->1 ch: finite, 0 allocs on audio thread, 1194 frames (1005 voiced)
+ok      48.0 kHz, block 4096 (random), 1->2 ch: finite, 0 allocs on audio thread, 1194 frames (1005 voiced)
+ok      48.0 kHz, block 4096 (random), 2->2 ch: finite, 0 allocs on audio thread, 1194 frames (1005 voiced)
+ok      88.2 kHz, block    1         , 1->1 ch: finite, 0 allocs on audio thread, 94 frames (94 voiced)
+ok      88.2 kHz, block    1         , 1->2 ch: finite, 0 allocs on audio thread, 94 frames (94 voiced)
+ok      88.2 kHz, block    1         , 2->2 ch: finite, 0 allocs on audio thread, 94 frames (94 voiced)
+ok      88.2 kHz, block   64 (random), 1->1 ch: finite, 0 allocs on audio thread, 1196 frames (1012 voiced)
+ok      88.2 kHz, block   64 (random), 1->2 ch: finite, 0 allocs on audio thread, 1196 frames (1012 voiced)
+ok      88.2 kHz, block   64 (random), 2->2 ch: finite, 0 allocs on audio thread, 1196 frames (1012 voiced)
+ok      88.2 kHz, block  512 (random), 1->1 ch: finite, 0 allocs on audio thread, 1196 frames (1012 voiced)
+ok      88.2 kHz, block  512 (random), 1->2 ch: finite, 0 allocs on audio thread, 1196 frames (1012 voiced)
+ok      88.2 kHz, block  512 (random), 2->2 ch: finite, 0 allocs on audio thread, 1196 frames (1012 voiced)
+ok      88.2 kHz, block 4096 (random), 1->1 ch: finite, 0 allocs on audio thread, 1196 frames (1012 voiced)
+ok      88.2 kHz, block 4096 (random), 1->2 ch: finite, 0 allocs on audio thread, 1196 frames (1012 voiced)
+ok      88.2 kHz, block 4096 (random), 2->2 ch: finite, 0 allocs on audio thread, 1196 frames (1012 voiced)
+ok      96.0 kHz, block    1         , 1->1 ch: finite, 0 allocs on audio thread, 94 frames (94 voiced)
+ok      96.0 kHz, block    1         , 1->2 ch: finite, 0 allocs on audio thread, 94 frames (94 voiced)
+ok      96.0 kHz, block    1         , 2->2 ch: finite, 0 allocs on audio thread, 94 frames (94 voiced)
+ok      96.0 kHz, block   64 (random), 1->1 ch: finite, 0 allocs on audio thread, 1194 frames (1005 voiced)
+ok      96.0 kHz, block   64 (random), 1->2 ch: finite, 0 allocs on audio thread, 1194 frames (1005 voiced)
+ok      96.0 kHz, block   64 (random), 2->2 ch: finite, 0 allocs on audio thread, 1194 frames (1005 voiced)
+ok      96.0 kHz, block  512 (random), 1->1 ch: finite, 0 allocs on audio thread, 1194 frames (1005 voiced)
+ok      96.0 kHz, block  512 (random), 1->2 ch: finite, 0 allocs on audio thread, 1194 frames (1005 voiced)
+ok      96.0 kHz, block  512 (random), 2->2 ch: finite, 0 allocs on audio thread, 1194 frames (1005 voiced)
+ok      96.0 kHz, block 4096 (random), 1->1 ch: finite, 0 allocs on audio thread, 1194 frames (1005 voiced)
+ok      96.0 kHz, block 4096 (random), 1->2 ch: finite, 0 allocs on audio thread, 1194 frames (1005 voiced)
+ok      96.0 kHz, block 4096 (random), 2->2 ch: finite, 0 allocs on audio thread, 1194 frames (1005 voiced)
+ok     176.4 kHz, block    1         , 1->1 ch: finite, 0 allocs on audio thread, 94 frames (94 voiced)
+ok     176.4 kHz, block    1         , 1->2 ch: finite, 0 allocs on audio thread, 94 frames (94 voiced)
+ok     176.4 kHz, block    1         , 2->2 ch: finite, 0 allocs on audio thread, 94 frames (94 voiced)
+ok     176.4 kHz, block   64 (random), 1->1 ch: finite, 0 allocs on audio thread, 1196 frames (1012 voiced)
+ok     176.4 kHz, block   64 (random), 1->2 ch: finite, 0 allocs on audio thread, 1196 frames (1012 voiced)
+ok     176.4 kHz, block   64 (random), 2->2 ch: finite, 0 allocs on audio thread, 1196 frames (1012 voiced)
+ok     176.4 kHz, block  512 (random), 1->1 ch: finite, 0 allocs on audio thread, 1196 frames (1012 voiced)
+ok     176.4 kHz, block  512 (random), 1->2 ch: finite, 0 allocs on audio thread, 1196 frames (1012 voiced)
+ok     176.4 kHz, block  512 (random), 2->2 ch: finite, 0 allocs on audio thread, 1196 frames (1012 voiced)
+ok     176.4 kHz, block 4096 (random), 1->1 ch: finite, 0 allocs on audio thread, 1196 frames (1012 voiced)
+ok     176.4 kHz, block 4096 (random), 1->2 ch: finite, 0 allocs on audio thread, 1196 frames (1012 voiced)
+ok     176.4 kHz, block 4096 (random), 2->2 ch: finite, 0 allocs on audio thread, 1196 frames (1012 voiced)
+ok     192.0 kHz, block    1         , 1->1 ch: finite, 0 allocs on audio thread, 93 frames (93 voiced)
+ok     192.0 kHz, block    1         , 1->2 ch: finite, 0 allocs on audio thread, 93 frames (93 voiced)
+ok     192.0 kHz, block    1         , 2->2 ch: finite, 0 allocs on audio thread, 93 frames (93 voiced)
+ok     192.0 kHz, block   64 (random), 1->1 ch: finite, 0 allocs on audio thread, 1190 frames (1005 voiced)
+ok     192.0 kHz, block   64 (random), 1->2 ch: finite, 0 allocs on audio thread, 1190 frames (1005 voiced)
+ok     192.0 kHz, block   64 (random), 2->2 ch: finite, 0 allocs on audio thread, 1190 frames (1005 voiced)
+ok     192.0 kHz, block  512 (random), 1->1 ch: finite, 0 allocs on audio thread, 1190 frames (1005 voiced)
+ok     192.0 kHz, block  512 (random), 1->2 ch: finite, 0 allocs on audio thread, 1190 frames (1005 voiced)
+ok     192.0 kHz, block  512 (random), 2->2 ch: finite, 0 allocs on audio thread, 1190 frames (1005 voiced)
+ok     192.0 kHz, block 4096 (random), 1->1 ch: finite, 0 allocs on audio thread, 1190 frames (1005 voiced)
+ok     192.0 kHz, block 4096 (random), 1->2 ch: finite, 0 allocs on audio thread, 1190 frames (1005 voiced)
+ok     192.0 kHz, block 4096 (random), 2->2 ch: finite, 0 allocs on audio thread, 1190 frames (1005 voiced)
+ok    hostile input: silence: finite yes, 0 allocs, peak 0.00
+ok    hostile input: dc: finite yes, 0 allocs, peak 0.64
+ok    hostile input: impulses: finite yes, 0 allocs, peak 1.00
+ok    hostile input: nyquist: finite yes, 0 allocs, peak 1.29
+ok    hostile input: +18 dBFS: finite yes, 0 allocs, peak 17.94
+ok    hostile input: denormal-range: finite yes, 0 allocs, peak 0.00
+ok    automation every block: finite, no allocation, largest step 0.360
+ok    parameter bypass = input delayed by the reported latency (1493 samples), bit-exact
+ok    harmonies off, dry 0 dB = input delayed by the latency (1493 samples), bit-exact
+ok    host bypass: crossfades without a jump (largest step 0.000), then the delayed input bit-exact
+ok    output -6 dB measured as x0.5012
+ok    mono in, stereo out: both channels carry the voice
+ok    sung C4, voice 1 third above in C major: harmony at 329.4 Hz (expected 329.6)
+ok    sung C4, voice 1 third above in C minor: harmony at 310.8 Hz (expected 311.1)
+ok    tune on: C4 sung 40 c sharp comes out at 261.62 Hz (expected 261.63)
+ok    tune toggled and lead pitch automated every block: finite, 0 allocs, peak 0.87
+ok    44.1 kHz, every effect on and automated: finite, 0 allocs, peak 0.70
+ok    96.0 kHz, every effect on and automated: finite, 0 allocs, peak 0.72
+ok    presets: 31/31 factory presets load as defined and play (0 mismatches, 0 allocs); user preset round trip 123 ms (123); A/B 10 / 70 % (10 / 70)
+ok    state round trip: output -7.5 dB, bypass on
+ok    saved state carries its state version
+ok    partial (older) state: missing parameter falls back to its default (0.0 dB)
+ok    garbage state is ignored safely
+ok    re-prepared at changing sample rates and block sizes: finite, no allocation
+ok    editor created, resized and destroyed 5 times
+
+all checks passed
