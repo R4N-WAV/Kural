@@ -246,7 +246,8 @@ jobs:
           RELEASE_VERSION: ${{ inputs.release }}
           PRODUCT_ID: r4n.kural
           DISPLAY_NAME: Kural
-          DESCRIPTION: "Vocal harmonizer: follows your vocal and sings up to four harmony voices in the key you choose."
+          DESCRIPTION: "Vocal tuner and harmonizer: puts one voice in tune in the key you choose, and adds up to four harmony voices."
+          NOTES_FILE: .github/r4n/notes.md
           CATEGORY: Effect
           FAMILY: inno
           UNINSTALL_KEY: "{5E2B9C71-4F0A-4D8E-9B3C-71A6D2E84F19}_is1"
