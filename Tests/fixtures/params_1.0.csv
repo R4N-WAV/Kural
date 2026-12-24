@@ -1,0 +1,74 @@
+0,output,1,Output,-24,12,0.1,1,0,0.6666667
+1,bypass,1,Bypass,0,1,1,1,0,0.0000000
+2,key,2,Key,0,11,1,1,0,0.0000000
+3,scale,2,Scale,0,7,1,1,0,0.0000000
+4,harmonyOn,2,Harmonies,0,1,1,1,1,1.0000000
+5,harmonyLevel,2,Harmony Level,-60,6,0.1,2.1766,-3,0.7268047
+6,dryLevel,2,Dry Level,-60,6,0.1,2.1766,0,0.8126520
+7,consonants,2,Consonants,0,100,1,1,30,0.3000000
+8,glide,2,Glide,0,250,1,0.5,30,0.3464102
+9,tuneOn,3,Tune,0,1,1,1,0,0.0000000
+10,retune,3,Retune Speed,0,400,1,0.4,25,0.3298770
+11,tuneVibrato,3,Vibrato Kept,0,100,1,1,100,1.0000000
+12,humanize,3,Humanize,0,100,1,1,0,0.0000000
+13,flexTune,3,Flex-Tune,0,100,1,1,0,0.0000000
+14,leadPitch,3,Lead Pitch,-24,24,0.01,1,0,0.5000000
+15,leadFormant,3,Lead Formant,-12,12,0.01,1,0,0.5000000
+16,naturalness,4,Naturalness,0,100,1,1,30,0.3000000
+17,duetOn,4,Duet,0,1,1,1,0,0.0000000
+18,duetLevel,4,Duet Level,-30,6,0.1,1,-3,0.7500000
+19,duetSpread,4,Duet Spread,0,100,1,1,50,0.5000000
+20,eqLowCut,4,Low Cut,20,400,1,0.444854,20,0.0000000
+21,eqPresence,4,Presence,-9,9,0.1,1,0,0.5000000
+22,eqAir,4,Air,-9,9,0.1,1,0,0.5000000
+23,compAmount,4,Compression,0,100,1,1,0,0.0000000
+24,tubeDrive,4,Tube,0,100,1,1,0,0.0000000
+25,mutateOn,4,Mutate,0,1,1,1,0,0.0000000
+26,mutateRatio,4,Mutate Ratio,0,6,1,1,3,0.5000000
+27,mutateMix,4,Mutate Mix,0,100,1,1,50,0.5000000
+28,delayMix,4,Delay,0,100,1,1,0,0.0000000
+29,delayTime,4,Delay Time,10,2000,1,0.359888,300,0.5000000
+30,delaySync,4,Delay Sync,0,7,1,1,4,0.5714286
+31,delayFeedback,4,Delay Feedback,0,95,1,1,30,0.3157895
+32,delayPingPong,4,Ping-Pong,0,1,1,1,1,1.0000000
+33,reverbMix,4,Reverb,0,100,1,1,0,0.0000000
+34,reverbSize,4,Reverb Size,0,100,1,1,50,0.5000000
+35,reverbDecay,4,Reverb Decay,0,100,1,1,45,0.4500000
+36,reverbDamping,4,Reverb Damping,0,100,1,1,50,0.5000000
+37,width,4,Width,0,200,1,1,100,0.5000000
+38,v01_on,2,Voice 1 On,0,1,1,1,1,1.0000000
+39,v01_mode,2,Voice 1 Mode,0,1,1,1,0,0.0000000
+40,v01_interval,2,Voice 1 Interval,0,12,1,1,8,0.6666667
+41,v01_semis,2,Voice 1 Semitones,-12,12,1,1,4,0.6666667
+42,v01_octave,2,Voice 1 Octave,-2,2,1,1,0,0.5000000
+43,v01_cents,2,Voice 1 Fine,-50,50,1,1,0,0.5000000
+44,v01_formant,2,Voice 1 Formant,-12,12,0.1,1,0,0.5000000
+45,v01_level,2,Voice 1 Level,-60,6,0.1,2.1766,0,0.8126520
+46,v01_pan,2,Voice 1 Pan,-1,1,0.01,1,-0.35,0.3250000
+47,v02_on,2,Voice 2 On,0,1,1,1,1,1.0000000
+48,v02_mode,2,Voice 2 Mode,0,1,1,1,0,0.0000000
+49,v02_interval,2,Voice 2 Interval,0,12,1,1,4,0.3333333
+50,v02_semis,2,Voice 2 Semitones,-12,12,1,1,4,0.6666667
+51,v02_octave,2,Voice 2 Octave,-2,2,1,1,0,0.5000000
+52,v02_cents,2,Voice 2 Fine,-50,50,1,1,0,0.5000000
+53,v02_formant,2,Voice 2 Formant,-12,12,0.1,1,0,0.5000000
+54,v02_level,2,Voice 2 Level,-60,6,0.1,2.1766,0,0.8126520
+55,v02_pan,2,Voice 2 Pan,-1,1,0.01,1,0.35,0.6750000
+56,v03_on,2,Voice 3 On,0,1,1,1,0,0.0000000
+57,v03_mode,2,Voice 3 Mode,0,1,1,1,0,0.0000000
+58,v03_interval,2,Voice 3 Interval,0,12,1,1,10,0.8333333
+59,v03_semis,2,Voice 3 Semitones,-12,12,1,1,4,0.6666667
+60,v03_octave,2,Voice 3 Octave,-2,2,1,1,0,0.5000000
+61,v03_cents,2,Voice 3 Fine,-50,50,1,1,0,0.5000000
+62,v03_formant,2,Voice 3 Formant,-12,12,0.1,1,0,0.5000000
+63,v03_level,2,Voice 3 Level,-60,6,0.1,2.1766,0,0.8126520
+64,v03_pan,2,Voice 3 Pan,-1,1,0.01,1,-0.6,0.2000000
+65,v04_on,2,Voice 4 On,0,1,1,1,0,0.0000000
+66,v04_mode,2,Voice 4 Mode,0,1,1,1,0,0.0000000
+67,v04_interval,2,Voice 4 Interval,0,12,1,1,6,0.5000000
+68,v04_semis,2,Voice 4 Semitones,-12,12,1,1,4,0.6666667
+69,v04_octave,2,Voice 4 Octave,-2,2,1,1,-1,0.2500000
+70,v04_cents,2,Voice 4 Fine,-50,50,1,1,0,0.5000000
+71,v04_formant,2,Voice 4 Formant,-12,12,0.1,1,0,0.5000000
+72,v04_level,2,Voice 4 Level,-60,6,0.1,2.1766,0,0.8126520
+73,v04_pan,2,Voice 4 Pan,-1,1,0.01,1,0.6,0.8000000

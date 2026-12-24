@@ -1,0 +1,2294 @@
+Default,output,0
+Default,bypass,0
+Default,key,0
+Default,scale,0
+Default,harmonyOn,1
+Default,harmonyLevel,-3
+Default,dryLevel,0
+Default,consonants,30
+Default,glide,30
+Default,tuneOn,0
+Default,retune,25
+Default,tuneVibrato,100
+Default,humanize,0
+Default,flexTune,0
+Default,leadPitch,0
+Default,leadFormant,0
+Default,naturalness,30
+Default,duetOn,0
+Default,duetLevel,-3
+Default,duetSpread,50
+Default,eqLowCut,20
+Default,eqPresence,0
+Default,eqAir,0
+Default,compAmount,0
+Default,tubeDrive,0
+Default,mutateOn,0
+Default,mutateRatio,3
+Default,mutateMix,50
+Default,delayMix,0
+Default,delayTime,300
+Default,delaySync,4
+Default,delayFeedback,30
+Default,delayPingPong,1
+Default,reverbMix,0
+Default,reverbSize,50
+Default,reverbDecay,45
+Default,reverbDamping,50
+Default,width,100
+Default,v01_on,1
+Default,v01_mode,0
+Default,v01_interval,8
+Default,v01_semis,4
+Default,v01_octave,0
+Default,v01_cents,0
+Default,v01_formant,0
+Default,v01_level,0
+Default,v01_pan,-0.35
+Default,v02_on,1
+Default,v02_mode,0
+Default,v02_interval,4
+Default,v02_semis,4
+Default,v02_octave,0
+Default,v02_cents,0
+Default,v02_formant,0
+Default,v02_level,0
+Default,v02_pan,0.35
+Default,v03_on,0
+Default,v03_mode,0
+Default,v03_interval,10
+Default,v03_semis,4
+Default,v03_octave,0
+Default,v03_cents,0
+Default,v03_formant,0
+Default,v03_level,0
+Default,v03_pan,-0.6
+Default,v04_on,0
+Default,v04_mode,0
+Default,v04_interval,6
+Default,v04_semis,4
+Default,v04_octave,-1
+Default,v04_cents,0
+Default,v04_formant,0
+Default,v04_level,0
+Default,v04_pan,0.6
+Glass Shallows,output,0
+Glass Shallows,bypass,0
+Glass Shallows,key,0
+Glass Shallows,scale,0
+Glass Shallows,harmonyOn,0
+Glass Shallows,harmonyLevel,-3
+Glass Shallows,dryLevel,0
+Glass Shallows,consonants,30
+Glass Shallows,glide,30
+Glass Shallows,tuneOn,1
+Glass Shallows,retune,25
+Glass Shallows,tuneVibrato,100
+Glass Shallows,humanize,30
+Glass Shallows,flexTune,0
+Glass Shallows,leadPitch,0
+Glass Shallows,leadFormant,0
+Glass Shallows,naturalness,30
+Glass Shallows,duetOn,0
+Glass Shallows,duetLevel,-3
+Glass Shallows,duetSpread,50
+Glass Shallows,eqLowCut,80
+Glass Shallows,eqPresence,1.5
+Glass Shallows,eqAir,0
+Glass Shallows,compAmount,0
+Glass Shallows,tubeDrive,0
+Glass Shallows,mutateOn,0
+Glass Shallows,mutateRatio,3
+Glass Shallows,mutateMix,50
+Glass Shallows,delayMix,0
+Glass Shallows,delayTime,300
+Glass Shallows,delaySync,4
+Glass Shallows,delayFeedback,30
+Glass Shallows,delayPingPong,1
+Glass Shallows,reverbMix,14
+Glass Shallows,reverbSize,50
+Glass Shallows,reverbDecay,45
+Glass Shallows,reverbDamping,50
+Glass Shallows,width,100
+Glass Shallows,v01_on,1
+Glass Shallows,v01_mode,0
+Glass Shallows,v01_interval,8
+Glass Shallows,v01_semis,4
+Glass Shallows,v01_octave,0
+Glass Shallows,v01_cents,0
+Glass Shallows,v01_formant,0
+Glass Shallows,v01_level,0
+Glass Shallows,v01_pan,-0.35
+Glass Shallows,v02_on,1
+Glass Shallows,v02_mode,0
+Glass Shallows,v02_interval,4
+Glass Shallows,v02_semis,4
+Glass Shallows,v02_octave,0
+Glass Shallows,v02_cents,0
+Glass Shallows,v02_formant,0
+Glass Shallows,v02_level,0
+Glass Shallows,v02_pan,0.35
+Glass Shallows,v03_on,0
+Glass Shallows,v03_mode,0
+Glass Shallows,v03_interval,10
+Glass Shallows,v03_semis,4
+Glass Shallows,v03_octave,0
+Glass Shallows,v03_cents,0
+Glass Shallows,v03_formant,0
+Glass Shallows,v03_level,0
+Glass Shallows,v03_pan,-0.6
+Glass Shallows,v04_on,0
+Glass Shallows,v04_mode,0
+Glass Shallows,v04_interval,6
+Glass Shallows,v04_semis,4
+Glass Shallows,v04_octave,-1
+Glass Shallows,v04_cents,0
+Glass Shallows,v04_formant,0
+Glass Shallows,v04_level,0
+Glass Shallows,v04_pan,0.6
+Studio Polish,output,0
+Studio Polish,bypass,0
+Studio Polish,key,0
+Studio Polish,scale,0
+Studio Polish,harmonyOn,0
+Studio Polish,harmonyLevel,-3
+Studio Polish,dryLevel,0
+Studio Polish,consonants,30
+Studio Polish,glide,30
+Studio Polish,tuneOn,1
+Studio Polish,retune,40
+Studio Polish,tuneVibrato,100
+Studio Polish,humanize,50
+Studio Polish,flexTune,30
+Studio Polish,leadPitch,0
+Studio Polish,leadFormant,0
+Studio Polish,naturalness,30
+Studio Polish,duetOn,0
+Studio Polish,duetLevel,-3
+Studio Polish,duetSpread,50
+Studio Polish,eqLowCut,90
+Studio Polish,eqPresence,2
+Studio Polish,eqAir,2
+Studio Polish,compAmount,40
+Studio Polish,tubeDrive,0
+Studio Polish,mutateOn,0
+Studio Polish,mutateRatio,3
+Studio Polish,mutateMix,50
+Studio Polish,delayMix,0
+Studio Polish,delayTime,300
+Studio Polish,delaySync,4
+Studio Polish,delayFeedback,30
+Studio Polish,delayPingPong,1
+Studio Polish,reverbMix,0
+Studio Polish,reverbSize,50
+Studio Polish,reverbDecay,45
+Studio Polish,reverbDamping,50
+Studio Polish,width,100
+Studio Polish,v01_on,1
+Studio Polish,v01_mode,0
+Studio Polish,v01_interval,8
+Studio Polish,v01_semis,4
+Studio Polish,v01_octave,0
+Studio Polish,v01_cents,0
+Studio Polish,v01_formant,0
+Studio Polish,v01_level,0
+Studio Polish,v01_pan,-0.35
+Studio Polish,v02_on,1
+Studio Polish,v02_mode,0
+Studio Polish,v02_interval,4
+Studio Polish,v02_semis,4
+Studio Polish,v02_octave,0
+Studio Polish,v02_cents,0
+Studio Polish,v02_formant,0
+Studio Polish,v02_level,0
+Studio Polish,v02_pan,0.35
+Studio Polish,v03_on,0
+Studio Polish,v03_mode,0
+Studio Polish,v03_interval,10
+Studio Polish,v03_semis,4
+Studio Polish,v03_octave,0
+Studio Polish,v03_cents,0
+Studio Polish,v03_formant,0
+Studio Polish,v03_level,0
+Studio Polish,v03_pan,-0.6
+Studio Polish,v04_on,0
+Studio Polish,v04_mode,0
+Studio Polish,v04_interval,6
+Studio Polish,v04_semis,4
+Studio Polish,v04_octave,-1
+Studio Polish,v04_cents,0
+Studio Polish,v04_formant,0
+Studio Polish,v04_level,0
+Studio Polish,v04_pan,0.6
+Gentle Drift,output,0
+Gentle Drift,bypass,0
+Gentle Drift,key,0
+Gentle Drift,scale,0
+Gentle Drift,harmonyOn,0
+Gentle Drift,harmonyLevel,-3
+Gentle Drift,dryLevel,0
+Gentle Drift,consonants,30
+Gentle Drift,glide,30
+Gentle Drift,tuneOn,1
+Gentle Drift,retune,80
+Gentle Drift,tuneVibrato,100
+Gentle Drift,humanize,60
+Gentle Drift,flexTune,60
+Gentle Drift,leadPitch,0
+Gentle Drift,leadFormant,0
+Gentle Drift,naturalness,30
+Gentle Drift,duetOn,0
+Gentle Drift,duetLevel,-3
+Gentle Drift,duetSpread,50
+Gentle Drift,eqLowCut,20
+Gentle Drift,eqPresence,0
+Gentle Drift,eqAir,0
+Gentle Drift,compAmount,0
+Gentle Drift,tubeDrive,0
+Gentle Drift,mutateOn,0
+Gentle Drift,mutateRatio,3
+Gentle Drift,mutateMix,50
+Gentle Drift,delayMix,0
+Gentle Drift,delayTime,300
+Gentle Drift,delaySync,4
+Gentle Drift,delayFeedback,30
+Gentle Drift,delayPingPong,1
+Gentle Drift,reverbMix,0
+Gentle Drift,reverbSize,50
+Gentle Drift,reverbDecay,45
+Gentle Drift,reverbDamping,50
+Gentle Drift,width,100
+Gentle Drift,v01_on,1
+Gentle Drift,v01_mode,0
+Gentle Drift,v01_interval,8
+Gentle Drift,v01_semis,4
+Gentle Drift,v01_octave,0
+Gentle Drift,v01_cents,0
+Gentle Drift,v01_formant,0
+Gentle Drift,v01_level,0
+Gentle Drift,v01_pan,-0.35
+Gentle Drift,v02_on,1
+Gentle Drift,v02_mode,0
+Gentle Drift,v02_interval,4
+Gentle Drift,v02_semis,4
+Gentle Drift,v02_octave,0
+Gentle Drift,v02_cents,0
+Gentle Drift,v02_formant,0
+Gentle Drift,v02_level,0
+Gentle Drift,v02_pan,0.35
+Gentle Drift,v03_on,0
+Gentle Drift,v03_mode,0
+Gentle Drift,v03_interval,10
+Gentle Drift,v03_semis,4
+Gentle Drift,v03_octave,0
+Gentle Drift,v03_cents,0
+Gentle Drift,v03_formant,0
+Gentle Drift,v03_level,0
+Gentle Drift,v03_pan,-0.6
+Gentle Drift,v04_on,0
+Gentle Drift,v04_mode,0
+Gentle Drift,v04_interval,6
+Gentle Drift,v04_semis,4
+Gentle Drift,v04_octave,-1
+Gentle Drift,v04_cents,0
+Gentle Drift,v04_formant,0
+Gentle Drift,v04_level,0
+Gentle Drift,v04_pan,0.6
+Hard Tide,output,0
+Hard Tide,bypass,0
+Hard Tide,key,0
+Hard Tide,scale,0
+Hard Tide,harmonyOn,0
+Hard Tide,harmonyLevel,-3
+Hard Tide,dryLevel,0
+Hard Tide,consonants,30
+Hard Tide,glide,30
+Hard Tide,tuneOn,1
+Hard Tide,retune,0
+Hard Tide,tuneVibrato,0
+Hard Tide,humanize,0
+Hard Tide,flexTune,0
+Hard Tide,leadPitch,0
+Hard Tide,leadFormant,0
+Hard Tide,naturalness,30
+Hard Tide,duetOn,0
+Hard Tide,duetLevel,-3
+Hard Tide,duetSpread,50
+Hard Tide,eqLowCut,100
+Hard Tide,eqPresence,3
+Hard Tide,eqAir,3
+Hard Tide,compAmount,50
+Hard Tide,tubeDrive,0
+Hard Tide,mutateOn,0
+Hard Tide,mutateRatio,3
+Hard Tide,mutateMix,50
+Hard Tide,delayMix,12
+Hard Tide,delayTime,300
+Hard Tide,delaySync,2
+Hard Tide,delayFeedback,30
+Hard Tide,delayPingPong,1
+Hard Tide,reverbMix,12
+Hard Tide,reverbSize,50
+Hard Tide,reverbDecay,45
+Hard Tide,reverbDamping,50
+Hard Tide,width,100
+Hard Tide,v01_on,1
+Hard Tide,v01_mode,0
+Hard Tide,v01_interval,8
+Hard Tide,v01_semis,4
+Hard Tide,v01_octave,0
+Hard Tide,v01_cents,0
+Hard Tide,v01_formant,0
+Hard Tide,v01_level,0
+Hard Tide,v01_pan,-0.35
+Hard Tide,v02_on,1
+Hard Tide,v02_mode,0
+Hard Tide,v02_interval,4
+Hard Tide,v02_semis,4
+Hard Tide,v02_octave,0
+Hard Tide,v02_cents,0
+Hard Tide,v02_formant,0
+Hard Tide,v02_level,0
+Hard Tide,v02_pan,0.35
+Hard Tide,v03_on,0
+Hard Tide,v03_mode,0
+Hard Tide,v03_interval,10
+Hard Tide,v03_semis,4
+Hard Tide,v03_octave,0
+Hard Tide,v03_cents,0
+Hard Tide,v03_formant,0
+Hard Tide,v03_level,0
+Hard Tide,v03_pan,-0.6
+Hard Tide,v04_on,0
+Hard Tide,v04_mode,0
+Hard Tide,v04_interval,6
+Hard Tide,v04_semis,4
+Hard Tide,v04_octave,-1
+Hard Tide,v04_cents,0
+Hard Tide,v04_formant,0
+Hard Tide,v04_level,0
+Hard Tide,v04_pan,0.6
+Robot Current,output,0
+Robot Current,bypass,0
+Robot Current,key,0
+Robot Current,scale,0
+Robot Current,harmonyOn,0
+Robot Current,harmonyLevel,-3
+Robot Current,dryLevel,0
+Robot Current,consonants,30
+Robot Current,glide,30
+Robot Current,tuneOn,1
+Robot Current,retune,0
+Robot Current,tuneVibrato,0
+Robot Current,humanize,0
+Robot Current,flexTune,0
+Robot Current,leadPitch,0
+Robot Current,leadFormant,0
+Robot Current,naturalness,30
+Robot Current,duetOn,0
+Robot Current,duetLevel,-3
+Robot Current,duetSpread,50
+Robot Current,eqLowCut,20
+Robot Current,eqPresence,0
+Robot Current,eqAir,0
+Robot Current,compAmount,40
+Robot Current,tubeDrive,0
+Robot Current,mutateOn,1
+Robot Current,mutateRatio,2
+Robot Current,mutateMix,35
+Robot Current,delayMix,0
+Robot Current,delayTime,300
+Robot Current,delaySync,4
+Robot Current,delayFeedback,30
+Robot Current,delayPingPong,1
+Robot Current,reverbMix,0
+Robot Current,reverbSize,50
+Robot Current,reverbDecay,45
+Robot Current,reverbDamping,50
+Robot Current,width,100
+Robot Current,v01_on,1
+Robot Current,v01_mode,0
+Robot Current,v01_interval,8
+Robot Current,v01_semis,4
+Robot Current,v01_octave,0
+Robot Current,v01_cents,0
+Robot Current,v01_formant,0
+Robot Current,v01_level,0
+Robot Current,v01_pan,-0.35
+Robot Current,v02_on,1
+Robot Current,v02_mode,0
+Robot Current,v02_interval,4
+Robot Current,v02_semis,4
+Robot Current,v02_octave,0
+Robot Current,v02_cents,0
+Robot Current,v02_formant,0
+Robot Current,v02_level,0
+Robot Current,v02_pan,0.35
+Robot Current,v03_on,0
+Robot Current,v03_mode,0
+Robot Current,v03_interval,10
+Robot Current,v03_semis,4
+Robot Current,v03_octave,0
+Robot Current,v03_cents,0
+Robot Current,v03_formant,0
+Robot Current,v03_level,0
+Robot Current,v03_pan,-0.6
+Robot Current,v04_on,0
+Robot Current,v04_mode,0
+Robot Current,v04_interval,6
+Robot Current,v04_semis,4
+Robot Current,v04_octave,-1
+Robot Current,v04_cents,0
+Robot Current,v04_formant,0
+Robot Current,v04_level,0
+Robot Current,v04_pan,0.6
+Chrome Reef,output,0
+Chrome Reef,bypass,0
+Chrome Reef,key,0
+Chrome Reef,scale,0
+Chrome Reef,harmonyOn,0
+Chrome Reef,harmonyLevel,-3
+Chrome Reef,dryLevel,0
+Chrome Reef,consonants,30
+Chrome Reef,glide,30
+Chrome Reef,tuneOn,1
+Chrome Reef,retune,5
+Chrome Reef,tuneVibrato,0
+Chrome Reef,humanize,0
+Chrome Reef,flexTune,0
+Chrome Reef,leadPitch,0
+Chrome Reef,leadFormant,0
+Chrome Reef,naturalness,30
+Chrome Reef,duetOn,0
+Chrome Reef,duetLevel,-3
+Chrome Reef,duetSpread,50
+Chrome Reef,eqLowCut,20
+Chrome Reef,eqPresence,0
+Chrome Reef,eqAir,0
+Chrome Reef,compAmount,55
+Chrome Reef,tubeDrive,40
+Chrome Reef,mutateOn,0
+Chrome Reef,mutateRatio,3
+Chrome Reef,mutateMix,50
+Chrome Reef,delayMix,20
+Chrome Reef,delayTime,300
+Chrome Reef,delaySync,3
+Chrome Reef,delayFeedback,40
+Chrome Reef,delayPingPong,1
+Chrome Reef,reverbMix,0
+Chrome Reef,reverbSize,50
+Chrome Reef,reverbDecay,45
+Chrome Reef,reverbDamping,50
+Chrome Reef,width,100
+Chrome Reef,v01_on,1
+Chrome Reef,v01_mode,0
+Chrome Reef,v01_interval,8
+Chrome Reef,v01_semis,4
+Chrome Reef,v01_octave,0
+Chrome Reef,v01_cents,0
+Chrome Reef,v01_formant,0
+Chrome Reef,v01_level,0
+Chrome Reef,v01_pan,-0.35
+Chrome Reef,v02_on,1
+Chrome Reef,v02_mode,0
+Chrome Reef,v02_interval,4
+Chrome Reef,v02_semis,4
+Chrome Reef,v02_octave,0
+Chrome Reef,v02_cents,0
+Chrome Reef,v02_formant,0
+Chrome Reef,v02_level,0
+Chrome Reef,v02_pan,0.35
+Chrome Reef,v03_on,0
+Chrome Reef,v03_mode,0
+Chrome Reef,v03_interval,10
+Chrome Reef,v03_semis,4
+Chrome Reef,v03_octave,0
+Chrome Reef,v03_cents,0
+Chrome Reef,v03_formant,0
+Chrome Reef,v03_level,0
+Chrome Reef,v03_pan,-0.6
+Chrome Reef,v04_on,0
+Chrome Reef,v04_mode,0
+Chrome Reef,v04_interval,6
+Chrome Reef,v04_semis,4
+Chrome Reef,v04_octave,-1
+Chrome Reef,v04_cents,0
+Chrome Reef,v04_formant,0
+Chrome Reef,v04_level,0
+Chrome Reef,v04_pan,0.6
+Snap Back,output,0
+Snap Back,bypass,0
+Snap Back,key,0
+Snap Back,scale,0
+Snap Back,harmonyOn,0
+Snap Back,harmonyLevel,-3
+Snap Back,dryLevel,0
+Snap Back,consonants,30
+Snap Back,glide,30
+Snap Back,tuneOn,1
+Snap Back,retune,10
+Snap Back,tuneVibrato,20
+Snap Back,humanize,0
+Snap Back,flexTune,0
+Snap Back,leadPitch,0
+Snap Back,leadFormant,0
+Snap Back,naturalness,30
+Snap Back,duetOn,0
+Snap Back,duetLevel,-3
+Snap Back,duetSpread,50
+Snap Back,eqLowCut,20
+Snap Back,eqPresence,2
+Snap Back,eqAir,0
+Snap Back,compAmount,0
+Snap Back,tubeDrive,0
+Snap Back,mutateOn,0
+Snap Back,mutateRatio,3
+Snap Back,mutateMix,50
+Snap Back,delayMix,0
+Snap Back,delayTime,300
+Snap Back,delaySync,4
+Snap Back,delayFeedback,30
+Snap Back,delayPingPong,1
+Snap Back,reverbMix,0
+Snap Back,reverbSize,50
+Snap Back,reverbDecay,45
+Snap Back,reverbDamping,50
+Snap Back,width,100
+Snap Back,v01_on,1
+Snap Back,v01_mode,0
+Snap Back,v01_interval,8
+Snap Back,v01_semis,4
+Snap Back,v01_octave,0
+Snap Back,v01_cents,0
+Snap Back,v01_formant,0
+Snap Back,v01_level,0
+Snap Back,v01_pan,-0.35
+Snap Back,v02_on,1
+Snap Back,v02_mode,0
+Snap Back,v02_interval,4
+Snap Back,v02_semis,4
+Snap Back,v02_octave,0
+Snap Back,v02_cents,0
+Snap Back,v02_formant,0
+Snap Back,v02_level,0
+Snap Back,v02_pan,0.35
+Snap Back,v03_on,0
+Snap Back,v03_mode,0
+Snap Back,v03_interval,10
+Snap Back,v03_semis,4
+Snap Back,v03_octave,0
+Snap Back,v03_cents,0
+Snap Back,v03_formant,0
+Snap Back,v03_level,0
+Snap Back,v03_pan,-0.6
+Snap Back,v04_on,0
+Snap Back,v04_mode,0
+Snap Back,v04_interval,6
+Snap Back,v04_semis,4
+Snap Back,v04_octave,-1
+Snap Back,v04_cents,0
+Snap Back,v04_formant,0
+Snap Back,v04_level,0
+Snap Back,v04_pan,0.6
+Thirds Up,output,0
+Thirds Up,bypass,0
+Thirds Up,key,0
+Thirds Up,scale,0
+Thirds Up,harmonyOn,1
+Thirds Up,harmonyLevel,-3
+Thirds Up,dryLevel,0
+Thirds Up,consonants,30
+Thirds Up,glide,30
+Thirds Up,tuneOn,1
+Thirds Up,retune,30
+Thirds Up,tuneVibrato,100
+Thirds Up,humanize,0
+Thirds Up,flexTune,0
+Thirds Up,leadPitch,0
+Thirds Up,leadFormant,0
+Thirds Up,naturalness,30
+Thirds Up,duetOn,0
+Thirds Up,duetLevel,-3
+Thirds Up,duetSpread,50
+Thirds Up,eqLowCut,20
+Thirds Up,eqPresence,0
+Thirds Up,eqAir,0
+Thirds Up,compAmount,0
+Thirds Up,tubeDrive,0
+Thirds Up,mutateOn,0
+Thirds Up,mutateRatio,3
+Thirds Up,mutateMix,50
+Thirds Up,delayMix,0
+Thirds Up,delayTime,300
+Thirds Up,delaySync,4
+Thirds Up,delayFeedback,30
+Thirds Up,delayPingPong,1
+Thirds Up,reverbMix,0
+Thirds Up,reverbSize,50
+Thirds Up,reverbDecay,45
+Thirds Up,reverbDamping,50
+Thirds Up,width,100
+Thirds Up,v01_on,1
+Thirds Up,v01_mode,0
+Thirds Up,v01_interval,8
+Thirds Up,v01_semis,4
+Thirds Up,v01_octave,0
+Thirds Up,v01_cents,0
+Thirds Up,v01_formant,0
+Thirds Up,v01_level,-2
+Thirds Up,v01_pan,-0.3
+Thirds Up,v02_on,0
+Thirds Up,v02_mode,0
+Thirds Up,v02_interval,4
+Thirds Up,v02_semis,4
+Thirds Up,v02_octave,0
+Thirds Up,v02_cents,0
+Thirds Up,v02_formant,0
+Thirds Up,v02_level,0
+Thirds Up,v02_pan,0.35
+Thirds Up,v03_on,0
+Thirds Up,v03_mode,0
+Thirds Up,v03_interval,10
+Thirds Up,v03_semis,4
+Thirds Up,v03_octave,0
+Thirds Up,v03_cents,0
+Thirds Up,v03_formant,0
+Thirds Up,v03_level,0
+Thirds Up,v03_pan,-0.6
+Thirds Up,v04_on,0
+Thirds Up,v04_mode,0
+Thirds Up,v04_interval,6
+Thirds Up,v04_semis,4
+Thirds Up,v04_octave,-1
+Thirds Up,v04_cents,0
+Thirds Up,v04_formant,0
+Thirds Up,v04_level,0
+Thirds Up,v04_pan,0.6
+Two-Part Tide,output,0
+Two-Part Tide,bypass,0
+Two-Part Tide,key,0
+Two-Part Tide,scale,0
+Two-Part Tide,harmonyOn,1
+Two-Part Tide,harmonyLevel,-3
+Two-Part Tide,dryLevel,0
+Two-Part Tide,consonants,30
+Two-Part Tide,glide,30
+Two-Part Tide,tuneOn,1
+Two-Part Tide,retune,30
+Two-Part Tide,tuneVibrato,100
+Two-Part Tide,humanize,0
+Two-Part Tide,flexTune,0
+Two-Part Tide,leadPitch,0
+Two-Part Tide,leadFormant,0
+Two-Part Tide,naturalness,30
+Two-Part Tide,duetOn,0
+Two-Part Tide,duetLevel,-3
+Two-Part Tide,duetSpread,50
+Two-Part Tide,eqLowCut,20
+Two-Part Tide,eqPresence,0
+Two-Part Tide,eqAir,0
+Two-Part Tide,compAmount,0
+Two-Part Tide,tubeDrive,0
+Two-Part Tide,mutateOn,0
+Two-Part Tide,mutateRatio,3
+Two-Part Tide,mutateMix,50
+Two-Part Tide,delayMix,0
+Two-Part Tide,delayTime,300
+Two-Part Tide,delaySync,4
+Two-Part Tide,delayFeedback,30
+Two-Part Tide,delayPingPong,1
+Two-Part Tide,reverbMix,15
+Two-Part Tide,reverbSize,50
+Two-Part Tide,reverbDecay,45
+Two-Part Tide,reverbDamping,50
+Two-Part Tide,width,100
+Two-Part Tide,v01_on,1
+Two-Part Tide,v01_mode,0
+Two-Part Tide,v01_interval,8
+Two-Part Tide,v01_semis,4
+Two-Part Tide,v01_octave,0
+Two-Part Tide,v01_cents,0
+Two-Part Tide,v01_formant,0
+Two-Part Tide,v01_level,0
+Two-Part Tide,v01_pan,-0.4
+Two-Part Tide,v02_on,1
+Two-Part Tide,v02_mode,0
+Two-Part Tide,v02_interval,4
+Two-Part Tide,v02_semis,4
+Two-Part Tide,v02_octave,0
+Two-Part Tide,v02_cents,0
+Two-Part Tide,v02_formant,0
+Two-Part Tide,v02_level,0
+Two-Part Tide,v02_pan,0.4
+Two-Part Tide,v03_on,0
+Two-Part Tide,v03_mode,0
+Two-Part Tide,v03_interval,10
+Two-Part Tide,v03_semis,4
+Two-Part Tide,v03_octave,0
+Two-Part Tide,v03_cents,0
+Two-Part Tide,v03_formant,0
+Two-Part Tide,v03_level,0
+Two-Part Tide,v03_pan,-0.6
+Two-Part Tide,v04_on,0
+Two-Part Tide,v04_mode,0
+Two-Part Tide,v04_interval,6
+Two-Part Tide,v04_semis,4
+Two-Part Tide,v04_octave,-1
+Two-Part Tide,v04_cents,0
+Two-Part Tide,v04_formant,0
+Two-Part Tide,v04_level,0
+Two-Part Tide,v04_pan,0.6
+Open Fifths,output,0
+Open Fifths,bypass,0
+Open Fifths,key,0
+Open Fifths,scale,0
+Open Fifths,harmonyOn,1
+Open Fifths,harmonyLevel,-3
+Open Fifths,dryLevel,0
+Open Fifths,consonants,30
+Open Fifths,glide,30
+Open Fifths,tuneOn,0
+Open Fifths,retune,25
+Open Fifths,tuneVibrato,100
+Open Fifths,humanize,0
+Open Fifths,flexTune,0
+Open Fifths,leadPitch,0
+Open Fifths,leadFormant,0
+Open Fifths,naturalness,40
+Open Fifths,duetOn,0
+Open Fifths,duetLevel,-3
+Open Fifths,duetSpread,50
+Open Fifths,eqLowCut,20
+Open Fifths,eqPresence,0
+Open Fifths,eqAir,0
+Open Fifths,compAmount,0
+Open Fifths,tubeDrive,0
+Open Fifths,mutateOn,0
+Open Fifths,mutateRatio,3
+Open Fifths,mutateMix,50
+Open Fifths,delayMix,0
+Open Fifths,delayTime,300
+Open Fifths,delaySync,4
+Open Fifths,delayFeedback,30
+Open Fifths,delayPingPong,1
+Open Fifths,reverbMix,18
+Open Fifths,reverbSize,50
+Open Fifths,reverbDecay,45
+Open Fifths,reverbDamping,50
+Open Fifths,width,100
+Open Fifths,v01_on,1
+Open Fifths,v01_mode,0
+Open Fifths,v01_interval,10
+Open Fifths,v01_semis,4
+Open Fifths,v01_octave,0
+Open Fifths,v01_cents,0
+Open Fifths,v01_formant,0
+Open Fifths,v01_level,-2
+Open Fifths,v01_pan,-0.5
+Open Fifths,v02_on,1
+Open Fifths,v02_mode,0
+Open Fifths,v02_interval,6
+Open Fifths,v02_semis,4
+Open Fifths,v02_octave,-1
+Open Fifths,v02_cents,0
+Open Fifths,v02_formant,1.5
+Open Fifths,v02_level,-4
+Open Fifths,v02_pan,0.5
+Open Fifths,v03_on,0
+Open Fifths,v03_mode,0
+Open Fifths,v03_interval,10
+Open Fifths,v03_semis,4
+Open Fifths,v03_octave,0
+Open Fifths,v03_cents,0
+Open Fifths,v03_formant,0
+Open Fifths,v03_level,0
+Open Fifths,v03_pan,-0.6
+Open Fifths,v04_on,0
+Open Fifths,v04_mode,0
+Open Fifths,v04_interval,6
+Open Fifths,v04_semis,4
+Open Fifths,v04_octave,-1
+Open Fifths,v04_cents,0
+Open Fifths,v04_formant,0
+Open Fifths,v04_level,0
+Open Fifths,v04_pan,0.6
+Gospel Stack,output,0
+Gospel Stack,bypass,0
+Gospel Stack,key,0
+Gospel Stack,scale,0
+Gospel Stack,harmonyOn,1
+Gospel Stack,harmonyLevel,-3
+Gospel Stack,dryLevel,0
+Gospel Stack,consonants,30
+Gospel Stack,glide,30
+Gospel Stack,tuneOn,1
+Gospel Stack,retune,35
+Gospel Stack,tuneVibrato,100
+Gospel Stack,humanize,0
+Gospel Stack,flexTune,0
+Gospel Stack,leadPitch,0
+Gospel Stack,leadFormant,0
+Gospel Stack,naturalness,50
+Gospel Stack,duetOn,0
+Gospel Stack,duetLevel,-3
+Gospel Stack,duetSpread,50
+Gospel Stack,eqLowCut,20
+Gospel Stack,eqPresence,0
+Gospel Stack,eqAir,0
+Gospel Stack,compAmount,0
+Gospel Stack,tubeDrive,0
+Gospel Stack,mutateOn,0
+Gospel Stack,mutateRatio,3
+Gospel Stack,mutateMix,50
+Gospel Stack,delayMix,0
+Gospel Stack,delayTime,300
+Gospel Stack,delaySync,4
+Gospel Stack,delayFeedback,30
+Gospel Stack,delayPingPong,1
+Gospel Stack,reverbMix,25
+Gospel Stack,reverbSize,50
+Gospel Stack,reverbDecay,45
+Gospel Stack,reverbDamping,50
+Gospel Stack,width,100
+Gospel Stack,v01_on,1
+Gospel Stack,v01_mode,0
+Gospel Stack,v01_interval,8
+Gospel Stack,v01_semis,4
+Gospel Stack,v01_octave,0
+Gospel Stack,v01_cents,0
+Gospel Stack,v01_formant,0
+Gospel Stack,v01_level,-1
+Gospel Stack,v01_pan,-0.5
+Gospel Stack,v02_on,1
+Gospel Stack,v02_mode,0
+Gospel Stack,v02_interval,10
+Gospel Stack,v02_semis,4
+Gospel Stack,v02_octave,0
+Gospel Stack,v02_cents,0
+Gospel Stack,v02_formant,0
+Gospel Stack,v02_level,-3
+Gospel Stack,v02_pan,0.5
+Gospel Stack,v03_on,1
+Gospel Stack,v03_mode,0
+Gospel Stack,v03_interval,4
+Gospel Stack,v03_semis,4
+Gospel Stack,v03_octave,0
+Gospel Stack,v03_cents,0
+Gospel Stack,v03_formant,0
+Gospel Stack,v03_level,-3
+Gospel Stack,v03_pan,-0.25
+Gospel Stack,v04_on,1
+Gospel Stack,v04_mode,0
+Gospel Stack,v04_interval,6
+Gospel Stack,v04_semis,4
+Gospel Stack,v04_octave,-1
+Gospel Stack,v04_cents,0
+Gospel Stack,v04_formant,2
+Gospel Stack,v04_level,-6
+Gospel Stack,v04_pan,0.25
+Sixths Sweet,output,0
+Sixths Sweet,bypass,0
+Sixths Sweet,key,0
+Sixths Sweet,scale,0
+Sixths Sweet,harmonyOn,1
+Sixths Sweet,harmonyLevel,-3
+Sixths Sweet,dryLevel,0
+Sixths Sweet,consonants,30
+Sixths Sweet,glide,30
+Sixths Sweet,tuneOn,0
+Sixths Sweet,retune,25
+Sixths Sweet,tuneVibrato,100
+Sixths Sweet,humanize,0
+Sixths Sweet,flexTune,0
+Sixths Sweet,leadPitch,0
+Sixths Sweet,leadFormant,0
+Sixths Sweet,naturalness,30
+Sixths Sweet,duetOn,0
+Sixths Sweet,duetLevel,-3
+Sixths Sweet,duetSpread,50
+Sixths Sweet,eqLowCut,20
+Sixths Sweet,eqPresence,0
+Sixths Sweet,eqAir,0
+Sixths Sweet,compAmount,0
+Sixths Sweet,tubeDrive,0
+Sixths Sweet,mutateOn,0
+Sixths Sweet,mutateRatio,3
+Sixths Sweet,mutateMix,50
+Sixths Sweet,delayMix,0
+Sixths Sweet,delayTime,300
+Sixths Sweet,delaySync,4
+Sixths Sweet,delayFeedback,30
+Sixths Sweet,delayPingPong,1
+Sixths Sweet,reverbMix,0
+Sixths Sweet,reverbSize,50
+Sixths Sweet,reverbDecay,45
+Sixths Sweet,reverbDamping,50
+Sixths Sweet,width,100
+Sixths Sweet,v01_on,1
+Sixths Sweet,v01_mode,0
+Sixths Sweet,v01_interval,11
+Sixths Sweet,v01_semis,4
+Sixths Sweet,v01_octave,0
+Sixths Sweet,v01_cents,0
+Sixths Sweet,v01_formant,0
+Sixths Sweet,v01_level,-2
+Sixths Sweet,v01_pan,-0.4
+Sixths Sweet,v02_on,1
+Sixths Sweet,v02_mode,0
+Sixths Sweet,v02_interval,8
+Sixths Sweet,v02_semis,4
+Sixths Sweet,v02_octave,0
+Sixths Sweet,v02_cents,0
+Sixths Sweet,v02_formant,0
+Sixths Sweet,v02_level,-3
+Sixths Sweet,v02_pan,0.4
+Sixths Sweet,v03_on,0
+Sixths Sweet,v03_mode,0
+Sixths Sweet,v03_interval,10
+Sixths Sweet,v03_semis,4
+Sixths Sweet,v03_octave,0
+Sixths Sweet,v03_cents,0
+Sixths Sweet,v03_formant,0
+Sixths Sweet,v03_level,0
+Sixths Sweet,v03_pan,-0.6
+Sixths Sweet,v04_on,0
+Sixths Sweet,v04_mode,0
+Sixths Sweet,v04_interval,6
+Sixths Sweet,v04_semis,4
+Sixths Sweet,v04_octave,-1
+Sixths Sweet,v04_cents,0
+Sixths Sweet,v04_formant,0
+Sixths Sweet,v04_level,0
+Sixths Sweet,v04_pan,0.6
+Octave Bloom,output,0
+Octave Bloom,bypass,0
+Octave Bloom,key,0
+Octave Bloom,scale,0
+Octave Bloom,harmonyOn,1
+Octave Bloom,harmonyLevel,-3
+Octave Bloom,dryLevel,0
+Octave Bloom,consonants,30
+Octave Bloom,glide,30
+Octave Bloom,tuneOn,0
+Octave Bloom,retune,25
+Octave Bloom,tuneVibrato,100
+Octave Bloom,humanize,0
+Octave Bloom,flexTune,0
+Octave Bloom,leadPitch,0
+Octave Bloom,leadFormant,0
+Octave Bloom,naturalness,35
+Octave Bloom,duetOn,0
+Octave Bloom,duetLevel,-3
+Octave Bloom,duetSpread,50
+Octave Bloom,eqLowCut,20
+Octave Bloom,eqPresence,0
+Octave Bloom,eqAir,0
+Octave Bloom,compAmount,0
+Octave Bloom,tubeDrive,0
+Octave Bloom,mutateOn,0
+Octave Bloom,mutateRatio,3
+Octave Bloom,mutateMix,50
+Octave Bloom,delayMix,0
+Octave Bloom,delayTime,300
+Octave Bloom,delaySync,4
+Octave Bloom,delayFeedback,30
+Octave Bloom,delayPingPong,1
+Octave Bloom,reverbMix,0
+Octave Bloom,reverbSize,50
+Octave Bloom,reverbDecay,45
+Octave Bloom,reverbDamping,50
+Octave Bloom,width,100
+Octave Bloom,v01_on,1
+Octave Bloom,v01_mode,0
+Octave Bloom,v01_interval,6
+Octave Bloom,v01_semis,4
+Octave Bloom,v01_octave,1
+Octave Bloom,v01_cents,0
+Octave Bloom,v01_formant,-3
+Octave Bloom,v01_level,-6
+Octave Bloom,v01_pan,-0.35
+Octave Bloom,v02_on,1
+Octave Bloom,v02_mode,0
+Octave Bloom,v02_interval,6
+Octave Bloom,v02_semis,4
+Octave Bloom,v02_octave,-1
+Octave Bloom,v02_cents,0
+Octave Bloom,v02_formant,2.5
+Octave Bloom,v02_level,-4
+Octave Bloom,v02_pan,0.35
+Octave Bloom,v03_on,0
+Octave Bloom,v03_mode,0
+Octave Bloom,v03_interval,10
+Octave Bloom,v03_semis,4
+Octave Bloom,v03_octave,0
+Octave Bloom,v03_cents,0
+Octave Bloom,v03_formant,0
+Octave Bloom,v03_level,0
+Octave Bloom,v03_pan,-0.6
+Octave Bloom,v04_on,0
+Octave Bloom,v04_mode,0
+Octave Bloom,v04_interval,6
+Octave Bloom,v04_semis,4
+Octave Bloom,v04_octave,-1
+Octave Bloom,v04_cents,0
+Octave Bloom,v04_formant,0
+Octave Bloom,v04_level,0
+Octave Bloom,v04_pan,0.6
+Fourth Line,output,0
+Fourth Line,bypass,0
+Fourth Line,key,0
+Fourth Line,scale,0
+Fourth Line,harmonyOn,1
+Fourth Line,harmonyLevel,-3
+Fourth Line,dryLevel,0
+Fourth Line,consonants,30
+Fourth Line,glide,30
+Fourth Line,tuneOn,0
+Fourth Line,retune,25
+Fourth Line,tuneVibrato,100
+Fourth Line,humanize,0
+Fourth Line,flexTune,0
+Fourth Line,leadPitch,0
+Fourth Line,leadFormant,0
+Fourth Line,naturalness,30
+Fourth Line,duetOn,0
+Fourth Line,duetLevel,-3
+Fourth Line,duetSpread,50
+Fourth Line,eqLowCut,20
+Fourth Line,eqPresence,0
+Fourth Line,eqAir,0
+Fourth Line,compAmount,0
+Fourth Line,tubeDrive,0
+Fourth Line,mutateOn,0
+Fourth Line,mutateRatio,3
+Fourth Line,mutateMix,50
+Fourth Line,delayMix,0
+Fourth Line,delayTime,300
+Fourth Line,delaySync,4
+Fourth Line,delayFeedback,30
+Fourth Line,delayPingPong,1
+Fourth Line,reverbMix,0
+Fourth Line,reverbSize,50
+Fourth Line,reverbDecay,45
+Fourth Line,reverbDamping,50
+Fourth Line,width,100
+Fourth Line,v01_on,1
+Fourth Line,v01_mode,0
+Fourth Line,v01_interval,9
+Fourth Line,v01_semis,4
+Fourth Line,v01_octave,0
+Fourth Line,v01_cents,0
+Fourth Line,v01_formant,0
+Fourth Line,v01_level,-2
+Fourth Line,v01_pan,0.3
+Fourth Line,v02_on,0
+Fourth Line,v02_mode,0
+Fourth Line,v02_interval,4
+Fourth Line,v02_semis,4
+Fourth Line,v02_octave,0
+Fourth Line,v02_cents,0
+Fourth Line,v02_formant,0
+Fourth Line,v02_level,0
+Fourth Line,v02_pan,0.35
+Fourth Line,v03_on,0
+Fourth Line,v03_mode,0
+Fourth Line,v03_interval,10
+Fourth Line,v03_semis,4
+Fourth Line,v03_octave,0
+Fourth Line,v03_cents,0
+Fourth Line,v03_formant,0
+Fourth Line,v03_level,0
+Fourth Line,v03_pan,-0.6
+Fourth Line,v04_on,0
+Fourth Line,v04_mode,0
+Fourth Line,v04_interval,6
+Fourth Line,v04_semis,4
+Fourth Line,v04_octave,-1
+Fourth Line,v04_cents,0
+Fourth Line,v04_formant,0
+Fourth Line,v04_level,0
+Fourth Line,v04_pan,0.6
+Harbour Choir,output,0
+Harbour Choir,bypass,0
+Harbour Choir,key,0
+Harbour Choir,scale,0
+Harbour Choir,harmonyOn,1
+Harbour Choir,harmonyLevel,-2
+Harbour Choir,dryLevel,0
+Harbour Choir,consonants,30
+Harbour Choir,glide,30
+Harbour Choir,tuneOn,0
+Harbour Choir,retune,25
+Harbour Choir,tuneVibrato,100
+Harbour Choir,humanize,0
+Harbour Choir,flexTune,0
+Harbour Choir,leadPitch,0
+Harbour Choir,leadFormant,0
+Harbour Choir,naturalness,80
+Harbour Choir,duetOn,0
+Harbour Choir,duetLevel,-3
+Harbour Choir,duetSpread,50
+Harbour Choir,eqLowCut,20
+Harbour Choir,eqPresence,0
+Harbour Choir,eqAir,0
+Harbour Choir,compAmount,0
+Harbour Choir,tubeDrive,0
+Harbour Choir,mutateOn,0
+Harbour Choir,mutateRatio,3
+Harbour Choir,mutateMix,50
+Harbour Choir,delayMix,0
+Harbour Choir,delayTime,300
+Harbour Choir,delaySync,4
+Harbour Choir,delayFeedback,30
+Harbour Choir,delayPingPong,1
+Harbour Choir,reverbMix,35
+Harbour Choir,reverbSize,50
+Harbour Choir,reverbDecay,60
+Harbour Choir,reverbDamping,50
+Harbour Choir,width,140
+Harbour Choir,v01_on,1
+Harbour Choir,v01_mode,0
+Harbour Choir,v01_interval,8
+Harbour Choir,v01_semis,4
+Harbour Choir,v01_octave,0
+Harbour Choir,v01_cents,0
+Harbour Choir,v01_formant,0
+Harbour Choir,v01_level,0
+Harbour Choir,v01_pan,-0.6
+Harbour Choir,v02_on,1
+Harbour Choir,v02_mode,0
+Harbour Choir,v02_interval,10
+Harbour Choir,v02_semis,4
+Harbour Choir,v02_octave,0
+Harbour Choir,v02_cents,0
+Harbour Choir,v02_formant,0
+Harbour Choir,v02_level,-2
+Harbour Choir,v02_pan,0.6
+Harbour Choir,v03_on,1
+Harbour Choir,v03_mode,0
+Harbour Choir,v03_interval,4
+Harbour Choir,v03_semis,4
+Harbour Choir,v03_octave,0
+Harbour Choir,v03_cents,0
+Harbour Choir,v03_formant,0
+Harbour Choir,v03_level,-2
+Harbour Choir,v03_pan,-0.3
+Harbour Choir,v04_on,1
+Harbour Choir,v04_mode,0
+Harbour Choir,v04_interval,6
+Harbour Choir,v04_semis,4
+Harbour Choir,v04_octave,-1
+Harbour Choir,v04_cents,0
+Harbour Choir,v04_formant,2
+Harbour Choir,v04_level,-5
+Harbour Choir,v04_pan,0.3
+Cathedral Tide,output,0
+Cathedral Tide,bypass,0
+Cathedral Tide,key,0
+Cathedral Tide,scale,0
+Cathedral Tide,harmonyOn,1
+Cathedral Tide,harmonyLevel,-3
+Cathedral Tide,dryLevel,0
+Cathedral Tide,consonants,30
+Cathedral Tide,glide,30
+Cathedral Tide,tuneOn,0
+Cathedral Tide,retune,25
+Cathedral Tide,tuneVibrato,100
+Cathedral Tide,humanize,0
+Cathedral Tide,flexTune,0
+Cathedral Tide,leadPitch,0
+Cathedral Tide,leadFormant,0
+Cathedral Tide,naturalness,70
+Cathedral Tide,duetOn,0
+Cathedral Tide,duetLevel,-3
+Cathedral Tide,duetSpread,50
+Cathedral Tide,eqLowCut,20
+Cathedral Tide,eqPresence,0
+Cathedral Tide,eqAir,0
+Cathedral Tide,compAmount,0
+Cathedral Tide,tubeDrive,0
+Cathedral Tide,mutateOn,0
+Cathedral Tide,mutateRatio,3
+Cathedral Tide,mutateMix,50
+Cathedral Tide,delayMix,0
+Cathedral Tide,delayTime,300
+Cathedral Tide,delaySync,4
+Cathedral Tide,delayFeedback,30
+Cathedral Tide,delayPingPong,1
+Cathedral Tide,reverbMix,50
+Cathedral Tide,reverbSize,85
+Cathedral Tide,reverbDecay,85
+Cathedral Tide,reverbDamping,50
+Cathedral Tide,width,160
+Cathedral Tide,v01_on,1
+Cathedral Tide,v01_mode,0
+Cathedral Tide,v01_interval,10
+Cathedral Tide,v01_semis,4
+Cathedral Tide,v01_octave,0
+Cathedral Tide,v01_cents,0
+Cathedral Tide,v01_formant,0
+Cathedral Tide,v01_level,-2
+Cathedral Tide,v01_pan,-0.7
+Cathedral Tide,v02_on,1
+Cathedral Tide,v02_mode,0
+Cathedral Tide,v02_interval,6
+Cathedral Tide,v02_semis,4
+Cathedral Tide,v02_octave,-1
+Cathedral Tide,v02_cents,0
+Cathedral Tide,v02_formant,2
+Cathedral Tide,v02_level,-3
+Cathedral Tide,v02_pan,0.7
+Cathedral Tide,v03_on,1
+Cathedral Tide,v03_mode,0
+Cathedral Tide,v03_interval,6
+Cathedral Tide,v03_semis,4
+Cathedral Tide,v03_octave,1
+Cathedral Tide,v03_cents,0
+Cathedral Tide,v03_formant,-3
+Cathedral Tide,v03_level,-8
+Cathedral Tide,v03_pan,0
+Cathedral Tide,v04_on,0
+Cathedral Tide,v04_mode,0
+Cathedral Tide,v04_interval,6
+Cathedral Tide,v04_semis,4
+Cathedral Tide,v04_octave,-1
+Cathedral Tide,v04_cents,0
+Cathedral Tide,v04_formant,0
+Cathedral Tide,v04_level,0
+Cathedral Tide,v04_pan,0.6
+Small Ensemble,output,0
+Small Ensemble,bypass,0
+Small Ensemble,key,0
+Small Ensemble,scale,0
+Small Ensemble,harmonyOn,1
+Small Ensemble,harmonyLevel,-3
+Small Ensemble,dryLevel,0
+Small Ensemble,consonants,30
+Small Ensemble,glide,30
+Small Ensemble,tuneOn,0
+Small Ensemble,retune,25
+Small Ensemble,tuneVibrato,100
+Small Ensemble,humanize,0
+Small Ensemble,flexTune,0
+Small Ensemble,leadPitch,0
+Small Ensemble,leadFormant,0
+Small Ensemble,naturalness,60
+Small Ensemble,duetOn,0
+Small Ensemble,duetLevel,-3
+Small Ensemble,duetSpread,50
+Small Ensemble,eqLowCut,20
+Small Ensemble,eqPresence,0
+Small Ensemble,eqAir,0
+Small Ensemble,compAmount,0
+Small Ensemble,tubeDrive,0
+Small Ensemble,mutateOn,0
+Small Ensemble,mutateRatio,3
+Small Ensemble,mutateMix,50
+Small Ensemble,delayMix,0
+Small Ensemble,delayTime,300
+Small Ensemble,delaySync,4
+Small Ensemble,delayFeedback,30
+Small Ensemble,delayPingPong,1
+Small Ensemble,reverbMix,20
+Small Ensemble,reverbSize,50
+Small Ensemble,reverbDecay,45
+Small Ensemble,reverbDamping,50
+Small Ensemble,width,100
+Small Ensemble,v01_on,1
+Small Ensemble,v01_mode,0
+Small Ensemble,v01_interval,8
+Small Ensemble,v01_semis,4
+Small Ensemble,v01_octave,0
+Small Ensemble,v01_cents,0
+Small Ensemble,v01_formant,0.5
+Small Ensemble,v01_level,-2
+Small Ensemble,v01_pan,-0.45
+Small Ensemble,v02_on,1
+Small Ensemble,v02_mode,0
+Small Ensemble,v02_interval,4
+Small Ensemble,v02_semis,4
+Small Ensemble,v02_octave,0
+Small Ensemble,v02_cents,0
+Small Ensemble,v02_formant,-0.5
+Small Ensemble,v02_level,-2
+Small Ensemble,v02_pan,0.45
+Small Ensemble,v03_on,1
+Small Ensemble,v03_mode,0
+Small Ensemble,v03_interval,6
+Small Ensemble,v03_semis,4
+Small Ensemble,v03_octave,0
+Small Ensemble,v03_cents,0
+Small Ensemble,v03_formant,0.7
+Small Ensemble,v03_level,-6
+Small Ensemble,v03_pan,0.2
+Small Ensemble,v04_on,0
+Small Ensemble,v04_mode,0
+Small Ensemble,v04_interval,6
+Small Ensemble,v04_semis,4
+Small Ensemble,v04_octave,-1
+Small Ensemble,v04_cents,0
+Small Ensemble,v04_formant,0
+Small Ensemble,v04_level,0
+Small Ensemble,v04_pan,0.6
+Wide Double,output,0
+Wide Double,bypass,0
+Wide Double,key,0
+Wide Double,scale,0
+Wide Double,harmonyOn,0
+Wide Double,harmonyLevel,-3
+Wide Double,dryLevel,0
+Wide Double,consonants,30
+Wide Double,glide,30
+Wide Double,tuneOn,0
+Wide Double,retune,25
+Wide Double,tuneVibrato,100
+Wide Double,humanize,0
+Wide Double,flexTune,0
+Wide Double,leadPitch,0
+Wide Double,leadFormant,0
+Wide Double,naturalness,30
+Wide Double,duetOn,1
+Wide Double,duetLevel,-3
+Wide Double,duetSpread,60
+Wide Double,eqLowCut,20
+Wide Double,eqPresence,0
+Wide Double,eqAir,0
+Wide Double,compAmount,0
+Wide Double,tubeDrive,0
+Wide Double,mutateOn,0
+Wide Double,mutateRatio,3
+Wide Double,mutateMix,50
+Wide Double,delayMix,0
+Wide Double,delayTime,300
+Wide Double,delaySync,4
+Wide Double,delayFeedback,30
+Wide Double,delayPingPong,1
+Wide Double,reverbMix,0
+Wide Double,reverbSize,50
+Wide Double,reverbDecay,45
+Wide Double,reverbDamping,50
+Wide Double,width,150
+Wide Double,v01_on,1
+Wide Double,v01_mode,0
+Wide Double,v01_interval,8
+Wide Double,v01_semis,4
+Wide Double,v01_octave,0
+Wide Double,v01_cents,0
+Wide Double,v01_formant,0
+Wide Double,v01_level,0
+Wide Double,v01_pan,-0.35
+Wide Double,v02_on,1
+Wide Double,v02_mode,0
+Wide Double,v02_interval,4
+Wide Double,v02_semis,4
+Wide Double,v02_octave,0
+Wide Double,v02_cents,0
+Wide Double,v02_formant,0
+Wide Double,v02_level,0
+Wide Double,v02_pan,0.35
+Wide Double,v03_on,0
+Wide Double,v03_mode,0
+Wide Double,v03_interval,10
+Wide Double,v03_semis,4
+Wide Double,v03_octave,0
+Wide Double,v03_cents,0
+Wide Double,v03_formant,0
+Wide Double,v03_level,0
+Wide Double,v03_pan,-0.6
+Wide Double,v04_on,0
+Wide Double,v04_mode,0
+Wide Double,v04_interval,6
+Wide Double,v04_semis,4
+Wide Double,v04_octave,-1
+Wide Double,v04_cents,0
+Wide Double,v04_formant,0
+Wide Double,v04_level,0
+Wide Double,v04_pan,0.6
+Tight Double,output,0
+Tight Double,bypass,0
+Tight Double,key,0
+Tight Double,scale,0
+Tight Double,harmonyOn,0
+Tight Double,harmonyLevel,-3
+Tight Double,dryLevel,0
+Tight Double,consonants,30
+Tight Double,glide,30
+Tight Double,tuneOn,0
+Tight Double,retune,25
+Tight Double,tuneVibrato,100
+Tight Double,humanize,0
+Tight Double,flexTune,0
+Tight Double,leadPitch,0
+Tight Double,leadFormant,0
+Tight Double,naturalness,30
+Tight Double,duetOn,1
+Tight Double,duetLevel,-6
+Tight Double,duetSpread,20
+Tight Double,eqLowCut,20
+Tight Double,eqPresence,0
+Tight Double,eqAir,0
+Tight Double,compAmount,0
+Tight Double,tubeDrive,0
+Tight Double,mutateOn,0
+Tight Double,mutateRatio,3
+Tight Double,mutateMix,50
+Tight Double,delayMix,0
+Tight Double,delayTime,300
+Tight Double,delaySync,4
+Tight Double,delayFeedback,30
+Tight Double,delayPingPong,1
+Tight Double,reverbMix,0
+Tight Double,reverbSize,50
+Tight Double,reverbDecay,45
+Tight Double,reverbDamping,50
+Tight Double,width,100
+Tight Double,v01_on,1
+Tight Double,v01_mode,0
+Tight Double,v01_interval,8
+Tight Double,v01_semis,4
+Tight Double,v01_octave,0
+Tight Double,v01_cents,0
+Tight Double,v01_formant,0
+Tight Double,v01_level,0
+Tight Double,v01_pan,-0.35
+Tight Double,v02_on,1
+Tight Double,v02_mode,0
+Tight Double,v02_interval,4
+Tight Double,v02_semis,4
+Tight Double,v02_octave,0
+Tight Double,v02_cents,0
+Tight Double,v02_formant,0
+Tight Double,v02_level,0
+Tight Double,v02_pan,0.35
+Tight Double,v03_on,0
+Tight Double,v03_mode,0
+Tight Double,v03_interval,10
+Tight Double,v03_semis,4
+Tight Double,v03_octave,0
+Tight Double,v03_cents,0
+Tight Double,v03_formant,0
+Tight Double,v03_level,0
+Tight Double,v03_pan,-0.6
+Tight Double,v04_on,0
+Tight Double,v04_mode,0
+Tight Double,v04_interval,6
+Tight Double,v04_semis,4
+Tight Double,v04_octave,-1
+Tight Double,v04_cents,0
+Tight Double,v04_formant,0
+Tight Double,v04_level,0
+Tight Double,v04_pan,0.6
+Shoulder to Shoulder,output,0
+Shoulder to Shoulder,bypass,0
+Shoulder to Shoulder,key,0
+Shoulder to Shoulder,scale,0
+Shoulder to Shoulder,harmonyOn,1
+Shoulder to Shoulder,harmonyLevel,-3
+Shoulder to Shoulder,dryLevel,0
+Shoulder to Shoulder,consonants,30
+Shoulder to Shoulder,glide,30
+Shoulder to Shoulder,tuneOn,0
+Shoulder to Shoulder,retune,25
+Shoulder to Shoulder,tuneVibrato,100
+Shoulder to Shoulder,humanize,0
+Shoulder to Shoulder,flexTune,0
+Shoulder to Shoulder,leadPitch,0
+Shoulder to Shoulder,leadFormant,0
+Shoulder to Shoulder,naturalness,60
+Shoulder to Shoulder,duetOn,1
+Shoulder to Shoulder,duetLevel,-3
+Shoulder to Shoulder,duetSpread,45
+Shoulder to Shoulder,eqLowCut,20
+Shoulder to Shoulder,eqPresence,0
+Shoulder to Shoulder,eqAir,0
+Shoulder to Shoulder,compAmount,0
+Shoulder to Shoulder,tubeDrive,0
+Shoulder to Shoulder,mutateOn,0
+Shoulder to Shoulder,mutateRatio,3
+Shoulder to Shoulder,mutateMix,50
+Shoulder to Shoulder,delayMix,0
+Shoulder to Shoulder,delayTime,300
+Shoulder to Shoulder,delaySync,4
+Shoulder to Shoulder,delayFeedback,30
+Shoulder to Shoulder,delayPingPong,1
+Shoulder to Shoulder,reverbMix,0
+Shoulder to Shoulder,reverbSize,50
+Shoulder to Shoulder,reverbDecay,45
+Shoulder to Shoulder,reverbDamping,50
+Shoulder to Shoulder,width,100
+Shoulder to Shoulder,v01_on,1
+Shoulder to Shoulder,v01_mode,0
+Shoulder to Shoulder,v01_interval,8
+Shoulder to Shoulder,v01_semis,4
+Shoulder to Shoulder,v01_octave,0
+Shoulder to Shoulder,v01_cents,0
+Shoulder to Shoulder,v01_formant,0
+Shoulder to Shoulder,v01_level,-4
+Shoulder to Shoulder,v01_pan,-0.5
+Shoulder to Shoulder,v02_on,0
+Shoulder to Shoulder,v02_mode,0
+Shoulder to Shoulder,v02_interval,4
+Shoulder to Shoulder,v02_semis,4
+Shoulder to Shoulder,v02_octave,0
+Shoulder to Shoulder,v02_cents,0
+Shoulder to Shoulder,v02_formant,0
+Shoulder to Shoulder,v02_level,0
+Shoulder to Shoulder,v02_pan,0.35
+Shoulder to Shoulder,v03_on,0
+Shoulder to Shoulder,v03_mode,0
+Shoulder to Shoulder,v03_interval,10
+Shoulder to Shoulder,v03_semis,4
+Shoulder to Shoulder,v03_octave,0
+Shoulder to Shoulder,v03_cents,0
+Shoulder to Shoulder,v03_formant,0
+Shoulder to Shoulder,v03_level,0
+Shoulder to Shoulder,v03_pan,-0.6
+Shoulder to Shoulder,v04_on,0
+Shoulder to Shoulder,v04_mode,0
+Shoulder to Shoulder,v04_interval,6
+Shoulder to Shoulder,v04_semis,4
+Shoulder to Shoulder,v04_octave,-1
+Shoulder to Shoulder,v04_cents,0
+Shoulder to Shoulder,v04_formant,0
+Shoulder to Shoulder,v04_level,0
+Shoulder to Shoulder,v04_pan,0.6
+Deep Sea Giant,output,0
+Deep Sea Giant,bypass,0
+Deep Sea Giant,key,0
+Deep Sea Giant,scale,0
+Deep Sea Giant,harmonyOn,0
+Deep Sea Giant,harmonyLevel,-3
+Deep Sea Giant,dryLevel,0
+Deep Sea Giant,consonants,30
+Deep Sea Giant,glide,30
+Deep Sea Giant,tuneOn,0
+Deep Sea Giant,retune,25
+Deep Sea Giant,tuneVibrato,100
+Deep Sea Giant,humanize,0
+Deep Sea Giant,flexTune,0
+Deep Sea Giant,leadPitch,-7
+Deep Sea Giant,leadFormant,-5
+Deep Sea Giant,naturalness,30
+Deep Sea Giant,duetOn,0
+Deep Sea Giant,duetLevel,-3
+Deep Sea Giant,duetSpread,50
+Deep Sea Giant,eqLowCut,40
+Deep Sea Giant,eqPresence,0
+Deep Sea Giant,eqAir,0
+Deep Sea Giant,compAmount,0
+Deep Sea Giant,tubeDrive,0
+Deep Sea Giant,mutateOn,0
+Deep Sea Giant,mutateRatio,3
+Deep Sea Giant,mutateMix,50
+Deep Sea Giant,delayMix,0
+Deep Sea Giant,delayTime,300
+Deep Sea Giant,delaySync,4
+Deep Sea Giant,delayFeedback,30
+Deep Sea Giant,delayPingPong,1
+Deep Sea Giant,reverbMix,20
+Deep Sea Giant,reverbSize,50
+Deep Sea Giant,reverbDecay,45
+Deep Sea Giant,reverbDamping,50
+Deep Sea Giant,width,100
+Deep Sea Giant,v01_on,1
+Deep Sea Giant,v01_mode,0
+Deep Sea Giant,v01_interval,8
+Deep Sea Giant,v01_semis,4
+Deep Sea Giant,v01_octave,0
+Deep Sea Giant,v01_cents,0
+Deep Sea Giant,v01_formant,0
+Deep Sea Giant,v01_level,0
+Deep Sea Giant,v01_pan,-0.35
+Deep Sea Giant,v02_on,1
+Deep Sea Giant,v02_mode,0
+Deep Sea Giant,v02_interval,4
+Deep Sea Giant,v02_semis,4
+Deep Sea Giant,v02_octave,0
+Deep Sea Giant,v02_cents,0
+Deep Sea Giant,v02_formant,0
+Deep Sea Giant,v02_level,0
+Deep Sea Giant,v02_pan,0.35
+Deep Sea Giant,v03_on,0
+Deep Sea Giant,v03_mode,0
+Deep Sea Giant,v03_interval,10
+Deep Sea Giant,v03_semis,4
+Deep Sea Giant,v03_octave,0
+Deep Sea Giant,v03_cents,0
+Deep Sea Giant,v03_formant,0
+Deep Sea Giant,v03_level,0
+Deep Sea Giant,v03_pan,-0.6
+Deep Sea Giant,v04_on,0
+Deep Sea Giant,v04_mode,0
+Deep Sea Giant,v04_interval,6
+Deep Sea Giant,v04_semis,4
+Deep Sea Giant,v04_octave,-1
+Deep Sea Giant,v04_cents,0
+Deep Sea Giant,v04_formant,0
+Deep Sea Giant,v04_level,0
+Deep Sea Giant,v04_pan,0.6
+Little Shell,output,0
+Little Shell,bypass,0
+Little Shell,key,0
+Little Shell,scale,0
+Little Shell,harmonyOn,0
+Little Shell,harmonyLevel,-3
+Little Shell,dryLevel,0
+Little Shell,consonants,30
+Little Shell,glide,30
+Little Shell,tuneOn,0
+Little Shell,retune,25
+Little Shell,tuneVibrato,100
+Little Shell,humanize,0
+Little Shell,flexTune,0
+Little Shell,leadPitch,7
+Little Shell,leadFormant,5
+Little Shell,naturalness,30
+Little Shell,duetOn,0
+Little Shell,duetLevel,-3
+Little Shell,duetSpread,50
+Little Shell,eqLowCut,20
+Little Shell,eqPresence,0
+Little Shell,eqAir,0
+Little Shell,compAmount,0
+Little Shell,tubeDrive,0
+Little Shell,mutateOn,0
+Little Shell,mutateRatio,3
+Little Shell,mutateMix,50
+Little Shell,delayMix,0
+Little Shell,delayTime,300
+Little Shell,delaySync,4
+Little Shell,delayFeedback,30
+Little Shell,delayPingPong,1
+Little Shell,reverbMix,0
+Little Shell,reverbSize,50
+Little Shell,reverbDecay,45
+Little Shell,reverbDamping,50
+Little Shell,width,100
+Little Shell,v01_on,1
+Little Shell,v01_mode,0
+Little Shell,v01_interval,8
+Little Shell,v01_semis,4
+Little Shell,v01_octave,0
+Little Shell,v01_cents,0
+Little Shell,v01_formant,0
+Little Shell,v01_level,0
+Little Shell,v01_pan,-0.35
+Little Shell,v02_on,1
+Little Shell,v02_mode,0
+Little Shell,v02_interval,4
+Little Shell,v02_semis,4
+Little Shell,v02_octave,0
+Little Shell,v02_cents,0
+Little Shell,v02_formant,0
+Little Shell,v02_level,0
+Little Shell,v02_pan,0.35
+Little Shell,v03_on,0
+Little Shell,v03_mode,0
+Little Shell,v03_interval,10
+Little Shell,v03_semis,4
+Little Shell,v03_octave,0
+Little Shell,v03_cents,0
+Little Shell,v03_formant,0
+Little Shell,v03_level,0
+Little Shell,v03_pan,-0.6
+Little Shell,v04_on,0
+Little Shell,v04_mode,0
+Little Shell,v04_interval,6
+Little Shell,v04_semis,4
+Little Shell,v04_octave,-1
+Little Shell,v04_cents,0
+Little Shell,v04_formant,0
+Little Shell,v04_level,0
+Little Shell,v04_pan,0.6
+Sunken Throat,output,0
+Sunken Throat,bypass,0
+Sunken Throat,key,0
+Sunken Throat,scale,0
+Sunken Throat,harmonyOn,0
+Sunken Throat,harmonyLevel,-3
+Sunken Throat,dryLevel,0
+Sunken Throat,consonants,30
+Sunken Throat,glide,30
+Sunken Throat,tuneOn,0
+Sunken Throat,retune,25
+Sunken Throat,tuneVibrato,100
+Sunken Throat,humanize,0
+Sunken Throat,flexTune,0
+Sunken Throat,leadPitch,0
+Sunken Throat,leadFormant,-4
+Sunken Throat,naturalness,30
+Sunken Throat,duetOn,0
+Sunken Throat,duetLevel,-3
+Sunken Throat,duetSpread,50
+Sunken Throat,eqLowCut,20
+Sunken Throat,eqPresence,0
+Sunken Throat,eqAir,0
+Sunken Throat,compAmount,0
+Sunken Throat,tubeDrive,0
+Sunken Throat,mutateOn,0
+Sunken Throat,mutateRatio,3
+Sunken Throat,mutateMix,50
+Sunken Throat,delayMix,0
+Sunken Throat,delayTime,300
+Sunken Throat,delaySync,4
+Sunken Throat,delayFeedback,30
+Sunken Throat,delayPingPong,1
+Sunken Throat,reverbMix,0
+Sunken Throat,reverbSize,50
+Sunken Throat,reverbDecay,45
+Sunken Throat,reverbDamping,50
+Sunken Throat,width,100
+Sunken Throat,v01_on,1
+Sunken Throat,v01_mode,0
+Sunken Throat,v01_interval,8
+Sunken Throat,v01_semis,4
+Sunken Throat,v01_octave,0
+Sunken Throat,v01_cents,0
+Sunken Throat,v01_formant,0
+Sunken Throat,v01_level,0
+Sunken Throat,v01_pan,-0.35
+Sunken Throat,v02_on,1
+Sunken Throat,v02_mode,0
+Sunken Throat,v02_interval,4
+Sunken Throat,v02_semis,4
+Sunken Throat,v02_octave,0
+Sunken Throat,v02_cents,0
+Sunken Throat,v02_formant,0
+Sunken Throat,v02_level,0
+Sunken Throat,v02_pan,0.35
+Sunken Throat,v03_on,0
+Sunken Throat,v03_mode,0
+Sunken Throat,v03_interval,10
+Sunken Throat,v03_semis,4
+Sunken Throat,v03_octave,0
+Sunken Throat,v03_cents,0
+Sunken Throat,v03_formant,0
+Sunken Throat,v03_level,0
+Sunken Throat,v03_pan,-0.6
+Sunken Throat,v04_on,0
+Sunken Throat,v04_mode,0
+Sunken Throat,v04_interval,6
+Sunken Throat,v04_semis,4
+Sunken Throat,v04_octave,-1
+Sunken Throat,v04_cents,0
+Sunken Throat,v04_formant,0
+Sunken Throat,v04_level,0
+Sunken Throat,v04_pan,0.6
+Bright Siren,output,0
+Bright Siren,bypass,0
+Bright Siren,key,0
+Bright Siren,scale,0
+Bright Siren,harmonyOn,0
+Bright Siren,harmonyLevel,-3
+Bright Siren,dryLevel,0
+Bright Siren,consonants,30
+Bright Siren,glide,30
+Bright Siren,tuneOn,0
+Bright Siren,retune,25
+Bright Siren,tuneVibrato,100
+Bright Siren,humanize,0
+Bright Siren,flexTune,0
+Bright Siren,leadPitch,2
+Bright Siren,leadFormant,4
+Bright Siren,naturalness,30
+Bright Siren,duetOn,0
+Bright Siren,duetLevel,-3
+Bright Siren,duetSpread,50
+Bright Siren,eqLowCut,20
+Bright Siren,eqPresence,0
+Bright Siren,eqAir,3
+Bright Siren,compAmount,0
+Bright Siren,tubeDrive,0
+Bright Siren,mutateOn,0
+Bright Siren,mutateRatio,3
+Bright Siren,mutateMix,50
+Bright Siren,delayMix,0
+Bright Siren,delayTime,300
+Bright Siren,delaySync,4
+Bright Siren,delayFeedback,30
+Bright Siren,delayPingPong,1
+Bright Siren,reverbMix,0
+Bright Siren,reverbSize,50
+Bright Siren,reverbDecay,45
+Bright Siren,reverbDamping,50
+Bright Siren,width,100
+Bright Siren,v01_on,1
+Bright Siren,v01_mode,0
+Bright Siren,v01_interval,8
+Bright Siren,v01_semis,4
+Bright Siren,v01_octave,0
+Bright Siren,v01_cents,0
+Bright Siren,v01_formant,0
+Bright Siren,v01_level,0
+Bright Siren,v01_pan,-0.35
+Bright Siren,v02_on,1
+Bright Siren,v02_mode,0
+Bright Siren,v02_interval,4
+Bright Siren,v02_semis,4
+Bright Siren,v02_octave,0
+Bright Siren,v02_cents,0
+Bright Siren,v02_formant,0
+Bright Siren,v02_level,0
+Bright Siren,v02_pan,0.35
+Bright Siren,v03_on,0
+Bright Siren,v03_mode,0
+Bright Siren,v03_interval,10
+Bright Siren,v03_semis,4
+Bright Siren,v03_octave,0
+Bright Siren,v03_cents,0
+Bright Siren,v03_formant,0
+Bright Siren,v03_level,0
+Bright Siren,v03_pan,-0.6
+Bright Siren,v04_on,0
+Bright Siren,v04_mode,0
+Bright Siren,v04_interval,6
+Bright Siren,v04_semis,4
+Bright Siren,v04_octave,-1
+Bright Siren,v04_cents,0
+Bright Siren,v04_formant,0
+Bright Siren,v04_level,0
+Bright Siren,v04_pan,0.6
+Octave Under,output,0
+Octave Under,bypass,0
+Octave Under,key,0
+Octave Under,scale,0
+Octave Under,harmonyOn,1
+Octave Under,harmonyLevel,-3
+Octave Under,dryLevel,0
+Octave Under,consonants,30
+Octave Under,glide,30
+Octave Under,tuneOn,0
+Octave Under,retune,25
+Octave Under,tuneVibrato,100
+Octave Under,humanize,0
+Octave Under,flexTune,0
+Octave Under,leadPitch,-12
+Octave Under,leadFormant,0
+Octave Under,naturalness,30
+Octave Under,duetOn,0
+Octave Under,duetLevel,-3
+Octave Under,duetSpread,50
+Octave Under,eqLowCut,20
+Octave Under,eqPresence,0
+Octave Under,eqAir,0
+Octave Under,compAmount,0
+Octave Under,tubeDrive,0
+Octave Under,mutateOn,0
+Octave Under,mutateRatio,3
+Octave Under,mutateMix,50
+Octave Under,delayMix,0
+Octave Under,delayTime,300
+Octave Under,delaySync,4
+Octave Under,delayFeedback,30
+Octave Under,delayPingPong,1
+Octave Under,reverbMix,0
+Octave Under,reverbSize,50
+Octave Under,reverbDecay,45
+Octave Under,reverbDamping,50
+Octave Under,width,100
+Octave Under,v01_on,1
+Octave Under,v01_mode,0
+Octave Under,v01_interval,6
+Octave Under,v01_semis,4
+Octave Under,v01_octave,1
+Octave Under,v01_cents,0
+Octave Under,v01_formant,-2
+Octave Under,v01_level,-8
+Octave Under,v01_pan,0
+Octave Under,v02_on,0
+Octave Under,v02_mode,0
+Octave Under,v02_interval,4
+Octave Under,v02_semis,4
+Octave Under,v02_octave,0
+Octave Under,v02_cents,0
+Octave Under,v02_formant,0
+Octave Under,v02_level,0
+Octave Under,v02_pan,0.35
+Octave Under,v03_on,0
+Octave Under,v03_mode,0
+Octave Under,v03_interval,10
+Octave Under,v03_semis,4
+Octave Under,v03_octave,0
+Octave Under,v03_cents,0
+Octave Under,v03_formant,0
+Octave Under,v03_level,0
+Octave Under,v03_pan,-0.6
+Octave Under,v04_on,0
+Octave Under,v04_mode,0
+Octave Under,v04_interval,6
+Octave Under,v04_semis,4
+Octave Under,v04_octave,-1
+Octave Under,v04_cents,0
+Octave Under,v04_formant,0
+Octave Under,v04_level,0
+Octave Under,v04_pan,0.6
+Ring of Coral,output,0
+Ring of Coral,bypass,0
+Ring of Coral,key,0
+Ring of Coral,scale,0
+Ring of Coral,harmonyOn,0
+Ring of Coral,harmonyLevel,-3
+Ring of Coral,dryLevel,0
+Ring of Coral,consonants,30
+Ring of Coral,glide,30
+Ring of Coral,tuneOn,0
+Ring of Coral,retune,25
+Ring of Coral,tuneVibrato,100
+Ring of Coral,humanize,0
+Ring of Coral,flexTune,0
+Ring of Coral,leadPitch,0
+Ring of Coral,leadFormant,0
+Ring of Coral,naturalness,30
+Ring of Coral,duetOn,0
+Ring of Coral,duetLevel,-3
+Ring of Coral,duetSpread,50
+Ring of Coral,eqLowCut,20
+Ring of Coral,eqPresence,0
+Ring of Coral,eqAir,0
+Ring of Coral,compAmount,0
+Ring of Coral,tubeDrive,0
+Ring of Coral,mutateOn,1
+Ring of Coral,mutateRatio,3
+Ring of Coral,mutateMix,60
+Ring of Coral,delayMix,25
+Ring of Coral,delayTime,300
+Ring of Coral,delaySync,2
+Ring of Coral,delayFeedback,30
+Ring of Coral,delayPingPong,1
+Ring of Coral,reverbMix,0
+Ring of Coral,reverbSize,50
+Ring of Coral,reverbDecay,45
+Ring of Coral,reverbDamping,50
+Ring of Coral,width,100
+Ring of Coral,v01_on,1
+Ring of Coral,v01_mode,0
+Ring of Coral,v01_interval,8
+Ring of Coral,v01_semis,4
+Ring of Coral,v01_octave,0
+Ring of Coral,v01_cents,0
+Ring of Coral,v01_formant,0
+Ring of Coral,v01_level,0
+Ring of Coral,v01_pan,-0.35
+Ring of Coral,v02_on,1
+Ring of Coral,v02_mode,0
+Ring of Coral,v02_interval,4
+Ring of Coral,v02_semis,4
+Ring of Coral,v02_octave,0
+Ring of Coral,v02_cents,0
+Ring of Coral,v02_formant,0
+Ring of Coral,v02_level,0
+Ring of Coral,v02_pan,0.35
+Ring of Coral,v03_on,0
+Ring of Coral,v03_mode,0
+Ring of Coral,v03_interval,10
+Ring of Coral,v03_semis,4
+Ring of Coral,v03_octave,0
+Ring of Coral,v03_cents,0
+Ring of Coral,v03_formant,0
+Ring of Coral,v03_level,0
+Ring of Coral,v03_pan,-0.6
+Ring of Coral,v04_on,0
+Ring of Coral,v04_mode,0
+Ring of Coral,v04_interval,6
+Ring of Coral,v04_semis,4
+Ring of Coral,v04_octave,-1
+Ring of Coral,v04_cents,0
+Ring of Coral,v04_formant,0
+Ring of Coral,v04_level,0
+Ring of Coral,v04_pan,0.6
+Lighthouse Echo,output,0
+Lighthouse Echo,bypass,0
+Lighthouse Echo,key,0
+Lighthouse Echo,scale,0
+Lighthouse Echo,harmonyOn,0
+Lighthouse Echo,harmonyLevel,-3
+Lighthouse Echo,dryLevel,0
+Lighthouse Echo,consonants,30
+Lighthouse Echo,glide,30
+Lighthouse Echo,tuneOn,0
+Lighthouse Echo,retune,25
+Lighthouse Echo,tuneVibrato,100
+Lighthouse Echo,humanize,0
+Lighthouse Echo,flexTune,0
+Lighthouse Echo,leadPitch,0
+Lighthouse Echo,leadFormant,0
+Lighthouse Echo,naturalness,30
+Lighthouse Echo,duetOn,0
+Lighthouse Echo,duetLevel,-3
+Lighthouse Echo,duetSpread,50
+Lighthouse Echo,eqLowCut,20
+Lighthouse Echo,eqPresence,0
+Lighthouse Echo,eqAir,0
+Lighthouse Echo,compAmount,0
+Lighthouse Echo,tubeDrive,0
+Lighthouse Echo,mutateOn,0
+Lighthouse Echo,mutateRatio,3
+Lighthouse Echo,mutateMix,50
+Lighthouse Echo,delayMix,35
+Lighthouse Echo,delayTime,300
+Lighthouse Echo,delaySync,5
+Lighthouse Echo,delayFeedback,45
+Lighthouse Echo,delayPingPong,1
+Lighthouse Echo,reverbMix,25
+Lighthouse Echo,reverbSize,50
+Lighthouse Echo,reverbDecay,45
+Lighthouse Echo,reverbDamping,50
+Lighthouse Echo,width,100
+Lighthouse Echo,v01_on,1
+Lighthouse Echo,v01_mode,0
+Lighthouse Echo,v01_interval,8
+Lighthouse Echo,v01_semis,4
+Lighthouse Echo,v01_octave,0
+Lighthouse Echo,v01_cents,0
+Lighthouse Echo,v01_formant,0
+Lighthouse Echo,v01_level,0
+Lighthouse Echo,v01_pan,-0.35
+Lighthouse Echo,v02_on,1
+Lighthouse Echo,v02_mode,0
+Lighthouse Echo,v02_interval,4
+Lighthouse Echo,v02_semis,4
+Lighthouse Echo,v02_octave,0
+Lighthouse Echo,v02_cents,0
+Lighthouse Echo,v02_formant,0
+Lighthouse Echo,v02_level,0
+Lighthouse Echo,v02_pan,0.35
+Lighthouse Echo,v03_on,0
+Lighthouse Echo,v03_mode,0
+Lighthouse Echo,v03_interval,10
+Lighthouse Echo,v03_semis,4
+Lighthouse Echo,v03_octave,0
+Lighthouse Echo,v03_cents,0
+Lighthouse Echo,v03_formant,0
+Lighthouse Echo,v03_level,0
+Lighthouse Echo,v03_pan,-0.6
+Lighthouse Echo,v04_on,0
+Lighthouse Echo,v04_mode,0
+Lighthouse Echo,v04_interval,6
+Lighthouse Echo,v04_semis,4
+Lighthouse Echo,v04_octave,-1
+Lighthouse Echo,v04_cents,0
+Lighthouse Echo,v04_formant,0
+Lighthouse Echo,v04_level,0
+Lighthouse Echo,v04_pan,0.6
+Underwater Radio,output,0
+Underwater Radio,bypass,0
+Underwater Radio,key,0
+Underwater Radio,scale,0
+Underwater Radio,harmonyOn,0
+Underwater Radio,harmonyLevel,-3
+Underwater Radio,dryLevel,0
+Underwater Radio,consonants,30
+Underwater Radio,glide,30
+Underwater Radio,tuneOn,0
+Underwater Radio,retune,25
+Underwater Radio,tuneVibrato,100
+Underwater Radio,humanize,0
+Underwater Radio,flexTune,0
+Underwater Radio,leadPitch,0
+Underwater Radio,leadFormant,0
+Underwater Radio,naturalness,30
+Underwater Radio,duetOn,0
+Underwater Radio,duetLevel,-3
+Underwater Radio,duetSpread,50
+Underwater Radio,eqLowCut,400
+Underwater Radio,eqPresence,9
+Underwater Radio,eqAir,-9
+Underwater Radio,compAmount,70
+Underwater Radio,tubeDrive,70
+Underwater Radio,mutateOn,0
+Underwater Radio,mutateRatio,3
+Underwater Radio,mutateMix,50
+Underwater Radio,delayMix,0
+Underwater Radio,delayTime,300
+Underwater Radio,delaySync,4
+Underwater Radio,delayFeedback,30
+Underwater Radio,delayPingPong,1
+Underwater Radio,reverbMix,0
+Underwater Radio,reverbSize,50
+Underwater Radio,reverbDecay,45
+Underwater Radio,reverbDamping,50
+Underwater Radio,width,100
+Underwater Radio,v01_on,1
+Underwater Radio,v01_mode,0
+Underwater Radio,v01_interval,8
+Underwater Radio,v01_semis,4
+Underwater Radio,v01_octave,0
+Underwater Radio,v01_cents,0
+Underwater Radio,v01_formant,0
+Underwater Radio,v01_level,0
+Underwater Radio,v01_pan,-0.35
+Underwater Radio,v02_on,1
+Underwater Radio,v02_mode,0
+Underwater Radio,v02_interval,4
+Underwater Radio,v02_semis,4
+Underwater Radio,v02_octave,0
+Underwater Radio,v02_cents,0
+Underwater Radio,v02_formant,0
+Underwater Radio,v02_level,0
+Underwater Radio,v02_pan,0.35
+Underwater Radio,v03_on,0
+Underwater Radio,v03_mode,0
+Underwater Radio,v03_interval,10
+Underwater Radio,v03_semis,4
+Underwater Radio,v03_octave,0
+Underwater Radio,v03_cents,0
+Underwater Radio,v03_formant,0
+Underwater Radio,v03_level,0
+Underwater Radio,v03_pan,-0.6
+Underwater Radio,v04_on,0
+Underwater Radio,v04_mode,0
+Underwater Radio,v04_interval,6
+Underwater Radio,v04_semis,4
+Underwater Radio,v04_octave,-1
+Underwater Radio,v04_cents,0
+Underwater Radio,v04_formant,0
+Underwater Radio,v04_level,0
+Underwater Radio,v04_pan,0.6
+Tube Swell,output,0
+Tube Swell,bypass,0
+Tube Swell,key,0
+Tube Swell,scale,0
+Tube Swell,harmonyOn,0
+Tube Swell,harmonyLevel,-3
+Tube Swell,dryLevel,0
+Tube Swell,consonants,30
+Tube Swell,glide,30
+Tube Swell,tuneOn,0
+Tube Swell,retune,25
+Tube Swell,tuneVibrato,100
+Tube Swell,humanize,0
+Tube Swell,flexTune,0
+Tube Swell,leadPitch,0
+Tube Swell,leadFormant,0
+Tube Swell,naturalness,30
+Tube Swell,duetOn,0
+Tube Swell,duetLevel,-3
+Tube Swell,duetSpread,50
+Tube Swell,eqLowCut,20
+Tube Swell,eqPresence,0
+Tube Swell,eqAir,0
+Tube Swell,compAmount,50
+Tube Swell,tubeDrive,60
+Tube Swell,mutateOn,0
+Tube Swell,mutateRatio,3
+Tube Swell,mutateMix,50
+Tube Swell,delayMix,0
+Tube Swell,delayTime,300
+Tube Swell,delaySync,4
+Tube Swell,delayFeedback,30
+Tube Swell,delayPingPong,1
+Tube Swell,reverbMix,15
+Tube Swell,reverbSize,50
+Tube Swell,reverbDecay,45
+Tube Swell,reverbDamping,50
+Tube Swell,width,100
+Tube Swell,v01_on,1
+Tube Swell,v01_mode,0
+Tube Swell,v01_interval,8
+Tube Swell,v01_semis,4
+Tube Swell,v01_octave,0
+Tube Swell,v01_cents,0
+Tube Swell,v01_formant,0
+Tube Swell,v01_level,0
+Tube Swell,v01_pan,-0.35
+Tube Swell,v02_on,1
+Tube Swell,v02_mode,0
+Tube Swell,v02_interval,4
+Tube Swell,v02_semis,4
+Tube Swell,v02_octave,0
+Tube Swell,v02_cents,0
+Tube Swell,v02_formant,0
+Tube Swell,v02_level,0
+Tube Swell,v02_pan,0.35
+Tube Swell,v03_on,0
+Tube Swell,v03_mode,0
+Tube Swell,v03_interval,10
+Tube Swell,v03_semis,4
+Tube Swell,v03_octave,0
+Tube Swell,v03_cents,0
+Tube Swell,v03_formant,0
+Tube Swell,v03_level,0
+Tube Swell,v03_pan,-0.6
+Tube Swell,v04_on,0
+Tube Swell,v04_mode,0
+Tube Swell,v04_interval,6
+Tube Swell,v04_semis,4
+Tube Swell,v04_octave,-1
+Tube Swell,v04_cents,0
+Tube Swell,v04_formant,0
+Tube Swell,v04_level,0
+Tube Swell,v04_pan,0.6
+Ghost Wave,output,0
+Ghost Wave,bypass,0
+Ghost Wave,key,0
+Ghost Wave,scale,0
+Ghost Wave,harmonyOn,1
+Ghost Wave,harmonyLevel,-3
+Ghost Wave,dryLevel,0
+Ghost Wave,consonants,30
+Ghost Wave,glide,30
+Ghost Wave,tuneOn,0
+Ghost Wave,retune,25
+Ghost Wave,tuneVibrato,100
+Ghost Wave,humanize,0
+Ghost Wave,flexTune,0
+Ghost Wave,leadPitch,0
+Ghost Wave,leadFormant,0
+Ghost Wave,naturalness,30
+Ghost Wave,duetOn,0
+Ghost Wave,duetLevel,-3
+Ghost Wave,duetSpread,50
+Ghost Wave,eqLowCut,20
+Ghost Wave,eqPresence,0
+Ghost Wave,eqAir,0
+Ghost Wave,compAmount,0
+Ghost Wave,tubeDrive,0
+Ghost Wave,mutateOn,0
+Ghost Wave,mutateRatio,3
+Ghost Wave,mutateMix,50
+Ghost Wave,delayMix,0
+Ghost Wave,delayTime,300
+Ghost Wave,delaySync,4
+Ghost Wave,delayFeedback,30
+Ghost Wave,delayPingPong,1
+Ghost Wave,reverbMix,70
+Ghost Wave,reverbSize,50
+Ghost Wave,reverbDecay,90
+Ghost Wave,reverbDamping,30
+Ghost Wave,width,100
+Ghost Wave,v01_on,1
+Ghost Wave,v01_mode,0
+Ghost Wave,v01_interval,6
+Ghost Wave,v01_semis,4
+Ghost Wave,v01_octave,1
+Ghost Wave,v01_cents,0
+Ghost Wave,v01_formant,-2
+Ghost Wave,v01_level,-9
+Ghost Wave,v01_pan,0
+Ghost Wave,v02_on,0
+Ghost Wave,v02_mode,0
+Ghost Wave,v02_interval,4
+Ghost Wave,v02_semis,4
+Ghost Wave,v02_octave,0
+Ghost Wave,v02_cents,0
+Ghost Wave,v02_formant,0
+Ghost Wave,v02_level,0
+Ghost Wave,v02_pan,0.35
+Ghost Wave,v03_on,0
+Ghost Wave,v03_mode,0
+Ghost Wave,v03_interval,10
+Ghost Wave,v03_semis,4
+Ghost Wave,v03_octave,0
+Ghost Wave,v03_cents,0
+Ghost Wave,v03_formant,0
+Ghost Wave,v03_level,0
+Ghost Wave,v03_pan,-0.6
+Ghost Wave,v04_on,0
+Ghost Wave,v04_mode,0
+Ghost Wave,v04_interval,6
+Ghost Wave,v04_semis,4
+Ghost Wave,v04_octave,-1
+Ghost Wave,v04_cents,0
+Ghost Wave,v04_formant,0
+Ghost Wave,v04_level,0
+Ghost Wave,v04_pan,0.6
