@@ -22,7 +22,8 @@ void NoteTuner::reset() noexcept
     tr = Trace {};
 }
 
-// weighted least squares over the contiguous history for 4 … 8 Hz; kept only when a sine explains the motion
+// weighted least squares over the contiguous history for 3 … 8.5 Hz; kept only when a sine explains the motion.
+// A best fit at either end of the range means the motion is slower or faster than that: not used.
 void NoteTuner::fitVibrato() noexcept
 {
     const int n = std::min (count, histLen);
@@ -44,10 +45,12 @@ void NoteTuner::fitVibrato() noexcept
     const double l1 = (w0 * wtx - wt * wx) / det, l0 = (wx - l1 * wt) / w0;
     const double lineErr = std::max (1e-9, wxx - l0 * wx - l1 * wtx);
     double bestErr = lineErr, best[4] {}, bestF = 0.0;
-    for (int q = 0; q < 9; ++q)
+    constexpr int grid = 14;
+    int bestQ = -1;
+    for (int q = 0; q < grid; ++q)
     {
-        const float f = 4.0f + 0.5f * (float) q;
-        if ((float) n * 0.005f * f < 1.25f) continue;
+        const float f = 2.5f + 0.5f * (float) q;
+        if ((float) n * 0.005f * f < 1.0f) continue;
         double M[4][5] {};
         const float a = 6.2831853f * f * -0.005f, cr = std::cos (a), ci = std::sin (a);
         float s = 0.0f, c = 1.0f;
@@ -84,10 +87,10 @@ void NoteTuner::fitVibrato() noexcept
             z[i] = v / M[i][i];
         }
         const double err = wxx - z[0] * rhs[0] - z[1] * rhs[1] - z[2] * rhs[2] - z[3] * rhs[3];
-        if (err < bestErr) { bestErr = err; bestF = f; for (int i = 0; i < 4; ++i) best[i] = z[i]; }
+        if (err < bestErr) { bestErr = err; bestF = f; bestQ = q; for (int i = 0; i < 4; ++i) best[i] = z[i]; }
     }
     const double amp = std::sqrt (best[2] * best[2] + best[3] * best[3]);
-    if (bestF > 0.0 && bestErr < 0.4 * lineErr && amp > 8.0 && amp < 250.0 && std::abs (best[1]) < 1500.0)
+    if (bestQ > 0 && bestQ < grid - 1 && (double) n * 0.005 * bestF >= 1.25 && bestErr < 0.4 * lineErr && amp > 8.0 && amp < 250.0 && std::abs (best[1]) < 1500.0)
     {
         fitOk = std::abs ((float) bestF - fitF) <= 0.51f ? std::min (fitOk + 1, 8) : 1;
         fitB0 = (float) best[0] + ref; fitB1 = (float) best[1]; fitA = (float) best[2]; fitB = (float) best[3];

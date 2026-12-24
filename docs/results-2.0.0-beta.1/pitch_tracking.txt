@@ -1,0 +1,37 @@
+# Pitch analysis on reference tracks (vocadito, 40 songs; Dagstuhl ChoirSet larynx references, 22)
+# columns: voiced recall %, gross error > 50 c %, octave %, false voiced %
+dcs det 22 ['95.92', '5.31', '3.63', '21.52']
+dcs trk 22 ['96.51', '2.32', '1.32', '22.64']
+voc det 40 ['97.26', '1.46', '0.64', '8.70']
+voc trk 40 ['97.90', '0.71', '0.21', '11.79']
+
+# Octave-ambiguous synthetic targets (declared before the priors were changed)
+correct % (octave error %)          1.0 detector      Auto        matching profile
+soprano                 4.22 (95.746)      2.08 (97.913)     13.99 (85.988)
+altotenor              26.04 (70.821)     30.70 (68.844)     46.75 (47.589)
+lowmale                19.02 (69.554)     21.49 (77.649)     42.31 (34.118)
+bass                   19.41 (66.057)     19.00 (71.634)     42.84 (40.983)
+easy notes 40..82 by type: 99.77 (0.000)  99.72 (0.041)  99.77 (0.000)  99.77 (0.000)  99.77 (0.000)  97.27 (0.084)  
+
+# Input types on real tracks not used as held-out clips
+low  <150 Hz 11 tracks: voiced / gross / octave %
+   Auto        94.71 / 1.29 / 0.18
+   Soprano     94.11 / 2.25 / 1.17
+   Alto/Tenor  94.92 / 1.24 / 0.13
+   Low Male    94.72 / 1.28 / 0.18
+   Instrument  94.72 / 1.29 / 0.18
+   Bass Inst   93.34 / 2.14 / 0.12
+mid 150-300 24 tracks: voiced / gross / octave %
+   Auto        98.23 / 0.66 / 0.35
+   Soprano     98.41 / 0.60 / 0.30
+   Alto/Tenor  98.25 / 0.67 / 0.36
+   Low Male    98.20 / 0.61 / 0.33
+   Instrument  98.22 / 0.66 / 0.35
+   Bass Inst   96.86 / 2.73 / 0.39
+high >300 11 tracks: voiced / gross / octave %
+   Auto        97.55 / 2.73 / 1.48
+   Soprano     97.52 / 2.35 / 1.28
+   Alto/Tenor  97.47 / 2.59 / 1.39
+   Low Male    97.45 / 3.68 / 2.45
+   Instrument  97.55 / 2.73 / 1.43
+   Bass Inst   97.15 / 6.82 / 4.98

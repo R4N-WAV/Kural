@@ -1,0 +1,97 @@
+# Vibrato Kept 100, speed 0
+bass           1.0          peak 2.7  on_note 2/46/0/79/0/100/100/100/100  level 0.1/0.0/0.0/0.8/0.1/0.0/0.1/0.0/0.1
+bass           2.0          peak 2.6  on_note 100/100/100/100/100/100/100/100/100  level -0.0/0.0/-0.0/0.0/0.2/-0.0/-0.0/-0.0/-0.0
+bassoff        1.0          peak 3.9  on_note 0/0/0/0/0/100/100/100/100  level 0.0/0.1/-0.0/0.9/0.3/0.1/0.1/0.0/0.1
+bassoff        2.0          on_note 100/100/100/100/100/100/100/100/100  level -0.4/0.0/-0.4/-0.3/-0.0/-0.0/-0.0/-0.0/-0.0
+boundary       1.0          flips 0/0/5/5
+boundary       2.0          flips 0/0/5/6
+breath         1.0          lock 100.0  miss 0.0  diff 2.1  joint 97.9  grid 0.1  flips 0  on_note 100/100/100/100/100/0/0  level 0.0/-0.0/0.0/0.0/0.0/0.4/-0.1
+breath         2.0          lock 100.0  miss 0.0  diff 2.1  joint 97.9  grid 0.1  flips 0  on_note 100/100/100/100/100/0/0  level -0.0/-0.0/-0.0/-0.0/-0.2/-0.1/0.0
+conson         1.0          lock 100.0  miss 0.0  diff 0.0  joint 100.0  grid 0.0  flips 7  cons sh-0.0 sibilant-0.2 plosive-0.0 vowel0.2
+conson         2.0          lock 100.0  miss 0.0  diff 0.0  joint 100.0  grid 0.0  flips 7  cons sh0.0 sibilant0.0 plosive0.0 vowel-0.0
+detune         1.0          lock 96.0  miss 0.0  diff 11.2  joint 84.8  grid 3.8  flips 0
+detune         2.0          lock 100.0  miss 0.0  diff 11.2  joint 88.8  grid 0.0  flips 0
+glide          1.0          switch 13.3  lost 0
+glide          2.0          switch 10.5  lost 0
+glide_44100    1.0          switch 13.4  lost 0
+glide_44100    2.0          switch 10.6  lost 0
+glide_96000    1.0          switch 13.3  lost 0
+glide_96000    2.0          switch 10.5  lost 0
+glidedn        1.0          peak 0.3  switch 13.3  lost 0
+glidedn        2.0          switch 10.5  lost 0
+holdF          1.0          lock 53.6  miss 0.1  diff 6.2  joint 53.5  grid 9.2  flips 13
+holdF          2.0          lock 68.9  miss 0.0  diff 0.3  joint 68.9  grid 7.6  flips 10
+holdM          1.0          lock 70.3  miss 2.4  diff 4.2  joint 67.6  grid 6.8  flips 12
+holdM          2.0          lock 79.5  miss 0.0  diff 0.3  joint 79.5  grid 6.0  flips 10
+intune         1.0          lock 100.0  miss 0.0  diff 0.0  joint 100.0  grid 0.0  flips 5  on_note 100/100/100/100/100/100  level 0.1/0.0/0.0/0.0/0.0/0.0
+intune         2.0          lock 100.0  miss 0.0  diff 0.0  joint 100.0  grid 0.0  flips 5  on_note 100/100/100/100/100/100  level -0.0/-0.0/-0.0/-0.0/0.0/-0.0
+level          1.0          lock 81.1  miss 0.0  diff 0.0  joint 81.1  grid 0.1  flips 0
+level          2.0          lock 79.9  miss 0.0  diff 0.0  joint 79.9  grid 0.0  flips 0
+longhold       1.0          lock 97.6  miss 0.0  diff 0.0  joint 97.6  grid 4.7  flips 0
+longhold       2.0          lock 97.6  miss 0.0  diff 0.0  joint 97.6  grid 4.6  flips 0
+morph          1.0          lock 100.0  miss 0.0  diff 0.1  joint 99.9  grid 0.3  flips 6
+morph          2.0          lock 100.0  miss 0.0  diff 0.1  joint 99.9  grid 0.3  flips 6
+octglide       1.0          lock 47.7  miss 3.3  diff 18.9  joint 46.0  grid 13.3  flips 75
+octglide       2.0          lock 53.6  miss 3.3  diff 3.0  joint 51.7  grid 8.1  flips 75
+phraseF        1.0          lock 46.2  miss 0.3  diff 17.8  joint 45.0  grid 10.7  flips 23
+phraseF        2.0          lock 77.5  miss 0.0  diff 1.4  joint 77.4  grid 5.0  flips 16
+phraseM        1.0          lock 66.6  miss 2.7  diff 15.4  joint 63.8  grid 5.9  flips 23
+phraseM        2.0          lock 81.0  miss 0.8  diff 0.8  joint 80.2  grid 4.8  flips 18
+phraseM_44100  1.0          lock 58.2  miss 3.7  diff 12.8  joint 55.6  grid 7.8  flips 21
+phraseM_44100  2.0          lock 78.7  miss 1.1  diff 0.3  joint 77.8  grid 5.2  flips 16
+phraseM_96000  1.0          lock 53.4  miss 4.2  diff 14.9  joint 49.0  grid 9.4  flips 21
+phraseM_96000  2.0          lock 76.3  miss 0.8  diff 2.3  joint 73.9  grid 6.3  flips 16
+rapfast        1.0          lock 26.4  miss 1.6  diff 37.3  joint 23.8  grid 19.6  flips 32
+rapfast        2.0          lock 84.7  miss 3.7  diff 3.2  joint 81.3  grid 4.7  flips 33
+register       1.0          lock 100.0  miss 0.0  diff 0.0  joint 100.0  grid 0.1  flips 11  on_note 100/100/100/100/100/100/100/100/100/100/100/100  level 0.1/0.1/0.0/0.0/0.0/0.0/0.0/-0.0/-0.0/0.0/0.0/0.0
+register       2.0          lock 100.0  miss 0.0  diff 0.0  joint 100.0  grid 0.0  flips 11  on_note 100/100/100/100/100/100/100/100/100/100/100/100  level -0.2/-0.0/-0.0/-0.0/-0.0/0.0/0.0/-0.0/-0.0/-0.0/-0.0/-0.0
+rev            1.0          ms -1.0/-1.0/-1.0
+rev            2.0          ms 190.0/190.0/380.0
+rough          1.0          lock 92.0  miss 0.1  diff 0.6  joint 91.6  grid 0.6  flips 7  on_note 100/98/38/8/100/1/0/0  level 0.1/0.0/0.0/0.0/0.0/0.1/0.1/0.1
+rough          2.0          lock 93.2  miss 1.5  diff 0.0  joint 91.8  grid 0.0  flips 1  on_note 100/98/31/19/100/0/0/0  level -0.0/-0.0/-0.0/-0.1/-0.1/-0.1/-0.0/-0.1
+scoop          1.0          lock 87.3  miss 1.3  diff 6.9  joint 86.1  grid 2.7  flips 20
+scoop          2.0          lock 85.3  miss 1.4  diff 1.2  joint 84.1  grid 4.3  flips 18
+shortn         1.0          lock 100.0  miss 0.0  diff 0.0  joint 100.0  grid 0.1  flips 0
+shortn         2.0          lock 100.0  miss 0.0  diff 0.0  joint 100.0  grid 0.0  flips 0
+sines          1.0          res -37.3/-37.7/-37.6/-37.6
+sines          2.0          res -54.7/-54.7/-54.7/-54.7
+sines_44100    1.0          res -37.8/-37.4/-37.6/-37.6
+sines_44100    2.0          res -54.6/-54.6/-54.6/-55.0
+sines_96000    1.0          res -37.3/-37.7/-37.8/-37.5
+sines_96000    2.0          res -54.7/-54.7/-54.7/-54.7
+st_Lonly       1.0          gain -3.0  side -150.4  corr 1.0  L -21.0  R -21.0
+st_Lonly       2.0          gain 0.0  side -3.0  corr 0.0  L -15.0  R -200.0
+st_Ronly       1.0          gain -3.0  side -150.4  corr 1.0  L -21.0  R -21.0
+st_Ronly       2.0          gain 0.0  side -3.0  corr 0.0  L -200.0  R -15.0
+st_delay       1.0          gain -7.6  side -147.0  corr 1.0  L -22.6  R -22.6
+st_delay       2.0          gain -0.0  side -0.9  corr -0.6  L -15.0  R -15.1
+st_diff        1.0          gain -2.2  side -150.0  corr 1.0  L -17.2  R -17.2
+st_diff        2.0          gain -0.0  side -4.0  corr 0.2  L -15.0  R -15.0
+st_flip        1.0          gain -5.9  side -150.4  corr 1.0  L -22.7  R -22.7
+st_flip        2.0          gain -0.0  side -1.3  corr -0.5  L -16.9  R -16.7
+st_invR        1.0          gain -285.0  side -200.0  corr 0.0  L -200.0  R -200.0
+st_invR        2.0          gain 0.0  side 0.0  corr -1.0  L -15.0  R -15.0
+st_invR_44100  1.0          gain -285.0  side -200.0  corr 0.0  L -200.0  R -200.0
+st_invR_44100  2.0          gain 0.0  side 0.0  corr -1.0  L -15.0  R -15.0
+st_invR_96000  1.0          gain -285.0  side -200.0  corr 0.0  L -200.0  R -200.0
+st_invR_96000  2.0          gain 0.0  side 0.0  corr -1.0  L -15.0  R -15.0
+st_mono        1.0          gain 0.0  side -200.0  corr 1.0  L -15.0  R -15.0
+st_mono        2.0          gain 0.0  side -200.0  corr 1.0  L -15.0  R -15.0
+st_quad        1.0          gain -3.0  side -149.4  corr 1.0  L -18.0  R -18.0
+st_quad        2.0          gain 0.0  side -3.0  corr 0.0  L -15.0  R -15.0
+step           1.0          ms 35.0/35.0/35.0/35.0/35.0/40.0/35.0/35.0/30.0/35.0/40.0/50.0
+step           2.0          ms 25.0/35.0/35.0/30.0/30.0/35.0/30.0/35.0/35.0/35.0/35.0/35.0
+trill          1.0          lock 98.2  miss 0.4  diff 0.0  joint 97.8  grid 0.1  flips 31
+trill          2.0          lock 100.0  miss 0.0  diff 0.0  joint 100.0  grid 0.0  flips 31
+vib            1.0          ratio 1.0/1.0/1.0/0.7/0.8
+vib            2.0          ratio 1.0/1.0/1.0/0.9/0.9
+vibrate        1.0          ratio 1.0/1.0/1.0/1.0/1.0/1.0/1.0
+vibrate        2.0          ratio 1.0/1.0/1.0/1.0/1.0/1.0/1.0/1.0
+vowels         1.0          vowel 1.6
+vowels         2.0          vowel 1.9
+vowels_44100   1.0          vowel 2.5
+vowels_44100   2.0          vowel 1.7
+vowels_96000   1.0          vowel 1.9
+vowels_96000   2.0          vowel 1.7
+weakf0         1.0          lock 99.7  miss 0.3  diff 0.1  joint 99.2  grid 0.7  flips 1  on_note 100/0/0/0/0  level 0.1/0.1/0.0/0.0/0.0
+weakf0         2.0          lock 99.6  miss 0.0  diff 0.0  joint 99.6  grid 0.6  flips 1  on_note 100/0/0/0/0  level -0.0/-0.0/-0.0/-0.0/-0.1

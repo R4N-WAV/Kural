@@ -320,3 +320,32 @@ delayed by the same amount so dry and wet stay aligned. Current build: one mode,
 floor: 1493 samples at 48 kHz (31.1 ms), reported to the host and applied to the dry path; it does
 not change when harmonies are switched off or bypassed. A Low Latency mode with a 100 Hz floor
 would be ~21 ms (low male voices would then use clamped grains).
+
+## 9. Engine 2 (2.0) — Implemented
+
+Sections 1–3 describe engine 1, which still renders old sessions. What engine 2 does differently and why; numbers in
+[docs/2.0.0-beta.1.md](docs/2.0.0-beta.1.md).
+
+**Tracking (`PitchTracker`).** The YIN difference runs at ~12 kHz with SSE2; lags above ~560 Hz and the chosen lag are evaluated at
+~24 kHz. Up to six period candidates and "unvoiced" compete from hop to hop with bounded causal costs. Findings:
+- On whole lags a short period looks worse than its multiples, and the third to fifth multiple then wins. Depths are therefore
+  compared between samples, and multiples beyond the second are never offered.
+- The fine search must be allowed to walk: on a glide the newest samples have another period than the longer coarse window.
+- When an octave is open, one 1024-point spectrum of the frame settles it (share of the spectrum the partials explain).
+- **Input types.** A range penalty on every candidate (the first design) did nothing at small weights and broke clean notes at large
+  ones (22 % octave errors under a wrong type). The range now counts only between octave-related candidates, and only when the
+  waveform itself leans towards the one inside the range.
+- Notes below ~62 Hz use a second, longer window. It runs for Bass Instrument, otherwise only while the normal range finds nothing.
+
+**Note decision (`NoteTuner`).** 15 ms trend, ±1 cent around the midpoint (±3 when unsure, up to ±10 with vibrato kept). A leap of 80 cents
+is taken at once. Vibrato is fitted as a sine (3–8.5 Hz, 440 ms) and removed from the decision, so it cannot flip the note.
+
+**Resynthesis (`LinkedPsola`).** Commands are stamped with the input sample they were measured at and looked up there. Marks are placed as late as
+the first grain needing them allows, so the analysis has caught up and a note is right from its first period. A segment
+starts in step with the input; between segments the original signal plays.
+
+**Window.** The quadratic B-spline removes the harmonics a Hann grain adds to a sine (−37 → −54 dB), but on vowels it thins out the
+upper partials: mean distance from the true vowel 1.56 dB against 1.44 for a centred Hann grain, 1.7 against 1.0 at ordinary
+tuning depths. So the sound decides, period by period: spline on nearly pure tones, Hann on voices.
+
+**Grain centre.** Same rule as engine 1, evaluated on 64 points per period: ~10 µs instead of ~1 ms. That 1 ms was the callback spike of 1.0.

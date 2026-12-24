@@ -152,7 +152,7 @@ def build(name, fs):
         return seq(fs, [(f'step{j:+d}', 1., st(j), dict(rms_db=-17.)) for j in (1, 2, 3, 5, 7, 12, -1, -2, -3, -5, -7, -12)], .12)
     if name == 'rev': return seq(fs, [(f'rev{c}', 1.6, lambda t, c=c: 57 + np.where(t < .8, c, -c) / 100, dict(rms_db=-15.)) for c in (20, 30, 40)], .2)
     if name == 'vib': return seq(fs, [(f'5.5Hz +-{d}c', 2., lambda t, d=d: 57.2 + d / 100 * np.sin(2 * np.pi * 5.5 * t), dict(rms_db=-14.9)) for d in (15, 30, 60, 100, 150)], .2)
-    if name == 'vibrate': return seq(fs, [(f'{r}Hz +-50c', 1.8, lambda t, r=r: 57 + .5 * np.sin(2 * np.pi * r * t), dict(rms_db=-13.6)) for r in (3, 3.5, 4, 5, 6.5, 8, 9)], .2)
+    if name == 'vibrate': return seq(fs, [(f'{r}Hz +-50c', 1.8, lambda t, r=r: 57 + .5 * np.sin(2 * np.pi * r * t), dict(rms_db=-13.6)) for r in (2, 2.5, 3, 3.5, 4, 5, 6.5, 8)], .2)
     if name == 'boundary': return seq(fs, [(f'hover +-{d}c', 2.5, lambda t, d=d: 57.5 + d / 100 * np.sin(2 * np.pi * 1.3 * t), dict(rms_db=-12.6)) for d in (3, 8, 15, 25)], .2)
     if name == 'register': return seq(fs, [(f'midi{m}+30c', .9, m + .3, {}) for m in range(40, 88, 4)], .12)
     if name == 'weakf0': return seq(fs, [(f'H1 {d}dB', 1.2, 50.3, dict(vowel='i', h1_db=d, rms_db=-11.5)) for d in (0, -12, -24, -40, -60)], .15)

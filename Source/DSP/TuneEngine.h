@@ -81,6 +81,7 @@ public:
 
             if (activeCount == 0 && ! duetRunning) continue;
             const float direct = open * history.at (2, t);
+            harmGain += (params.harmonyGain - harmGain) * fadeCoef;          // the level and the main switch never step
             float a = 0.0f, b = 0.0f;
             for (int k = 0; k < activeCount; ++k)
             {
@@ -91,7 +92,7 @@ public:
                 voices[(size_t) v].next (history, commands, marker, &y);
                 y += direct * params.unvoicedGain;
                 st.fade += ((vp.on ? 1.0f : 0.0f) - st.fade) * fadeCoef;
-                y = human (st, y) * st.fade * params.harmonyGain;
+                y = human (st, y) * st.fade * harmGain;
                 st.gainL += (st.panL - st.gainL) * smoothCoef;
                 st.gainR += (st.panR - st.gainR) * smoothCoef;
                 a += y * st.gainL; b += y * st.gainR;
@@ -191,7 +192,7 @@ private:
     int refKind = 0, refPending = 0, refVotes = 0, refCount = 0;
 
     double fs = 48000.0;
-    float fadeCoef = 0.0f, smoothCoef = 0.0f, delayGlide = 0.0f, lastLead = 0.0f, silent = 0.0f;
+    float harmGain = 1.0f, fadeCoef = 0.0f, smoothCoef = 0.0f, delayGlide = 0.0f, lastLead = 0.0f, silent = 0.0f;
     bool lastVoiced = false;
 
    #if KURAL_TRACE

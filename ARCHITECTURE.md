@@ -93,6 +93,29 @@ voice then runs a pitch shifter + formant stage + timing/naturalisation + per-vo
 `Mixer` sums voices with pan/width into stereo and blends them with the dry vocal (delayed by the
 reported latency so dry and wet stay aligned). Analysis is computed **once** and shared by all voices.
 
+### Two engines (2.0)
+
+| | Engine 1 `HarmonyEngine` | Engine 2 `TuneEngine` |
+|---|---|---|
+| Renders | states without an `engineRevision` (saved by 0.x/1.0), and those tagged 1 | everything new, factory presets, upgraded sounds |
+| Code | `PitchDetector`, `PitchCorrector`, `Psola`, `HarmonyEngine`: frozen, changes would alter old projects | `PitchTracker`, `NoteTuner`, `LinkedPsola`, `TuneEngine` |
+| Lead | mono sum, copied to both sides | left and right read separately with shared marks, spacing, window and gain |
+
+```
+L, R ─► VocalHistory ◄─ reference: mid, or left/right when the mid has lost the voice
+            │              └► PitchTracker (12/24 kHz, input type) ─► NoteTuner ─► CommandTrack (stamped with input time)
+            ├► PeriodMarker: periodic segments and marks, with look-ahead ◄──────────────┘
+            ├► lead: GrainVoice<2>, and the original signal wherever nothing is periodic
+            └► harmonies that are on, duet: GrainVoice<1> ─► pan
+```
+
+Both engines are prepared together and report the same latency. `KuralProcessor::setEngineRevision` (never on the audio
+thread) resets the idle engine and requests it; the audio thread fades to the delayed dry signal, switches, waits until the
+new engine has filled its latency, and fades back in.
+
+Diagnostic builds (`-DKURAL_TRACE=ON`) record every pitch decision in a ring of 4096 records of 128 bytes;
+`KuralRender … trace=file.csv` writes them out. Shipping builds contain none of it.
+
 ## 4. Threading model
 
 | Thread | May do | Must never do |
@@ -125,6 +148,12 @@ Planned IDs (reserved, not registered yet): global `key`, `scale`, `mode`, `voic
 `vNN_gain`, `vNN_pan`, `vNN_width`, `vNN_mute`, `vNN_solo` (NN = 01…16). That is ~15 × 16 + 14 ≈ 250
 automatable values; the per-voice set will be reviewed before release to keep the host list usable
 (e.g. voice character and per-voice processing as non-automatable state).
+
+**State (2.0).** The tree root carries `stateVersion` (layout, now 2) and `engineRevision` (which engine renders); the two are
+independent. `kural::migrateState` completes a state: gaps are filled from the defaults of the version that wrote it
+(`legacyDefault`), unknown properties and children are kept, and running it twice changes nothing. Host state, user
+presets and A/B slots all pass through it. Factory presets lay down the 1.0 defaults before their own values, so changing
+Init can never mute a harmony preset. Fixtures written by the 1.0 build itself: `Tests/fixtures`.
 
 ## 6. Bus layouts and MIDI
 

@@ -1,18 +1,20 @@
 # Kural by R4N · குரல்
 
-A vocal harmonizer for Windows (VST3, 64-bit): one recorded vocal in, the original plus up to 16
-harmony voices out. *Kural* (குரல்) is Tamil for "voice".
+A vocal tuner and harmonizer for Windows (VST3, 64-bit). Put it on one voice, choose input type, key and scale, and
+the lead is in tune; harmonies, a duet voice and effects are one click away. *Kural* (குரல்) is Tamil for "voice".
 
-## Status: early development (v0.2.0)
+## Status: 2.0.0-beta.1
 
-| Works now | Not built yet |
+| Works | Not built yet |
 |---|---|
-| Live pitch tracking of the lead vocal (YIN-based, measured on real singing: see VALIDATION.md) | Voices 5–16 in the interface (the engine already runs 16) |
-| 4 harmony voices: scale-aware intervals in 8 scale types, octave, fine, formant, level, pan | Chord-aware harmony and MIDI control |
-| TD-PSOLA pitch shifting with formant preservation; consonants kept unshifted | Presets, quality modes, naturalisation (timing/detune variation) |
-| Pitch screen with the lead and every harmony line, from real engine data | Optional AI features |
-| Dry/harmony/consonant levels, glide, bypass, state saved; 31 ms latency reported to the host | Per-voice EQ/compression/effects |
-| Windows installer + portable zip, built and tested by CI | |
+| Stereo lead tuning: natural or hard, retune speed, vibrato kept, humanize, flex, transpose, formant | Voices 5–16 in the interface (the engine already runs 16) |
+| Input types from Soprano to Bass Instrument; tunes from 31 Hz up | MIDI-controlled harmony |
+| 4 harmony voices: scale-aware intervals in 8 scale types, octave, fine, formant, level, pan; duet | Sample-accurate automation inside a block |
+| EQ, compressor, tube, Mutate, delay, reverb, width; 31 factory presets, user presets, A/B | |
+| Projects from 1.0 keep their sound (the 1.0 engine is on board) | |
+
+What was measured, what failed and what is still unproven: [docs/2.0.0-beta.1.md](docs/2.0.0-beta.1.md) ·
+[CHANGELOG.md](CHANGELOG.md)
 
 Details: [DEVELOPMENT_PLAN.md](DEVELOPMENT_PLAN.md) · [ARCHITECTURE.md](ARCHITECTURE.md) ·
 [DSP_DESIGN.md](DSP_DESIGN.md) · [VALIDATION.md](VALIDATION.md) · [TODO.md](TODO.md) ·
@@ -20,9 +22,8 @@ install guide: [INSTALL.md](INSTALL.md)
 
 ## Download
 
-Every push to `main` that passes all checks is published as the
-[latest development build](https://github.com/R4N-WAV/Kural/releases/tag/latest):
-`Kural-Setup-Windows.exe` (installer) and `Kural-VST3-Windows.zip` (portable).
+Releases: [github.com/R4N-WAV/Kural/releases](https://github.com/R4N-WAV/Kural/releases). Builds of a branch are attached to its
+run under Actions as `Kural-v<version>-Setup-Windows.exe` (installer) and `Kural-v<version>-VST3-Windows.zip` (portable).
 
 ## Build from source
 

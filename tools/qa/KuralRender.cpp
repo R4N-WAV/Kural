@@ -12,6 +12,7 @@
 //   KuralRender bench <in.wav> <block> <seconds> <runs> <id=value;...> [options]
 //       "-" as input is a built-in stereo phrase; per-callback times: one line per run "p50 p95 p99.9 max mean_ns_per_sample callbacks"
 //   KuralRender state <out.xml> <preset|-> <id=value;...>     the state a host would save (fixtures)
+//   KuralRender load <in.xml>            restores a state and prints every parameter (rollback check)
 //   KuralRender factory                  every factory preset fully expanded: preset,id,value
 //   KuralRender params                   id, index, default (plain and normalised) of every parameter
 //
@@ -244,6 +245,19 @@ int main (int argc, char** argv)
         p.getStateInformation (mb);
         auto xml = juce::AudioProcessor::getXmlFromBinary (mb.getData(), (int) mb.getSize());
         return xml != nullptr && xml->writeTo (juce::File::getCurrentWorkingDirectory().getChildFile (argv[2])) ? 0 : 1;
+    }
+    if (mode == "load" && argc > 2)
+    {
+        auto xml = juce::XmlDocument::parse (juce::File::getCurrentWorkingDirectory().getChildFile (argv[2]));
+        if (xml == nullptr) return 1;
+        juce::MemoryBlock mb;
+        juce::AudioProcessor::copyXmlToBinary (*xml, mb);
+        KuralProcessor p;
+        p.setStateInformation (mb.getData(), (int) mb.getSize());
+        for (auto* q : p.getParameters())
+            if (auto* r = dynamic_cast<juce::RangedAudioParameter*> (q))
+                std::printf ("%s,%.6g\n", r->getParameterID().toRawUTF8(), r->convertFrom0to1 (r->getValue()));
+        return 0;
     }
     if (mode == "factory")
     {

@@ -1,0 +1,24 @@
+vowels      shift |  1.0 vs dry  vs truth  level | 2.0 vs dry  vs truth  level
+lead        -12 st |      1.82      2.01   0.25 |      2.01      1.98   0.14
+lead         -7 st |      1.99      2.08   0.24 |      1.83      2.26   0.07
+lead         -5 st |      1.97      2.25   0.22 |      1.98      1.59   0.09
+lead         -3 st |      2.33      2.41   0.49 |      2.35      2.11   0.05
+lead         -1 st |      3.08      2.17   0.25 |      2.08      1.70   0.06
+lead         +1 st |      2.74      1.80   0.15 |      2.12      1.44   0.13
+lead         +3 st |      3.91      2.38   0.52 |      2.34      2.28   0.06
+lead         +5 st |      4.11      2.88   2.37 |      3.08      3.01   0.13
+lead         +7 st |      4.14      3.15   2.27 |      3.02      2.43   0.12
+lead        +12 st |     12.51      0.77   0.39 |     12.23      0.79   0.75
+solo        -12 st |      0.96      1.96   3.26 |      1.13      1.99   3.05
+solo         -5 st |      1.31      2.24   3.17 |      1.05      2.00   3.05
+solo         +3 st |      3.61      2.26   3.10 |      2.83      2.11   3.08
+solo         +4 st |      2.39      2.07   3.34 |      2.23      2.38   3.11
+solo         +7 st |      3.60      2.53   3.66 |      3.14      2.16   3.14
+solo        +12 st |     11.76      0.01   3.22 |     11.76      0.00   3.69
+solo harmony on real vocals: median |error| c / gross >150 c % / missing % (clip medians, then means)
+ -12 st   1.0  3.13 / 0.15 / 6.64  (mean gross 0.95 miss 9.86)   2.0  3.44 / 0.12 / 7.83  (mean gross 0.78 miss 10.36)
+  -5 st   1.0  2.28 / 0.17 / 2.59  (mean gross 1.07 miss 3.36)   2.0  2.77 / 0.04 / 2.02  (mean gross 0.81 miss 3.33)
+  +3 st   1.0  1.77 / 0.08 / 0.41  (mean gross 0.87 miss 0.94)   2.0  1.71 / 0.00 / 0.00  (mean gross 0.67 miss 0.48)
+  +4 st   1.0  1.69 / 0.61 / 0.46  (mean gross 1.79 miss 0.95)   2.0  1.86 / 0.26 / 0.16  (mean gross 1.27 miss 0.57)
+  +7 st   1.0  2.62 / 3.11 / 0.94  (mean gross 3.17 miss 1.25)   2.0  1.77 / 1.00 / 0.31  (mean gross 2.72 miss 0.82)
+ +12 st   1.0  2.03 / 1.81 / 0.96  (mean gross 4.03 miss 2.32)   2.0  2.52 / 1.42 / 0.96  (mean gross 4.04 miss 3.01)

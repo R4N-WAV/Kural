@@ -1,5 +1,7 @@
 # Kural – Validation
 
+**Kural 2.0.0-beta.1: see [docs/2.0.0-beta.1.md](docs/2.0.0-beta.1.md).** The results below are those of 0.2.0/1.0 (engine 1).
+
 Only results that were actually run are recorded here. "Pending" means not yet done.
 
 ## Test environments

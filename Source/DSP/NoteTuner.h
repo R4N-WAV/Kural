@@ -4,7 +4,7 @@
 //   note        which scale note is sung. Decided on a 15 ms trend with a dead band of 1 cent either side of
 //               the midpoint (3 when the pitch is uncertain; up to 10 on a steady note when the singer's
 //               motion is kept). A leap is taken at once, however many scale notes it passes.
-//   expression  what the singer does around the note: vibrato is fitted as a sine over the last 360 ms, and
+//   expression  what the singer does around the note: vibrato is fitted as a sine (3 … 8.5 Hz) over the last 440 ms, and
 //               taken out of the note decision, so a wide vibrato does not flip the note and a slow glide
 //               is not mistaken for one. Vibrato Kept puts that share of the motion back.
 //   motion      how fast the correction follows: Retune Speed (one pole), stretched on held notes by Humanize.
@@ -53,7 +53,7 @@ private:
 
     CorrectionParams params;
     Trace tr;
-    static constexpr int histLen = 72;                    // 360 ms
+    static constexpr int histLen = 88;                    // 440 ms: 1.3 cycles at the slowest vibrato fitted
     float hist[histLen] {}, weight[histLen] {};           // cents, squared confidence; newest at pos − 1
     int pos = 0, count = 0;
     float at (int back) const noexcept { return hist[(pos - 1 - back + 2 * histLen) % histLen]; }

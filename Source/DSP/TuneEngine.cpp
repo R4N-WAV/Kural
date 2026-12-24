@@ -42,6 +42,7 @@ void TuneEngine::reset()
     };
     for (int v = 0; v < maxVoices; ++v) fresh (state[(size_t) v], 0x9E3779B9u * (std::uint32_t) (v + 1));     // fixed seeds: renders repeat
     fresh (duetState, 0xA5A5F00Du);
+    harmGain = params.harmonyGain;
     activeCount = 0; leadIdle = 0; leadRunning = duetRunning = false;
     wL = wR = wantL = wantR = 0.5f;
     eL = eR = eM = eS = 0.0f;

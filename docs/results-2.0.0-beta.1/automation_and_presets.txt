@@ -1,0 +1,41 @@
+largest sample step, as a multiple of the input's own (0.0565); pitch reached
+  pitch 0,+5,-5      1.0  2.02 at  2.024 s  midi 57.00/62.00/52.00  reaches +5 in 10 ms   2.0  1.70 at  7.978 s  midi 57.00/62.00/52.00  reaches +5 in 0 ms
+  retune 400 to 0    1.0  2.03 at  2.024 s   2.0  1.28 at  2.458 s
+  key/scale          1.0  2.02 at  2.024 s   2.0  1.30 at  2.060 s
+  tune off/on        1.0  2.02 at  2.024 s   2.0  1.30 at  2.060 s
+  bypass             1.0  2.07 at  2.024 s   2.0  2.06 at  5.587 s
+  harmony toggles    1.0  2.02 at  2.024 s   2.0  2.22 at  6.578 s
+  formant            1.0  2.02 at  2.024 s   2.0  1.74 at  3.983 s
+  input type         1.0       -   2.0  1.30 at  2.060 s
+factory presets on v_vocadito_13.wav (input true peak -3.0 dBTP): true peak, level against dry, side level
+  Default                1.0    0.8  +0.2 -120.0   2.0   -2.5  -0.1 -120.0
+  Glass Shallows         1.0    4.1  +0.3  -23.8   2.0    0.9  +0.0  -23.7   OVER -1
+  Studio Polish          1.0   -0.8  -2.7 -120.0   2.0   -0.8  -2.7 -120.0   OVER -1
+  Gentle Drift           1.0    3.1  +0.2 -120.0   2.0   -2.9  -0.1 -120.0
+  Hard Tide              1.0   -0.7  -3.0  -22.4   2.0   -1.0  -3.1  -22.4
+  Robot Current          1.0   -2.3  -6.1 -120.0   2.0   -3.0  -5.9 -120.0
+  Chrome Reef            1.0   -6.1  -4.6  -20.6   2.0   -6.2  -4.7  -20.6
+  Snap Back              1.0    1.6  +0.3 -120.0   2.0   -1.0  +0.0 -120.0   OVER -1
+  Thirds Up              1.0    3.0  +0.9  -21.3   2.0    0.9  +0.6  -21.3   OVER -1
+  Two-Part Tide          1.0    5.4  +2.0  -14.5   2.0    3.3  +1.7  -14.4   OVER -1
+  Open Fifths            1.0    2.6  +1.1  -14.4   2.0    2.0  +1.0  -14.3   OVER -1
+  Gospel Stack           1.0    5.2  +2.1  -13.1   2.0    4.6  +1.8  -13.2   OVER -1
+  Sixths Sweet           1.0    3.3  +1.1  -16.2   2.0    2.0  +1.1  -16.4   OVER -1
+  Octave Bloom           1.0    2.2  +0.9  -19.9   2.0    1.5  +0.6  -19.9   OVER -1
+  Fourth Line            1.0    2.6  +0.8  -20.8   2.0    2.0  +0.7  -20.9   OVER -1
+  Harbour Choir          1.0    5.8  +3.4   -7.6   2.0    5.7  +3.2   -7.6   OVER -1
+  Cathedral Tide         1.0    4.7  +2.6   -5.8   2.0    4.0  +2.4   -5.9   OVER -1
+  Small Ensemble         1.0    2.9  +1.3  -14.2   2.0    2.8  +1.3  -14.2   OVER -1
+  Wide Double            1.0    3.2  +1.4  -10.4   2.0    2.1  +1.4  -10.8   OVER -1
+  Tight Double           1.0    1.3  +0.4  -20.1   2.0    0.1  +0.6  -20.6   OVER -1
+  Shoulder to Shoulder   1.0    3.7  +1.5  -14.0   2.0    1.9  +1.0  -13.9   OVER -1
+  Deep Sea Giant         1.0    3.6  +0.2  -21.6   2.0    1.7  -0.0  -21.7   OVER -1
+  Little Shell           1.0    0.9  +0.1 -120.0   2.0   -0.9  -0.1 -120.0   OVER -1
+  Sunken Throat          1.0    4.8  +0.4 -120.0   2.0    2.5  +0.1 -120.0   OVER -1
+  Bright Siren           1.0    1.7  +0.1 -120.0   2.0   -0.5  -0.1 -120.0   OVER -1
+  Octave Under           1.0    4.6  +0.5 -120.0   2.0    2.9  +0.4 -120.0   OVER -1
+  Ring of Coral          1.0   -1.4  -4.4  -19.0   2.0   -2.0  -4.6  -18.7
+  Lighthouse Echo        1.0   -0.2  +0.3  -13.9   2.0   -0.2  +0.3  -13.9   OVER -1
+  Underwater Radio       1.0   -5.6  -4.2 -120.0   2.0   -5.6  -4.2 -120.0
+  Tube Swell             1.0   -7.4  -4.5  -23.2   2.0   -7.4  -4.5  -23.2
+  Ghost Wave             1.0    2.3  +1.8   -7.3   2.0    2.0  +1.8   -7.2   OVER -1

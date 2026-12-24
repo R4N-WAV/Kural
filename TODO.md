@@ -1,5 +1,12 @@
 # Kural – TODO
 
+## 2.0 beta: open before a release
+- [ ] Owner: blind listening sets (tools/qa/blind.py), then a DAW check in FL Studio and Reaper (fresh insert, 1.0 project, upgrade, resize, mixed DPI)
+- [ ] Head-to-head with Auto-Tune Pro Modern on the reference machine: V02 clips, callback times at 48 kHz/64 and /512, preference
+- [ ] New takes from more singers, labelled by a musician, for note-choice scoring
+- [ ] Headroom of the harmony, choir and doubler presets: up to +5.7 dBTP on a voice peaking at −3. Needs an owner decision, since a trim changes factory sounds
+- [ ] Sample-accurate automation: needs a wrapper that passes on every point of a VST3 parameter queue
+
 ## Completed
 - [x] Inspect R4N repositories (Anbu, Isai, isai-reference, ATELIER in Sonic-Lab) – findings in ARCHITECTURE.md
 - [x] Project documents (this file, DEVELOPMENT_PLAN, ARCHITECTURE, DSP_DESIGN, VALIDATION)

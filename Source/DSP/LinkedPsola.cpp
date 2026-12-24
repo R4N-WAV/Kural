@@ -337,7 +337,7 @@ void GrainVoice<Ch>::level (const VocalHistory& h, std::int64_t tOut, float cov,
     const float y2 = Ch == 2 ? l * l + r * r : l * l;
     inPow += (x2 * cov * cov - inPow) * powCoef;
     outPow += (y2 - outPow) * powCoef;
-    if (outPow > 1e-10f && cov > 0.5f) gain += (std::clamp (std::sqrt (inPow / outPow), 0.25f, 4.0f) - gain) * gainCoef;
+    if (outPow > 1e-10f && cov > 0.5f) gain += (std::clamp (std::sqrt (inPow / outPow), 0.25f, 8.0f) - gain) * gainCoef;
     const float g = 1.0f + (gain - 1.0f) * servoMix;
     l *= g; r *= g;
 }
