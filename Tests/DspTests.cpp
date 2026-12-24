@@ -6,6 +6,7 @@ void harmonyTests();
 void shifterTests();
 void correctionTests();
 void fxTests();
+void tuneTests();
 
 int main()
 {
@@ -19,6 +20,8 @@ int main()
     correctionTests();
     std::printf ("\n---- effects\n");
     fxTests();
+    std::printf ("\n---- engine 2: tracking, tuning, linked resynthesis\n");
+    tuneTests();
     using namespace kural::test;
     std::printf ("\n%d of %d checks passed\n", checks - failures, checks);
     return failures == 0 ? 0 : 1;

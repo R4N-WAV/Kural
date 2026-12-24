@@ -12,6 +12,11 @@ juce::StringArray kural::intervalNames()
              "2nd above", "3rd above", "4th above", "5th above", "6th above", "7th above" };
 }
 
+juce::StringArray kural::inputTypeNames()
+{
+    return { "Auto", "Soprano", "Alto/Tenor", "Low Male", "Instrument", "Bass Instrument" };
+}
+
 juce::StringArray kural::keyNames()
 {
     return { "C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B" };
@@ -63,7 +68,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout kural::createParameterLayout
     // ---- v2: harmony
     p.push_back (std::make_unique<AudioParameterChoice> (ParameterID { ids::key, 2 }, "Key", keyNames(), 0));
     p.push_back (std::make_unique<AudioParameterChoice> (ParameterID { ids::scale, 2 }, "Scale", scaleNames(), 0));
-    p.push_back (std::make_unique<AudioParameterBool> (ParameterID { ids::harmonyOn, 2 }, "Harmonies", true));
+    p.push_back (std::make_unique<AudioParameterBool> (ParameterID { ids::harmonyOn, 2 }, "Harmonies", false));
     p.push_back (dbParam (ids::harmonyLevel, "Harmony Level", -60.0f, 6.0f, -3.0f, 2));
     p.push_back (dbParam (ids::dryLevel, "Dry Level", -60.0f, 6.0f, 0.0f, 2));
     p.push_back (std::make_unique<AudioParameterFloat> (ParameterID { ids::consonants, 2 }, "Consonants",
@@ -93,7 +98,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout kural::createParameterLayout
                                                               { const float r = std::round (f * 100.0f) / 100.0f; return (r > 0 ? "+" : "") + String (r, 2) + " st"; })
                                                           .withValueFromStringFunction (num));
     };
-    p.push_back (std::make_unique<AudioParameterBool> (ParameterID { ids::tuneOn, 3 }, "Tune", false));
+    p.push_back (std::make_unique<AudioParameterBool> (ParameterID { ids::tuneOn, 3 }, "Tune", true));
     p.push_back (std::make_unique<AudioParameterFloat> (ParameterID { ids::retune, 3 }, "Retune Speed",
                                                         NormalisableRange<float> (0.0f, 400.0f, 1.0f, 0.4f), 25.0f,
                                                         AudioParameterFloatAttributes().withLabel ("ms")
@@ -195,5 +200,45 @@ juce::AudioProcessorValueTreeState::ParameterLayout kural::createParameterLayout
                                                                     return t.containsIgnoreCase ("L") ? -amount : amount;
                                                                 })));
     }
+
+    // ---- v5: appended last, so the positions hosts may have stored for the others do not move
+    p.push_back (std::make_unique<AudioParameterChoice> (ParameterID { ids::inputType, 5 }, "Input Type", inputTypeNames(), 0));
     return { p.begin(), p.end() };
+}
+
+float kural::legacyDefault (const juce::RangedAudioParameter& p)
+{
+    // 2.0 opens as a tuner; these two are the only defaults that changed (Tests/fixtures/params_1.0.csv)
+    if (p.getParameterID() == ids::harmonyOn) return 1.0f;
+    if (p.getParameterID() == ids::tuneOn) return 0.0f;
+    return p.convertFrom0to1 (p.getDefaultValue());
+}
+
+int kural::engineRevisionOf (const juce::ValueTree& state)
+{
+    if (! state.hasProperty (engineRevisionProperty)) return engineLegacy;
+    return juce::jlimit (engineLegacy, engineCurrent, (int) state.getProperty (engineRevisionProperty));
+}
+
+juce::ValueTree kural::migrateState (const juce::ValueTree& saved, juce::AudioProcessorValueTreeState& apvts)
+{
+    auto s = saved.createCopy();
+    const bool tagged = s.hasProperty (engineRevisionProperty);
+    for (auto* q : apvts.processor.getParameters())
+        if (auto* r = dynamic_cast<juce::RangedAudioParameter*> (q))
+        {
+            const float def = tagged ? r->convertFrom0to1 (r->getDefaultValue()) : legacyDefault (*r);
+            auto c = s.getChildWithProperty ("id", r->getParameterID());
+            if (! c.isValid())
+            {
+                c = juce::ValueTree ("PARAM");
+                c.setProperty ("id", r->getParameterID(), nullptr);
+                s.appendChild (c, nullptr);
+            }
+            const float v = (float) (double) c.getProperty ("value", (double) def);
+            if (! c.hasProperty ("value") || ! std::isfinite (v)) c.setProperty ("value", def, nullptr);
+        }
+    s.setProperty (engineRevisionProperty, engineRevisionOf (saved), nullptr);
+    s.setProperty ("stateVersion", stateVersion, nullptr);
+    return s;
 }

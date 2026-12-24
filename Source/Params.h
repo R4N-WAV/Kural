@@ -50,6 +50,7 @@ inline constexpr auto reverbSize = "reverbSize";   // %
 inline constexpr auto reverbDecay = "reverbDecay"; // %
 inline constexpr auto reverbDamping = "reverbDamping"; // %
 inline constexpr auto width = "width";             // %, stereo width of the output
+inline constexpr auto inputType = "inputType";     // choice: what is singing or playing; guides pitch detection (v5)
 
 // per voice: "v01_on" etc.
 inline constexpr const char* voiceSuffixes[] = { "on", "mode", "interval", "semis", "octave", "cents", "formant", "level", "pan" };
@@ -58,11 +59,16 @@ juce::String voiceId (int voiceIndex, const char* suffix);   // voiceIndex 0-bas
 
 namespace kural
 {
-inline constexpr int stateVersion = 1;       // bumped when the saved-state layout changes
+inline constexpr int stateVersion = 2;       // layout of the saved state: 1 = Kural 0.x/1.0, 2 = carries engineRevision
+// Which engine renders a sound. Independent of the state layout: a 1.0 project saved again by 2.0 is
+// layout 2, engine 1, and keeps sounding as it did until the user upgrades it.
+inline constexpr int engineLegacy = 1, engineCurrent = 2;
+inline constexpr auto engineRevisionProperty = "engineRevision";
 inline constexpr int registeredVoices = 4;   // voices with host parameters in this version
 inline constexpr int intervalChoices = 13;   // "7th below" … "Unison" … "7th above": steps = index − 6
 
 juce::StringArray intervalNames();
+juce::StringArray inputTypeNames();
 juce::StringArray keyNames();
 juce::StringArray scaleNames();
 juce::StringArray mutateRatioNames();
@@ -70,4 +76,12 @@ float mutateRatioValue (int index);
 juce::StringArray delaySyncNames();
 double delaySyncBeats (int index);      // 0 = free
 juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout();
+
+// The default a parameter had in Kural 1.0 (its own units). States from 1.0 and factory presets written
+// for it rely on these for anything they do not mention.
+float legacyDefault (const juce::RangedAudioParameter&);
+int engineRevisionOf (const juce::ValueTree& state);             // untagged = 1.0
+// Completes a saved state: every parameter present, gaps filled from the defaults of the version that wrote
+// it, engine and layout tagged. Unknown properties and children are kept. Running it twice changes nothing.
+juce::ValueTree migrateState (const juce::ValueTree& saved, juce::AudioProcessorValueTreeState&);
 }

@@ -4,13 +4,17 @@
 #include <atomic>
 #include "DSP/Fx.h"
 #include "DSP/HarmonyEngine.h"
+#include "DSP/TuneEngine.h"
 #include "Params.h"
 #include "Presets.h"
 
 // Kural audio processor.
 //
-//   input ──► mono sum ──► HarmonyEngine (pitch analysis, harmony planning, PSOLA voices) ─┐
-//         └─► dry, delayed by the engine latency ──────────────────────────── × dry level ─┴─► output level ─► out
+//   input ──► TuneEngine (analysis, stereo tuned lead, harmonies) ─┐
+//         └─► dry, delayed by the engine latency ──── × dry level ─┴─► effects ─► output level ─► out
+//
+// Two engines are on board. Engine 2 (TuneEngine) renders everything new. Engine 1 (HarmonyEngine, Kural
+// 1.0) renders sessions and user presets saved by 1.0 exactly as before, until the user upgrades them.
 //
 // The latency (2 periods of 65 Hz: 31 ms at 48 kHz) is constant and reported to the host, also with
 // harmonies off or bypassed, so tracks stay aligned and hosts never see the latency change.
@@ -51,7 +55,17 @@ public:
     void setStateInformation (const void* data, int sizeInBytes) override;
 
     juce::AudioProcessorValueTreeState apvts;
-    kural::PresetManager presets { apvts };   // message thread only
+
+    // which engine renders (kural::engineLegacy / engineCurrent); not for the audio thread
+    int engineRevision() const noexcept { return requestedEngine.load (std::memory_order_acquire); }
+    void setEngineRevision (int revision);
+    void restore (const juce::ValueTree& state);              // a complete state: parameters and engine
+    // upgrade a 1.0 sound to the current engine, and undo it (the state before the upgrade comes back)
+    bool canUndoUpgrade() const { return beforeUpgrade.isValid(); }
+    void upgradeEngine();
+    void undoUpgrade();
+
+    kural::PresetManager presets { *this, apvts };   // message thread only
 
     // ---- analysis feed for the editor (audio thread writes, message thread reads)
     static constexpr int displayVoices = kural::dsp::HarmonyEngine::maxVoices;
@@ -69,18 +83,27 @@ public:
     double currentSampleRate() const { return fs; }
     double analysisClockSec() const { return clockSec.load (std::memory_order_relaxed); }
     std::atomic<float> inputPeakDb { -120.0f }, outputPeakDb { -120.0f };
+    kural::dsp::TuneEngine& currentEngineForTests() noexcept { return tuner; }
     std::atomic<float> cpuLoad { 0.0f };              // share of the block's real time spent processing (smoothed)
 
 private:
     void process (juce::AudioBuffer<float>&, bool bypassedByHost);
     void processChunk (juce::AudioBuffer<float>&, int start, int n, bool bypassedByHost);
-    void pushFrame (const kural::dsp::PitchFrame&) noexcept;
+    template <typename Engine> void pushFrame (const kural::dsp::PitchFrame&, const Engine&) noexcept;
     void readParameters() noexcept;
 
     double fs = 48000.0;
     int maxBlock = 512, latency = 0;
-    kural::dsp::HarmonyEngine engine;
-    std::vector<float> mono, harmL, harmR, leadBuf, fxL, fxR;
+    template <typename Engine> void readEngineParameters (Engine&) noexcept;
+    template <typename Fn> decltype (auto) withEngine (Fn&& f) noexcept { return running == kural::engineLegacy ? f (legacy) : f (tuner); }
+    kural::dsp::HarmonyEngine legacy;
+    kural::dsp::TuneEngine tuner;
+    // audio thread: engine in use, samples since it took over, samples until it hands over (0 = no change pending)
+    int running = kural::engineCurrent, warm = 0, handOver = 0;
+    std::atomic<int> requestedEngine { kural::engineCurrent }, runningEngine { kural::engineCurrent };
+    juce::CriticalSection engineLock;                 // between non-audio callers only
+    juce::ValueTree beforeUpgrade;
+    std::vector<float> mono, harmL, harmR, leadBuf, leadBufR, fxL, fxR;
     kural::dsp::fx::Eq eq;
     kural::dsp::fx::Compressor comp;
     kural::dsp::fx::Tube tube;
@@ -91,7 +114,7 @@ private:
     double bpm = 120.0;
     std::array<std::vector<float>, 2> dryRing;
     int dryMask = 0, dryPos = 0;
-    juce::SmoothedValue<float> outGain, wetMix, dryGain, leadMix;   // wetMix: 1 = processed, 0 = bypassed (crossfade)
+    juce::SmoothedValue<float> outGain, wetMix, dryGain, leadMix, voiceMix;   // wetMix: 1 = processed, 0 = bypassed (crossfade)
 
     // cached parameter pointers (no lookups on the audio thread)
     std::atomic<float> *pOutput = nullptr, *pBypass = nullptr, *pKey = nullptr, *pScale = nullptr, *pHarmOn = nullptr,
@@ -102,7 +125,7 @@ private:
                        *pLowCut = nullptr, *pPresence = nullptr, *pAir = nullptr, *pComp = nullptr, *pTube = nullptr,
                        *pMutOn = nullptr, *pMutRatio = nullptr, *pMutMix = nullptr, *pDlyMix = nullptr, *pDlyTime = nullptr,
                        *pDlySync = nullptr, *pDlyFb = nullptr, *pDlyPing = nullptr, *pRvbMix = nullptr, *pRvbSize = nullptr,
-                       *pRvbDecay = nullptr, *pRvbDamp = nullptr, *pWidth = nullptr;
+                       *pRvbDecay = nullptr, *pRvbDamp = nullptr, *pWidth = nullptr, *pInputType = nullptr;
     struct VoicePtrs { std::atomic<float> *on, *mode, *interval, *semis, *octave, *cents, *formant, *level, *pan; };
     std::array<VoicePtrs, kural::registeredVoices> pVoice {};
 

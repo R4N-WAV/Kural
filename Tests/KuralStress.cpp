@@ -1,5 +1,5 @@
 // Robustness checks for the Kural processor (run in CI on Windows).
-// usage: KuralStress [quick]
+// usage: KuralStress [quick] [part]     part 1 = rates and blocks, 2 = everything else, 0/none = both
 // Every check prints one line; the program exits non-zero if any check fails.
 //
 // Includes a real-time safety check: the global allocator is hooked and processBlock must not
@@ -12,6 +12,9 @@
 #include <cstdlib>
 #include <new>
 #include <algorithm>
+#include <map>
+#include <set>
+#include <thread>
 
 // ---------------------------------------------------------------- allocation tracking
 // counted only on the thread that runs processBlock (JUCE's own timer/message threads may allocate
@@ -158,14 +161,21 @@ int main (int argc, char** argv)
     juce::ScopedJuceInitialiser_GUI gui;
     const bool quick = argc > 1 && juce::String (argv[1]) == "quick";
     const double secs = quick ? 1.5 : 6.0;
+    const int part = juce::String (argv[argc - 1]).getIntValue();
 
     // 1. every sample rate × block-size pattern × layout: finite output, no allocation, frames produced
+    //    (engine 2 with harmonies on; engine 1, for old sessions, at one block size)
+    for (int engine : { kural::engineCurrent, kural::engineLegacy })
     for (double fs : { 44100.0, 48000.0, 88200.0, 96000.0, 176400.0, 192000.0 })
         for (int blk : { 1, 64, 512, 4096 })
             for (auto [inCh, outCh] : { std::pair { 1, 1 }, std::pair { 1, 2 }, std::pair { 2, 2 } })
             {
+                if (part == 2) continue;
+                if (engine == kural::engineLegacy && blk != 512) continue;
                 if (blk == 1 && fs > 96000.0 && quick) continue;
                 KuralProcessor p;
+                setParam (p, kural::ids::harmonyOn, 1.0f);
+                p.setEngineRevision (engine);
                 const bool ok = setLayout (p, inCh, outCh);
                 p.prepareToPlay (fs, blk);
                 auto st = run (p, { Signal::vocal, fs }, blk == 1 ? 0.5 : secs, blk, blk > 1, inCh, outCh);
@@ -174,9 +184,11 @@ int main (int argc, char** argv)
                 while ((k = p.popAnalysis (fr.data(), (int) fr.size())) > 0)
                     for (int i = 0; i < k; ++i) { ++total; voiced += fr[(size_t) i].voicing == kural::dsp::Voicing::voiced; }
                 report (ok && st.finite && st.allocs == 0 && st.peak < 2.0f && total > 0 && voiced > total / 3,
-                        juce::String::formatted ("%6.1f kHz, block %4d %s, %d->%d ch: finite, %ld allocs on audio thread, %d frames (%d voiced)",
-                                                 fs / 1000.0, blk, blk > 1 ? "(random)" : "        ", inCh, outCh, st.allocs, total, voiced));
+                        juce::String::formatted ("engine %d, %6.1f kHz, block %4d %s, %d->%d ch: finite, %ld allocs on audio thread, %d frames (%d voiced)",
+                                                 engine, fs / 1000.0, blk, blk > 1 ? "(random)" : "        ", inCh, outCh, st.allocs, total, voiced));
             }
+
+    if (part == 1) { std::printf ("\n%s\n", failures == 0 ? "all checks passed" : "SOME CHECKS FAILED"); return failures == 0 ? 0 : 1; }
 
     // 2. hostile signals stay finite; denormal-range input does not explode
     {
@@ -215,7 +227,7 @@ int main (int argc, char** argv)
     for (int mode = 0; mode < 2; ++mode)
     {
         KuralProcessor p;
-        if (mode == 0) setParam (p, kural::ids::bypass, 1.0f); else setParam (p, kural::ids::harmonyOn, 0.0f);
+        if (mode == 0) setParam (p, kural::ids::bypass, 1.0f); else { setParam (p, kural::ids::harmonyOn, 0.0f); setParam (p, kural::ids::tuneOn, 0.0f); }
         p.prepareToPlay (48000.0, 512);          // start settled (no crossfade in progress)
         const int lat = p.getLatencySamples();
         Signal a { Signal::vocal, 48000.0 }, b { Signal::vocal, 48000.0 };
@@ -226,7 +238,7 @@ int main (int argc, char** argv)
         bool exact = lat > 0;
         for (size_t i = 0; i < out.size() && exact; ++i) exact = out[i] == (i >= (size_t) lat ? in[i - (size_t) lat] : 0.0f);
         report (exact, juce::String::formatted (mode == 0 ? "parameter bypass = input delayed by the reported latency (%d samples), bit-exact"
-                                                          : "harmonies off, dry 0 dB = input delayed by the latency (%d samples), bit-exact", lat));
+                                                          : "tune and harmonies off, lead 0 dB = input delayed by the latency (%d samples), bit-exact", lat));
     }
     {
         // host bypass crossfades (20 ms) from the processed signal to the delayed dry one, so it never
@@ -262,6 +274,7 @@ int main (int argc, char** argv)
         KuralProcessor p;
         setParam (p, kural::ids::output, -6.0f);
         setParam (p, kural::ids::harmonyOn, 0.0f);
+        setParam (p, kural::ids::tuneOn, 0.0f);
         p.prepareToPlay (48000.0, 512);
         juce::AudioBuffer<float> buf (2, 4096);
         juce::MidiBuffer midi;
@@ -289,6 +302,8 @@ int main (int argc, char** argv)
     for (int scale = 0; scale < 2; ++scale)
     {
         KuralProcessor p;
+        setParam (p, kural::ids::harmonyOn, 1.0f);
+        setParam (p, kural::ids::tuneOn, 0.0f);
         setParam (p, kural::ids::dryLevel, -60.0f);
         setParam (p, kural::ids::scale, (float) scale);            // 0 Major, 1 Natural minor
         setParam (p, kural::ids::voiceId (1, "on").toRawUTF8(), 0.0f);
@@ -478,6 +493,242 @@ int main (int argc, char** argv)
         report (std::abs (d.apvts.getRawParameterValue (kural::ids::output)->load()) < 0.051f, "garbage state is ignored safely");
     }
 
+    // 7b. compatibility with 1.0, against files written by the 1.0 build itself (Tests/fixtures)
+    {
+        const juce::File dir (KURAL_FIXTURES);
+        auto lines = [&] (const char* f) { juce::StringArray l; dir.getChildFile (f).readLines (l); l.removeEmptyStrings(); return l; };
+        auto plain = [] (KuralProcessor& p, const juce::String& id) { auto* r = p.apvts.getParameter (id); return r->convertFrom0to1 (r->getValue()); };
+
+        // parameters: same position, id, range and mapping; only the two announced defaults differ; one appended
+        {
+            KuralProcessor p;
+            const auto& ps = p.getParameters();
+            const auto l = lines ("params_1.0.csv");
+            juce::StringArray moved, defaults;
+            for (int i = 0; i < l.size(); ++i)
+            {
+                const auto f = juce::StringArray::fromTokens (l[i], ",", "");
+                auto* r = i < ps.size() ? dynamic_cast<juce::RangedAudioParameter*> (ps[i]) : nullptr;
+                if (r == nullptr) { moved.add (f[1]); continue; }
+                const auto& nr = r->getNormalisableRange();
+                auto near = [] (float a, const juce::String& b) { return std::abs (a - b.getFloatValue()) <= 1.0e-4f * juce::jmax (1.0f, std::abs (a)); };
+                if (r->getParameterID() != f[1] || r->getVersionHint() != f[2].getIntValue() || r->getName (64) != f[3]
+                    || ! near (nr.start, f[4]) || ! near (nr.end, f[5]) || ! near (nr.interval, f[6]) || ! near (nr.skew, f[7])) moved.add (f[1]);
+                if (! near (r->convertFrom0to1 (r->getDefaultValue()), f[8])) defaults.add (f[1]);
+                if (std::abs (kural::legacyDefault (*r) - f[8].getFloatValue()) > 1.0e-3f) moved.add (f[1] + " (old default)");
+            }
+            auto* last = dynamic_cast<juce::RangedAudioParameter*> (ps.getLast());
+            report (l.size() == 74 && moved.isEmpty() && defaults.joinIntoString (" ") == "harmonyOn tuneOn" && ps.size() == 75
+                        && last->getParameterID() == kural::ids::inputType && last->getVersionHint() == 5,
+                    "parameters: all 74 of 1.0 keep position, id, range and mapping; new defaults only for " + defaults.joinIntoString (", ")
+                        + "; inputType appended" + (moved.isEmpty() ? juce::String() : "; CHANGED: " + moved.joinIntoString (", ")));
+        }
+
+        // a new instance is a tuner
+        {
+            KuralProcessor p;
+            report (p.engineRevision() == kural::engineCurrent && plain (p, "tuneOn") > 0.5f && plain (p, "harmonyOn") < 0.5f && plain (p, "duetOn") < 0.5f
+                        && plain (p, "inputType") == 0.0f && std::abs (plain (p, "retune") - 25.0f) < 0.5f && plain (p, "tuneVibrato") == 100.0f,
+                    "a new instance: tune on, harmonies and duet off, Auto, 25 ms, vibrato kept, current engine");
+        }
+
+        // saved 1.0 states: engine 1, every value as saved, gaps from the 1.0 defaults, unknown content kept
+        std::map<juce::String, float> old;
+        for (const auto& l : lines ("params_1.0.csv")) { const auto f = juce::StringArray::fromTokens (l, ",", ""); old[f[1]] = f[8].getFloatValue(); }
+        for (const char* name : { "state_1.0_default.xml", "state_1.0_hard_tide.xml", "state_1.0_two_part.xml", "state_0.2_partial.xml" })
+        {
+            auto xml = juce::XmlDocument::parse (dir.getChildFile (name));
+            if (xml == nullptr) { report (false, juce::String ("fixture missing: ") + name); continue; }
+            juce::MemoryBlock mb, again, third;
+            juce::AudioProcessor::copyXmlToBinary (*xml, mb);
+            KuralProcessor p;
+            setParam (p, "inputType", 3.0f);
+            p.setStateInformation (mb.getData(), (int) mb.getSize());
+            auto expected = old;
+            for (auto* c : xml->getChildIterator()) expected[c->getStringAttribute ("id")] = (float) c->getDoubleAttribute ("value");
+            juce::StringArray wrong;
+            for (const auto& [id, v] : expected)
+                if (p.apvts.getParameter (id) != nullptr && std::abs (plain (p, id) - v) > 0.011f) wrong.add (id);
+            // a round trip through 2.0 keeps the engine; repeating it changes nothing
+            p.getStateInformation (again);
+            KuralProcessor q;
+            q.setStateInformation (again.getData(), (int) again.getSize());
+            q.getStateInformation (third);
+            auto x2 = juce::AudioProcessor::getXmlFromBinary (again.getData(), (int) again.getSize());
+            const bool partial = juce::String (name).contains ("partial");
+            const bool unknown = ! partial || (x2->getStringAttribute ("futureProperty") == "keep me" && x2->getChildByAttribute ("id", "futureThing") != nullptr);
+            report (wrong.isEmpty() && p.engineRevision() == kural::engineLegacy && q.engineRevision() == kural::engineLegacy && plain (p, "inputType") == 0.0f && again == third && unknown,
+                    juce::String (name) + ": engine 1, every value as saved" + (partial ? ", gaps from the 1.0 defaults, unknown content kept" : "") + ", re-saving is stable"
+                        + (wrong.isEmpty() ? juce::String() : "; WRONG: " + wrong.joinIntoString (" ")));
+        }
+
+        // the 1.0 engine inside the processor is the 1.0 engine: same samples as HarmonyEngine run by itself
+        {
+            auto xml = juce::XmlDocument::parse (dir.getChildFile ("state_1.0_hard_tide.xml"));
+            juce::MemoryBlock mb; juce::AudioProcessor::copyXmlToBinary (*xml, mb);
+            KuralProcessor p;
+            p.setStateInformation (mb.getData(), (int) mb.getSize());
+            for (const char* id : { "compAmount", "eqPresence", "eqAir", "delayMix", "reverbMix" }) setParam (p, id, 0.0f);
+            setParam (p, "eqLowCut", 20.0f);
+            p.prepareToPlay (48000.0, 256);
+            kural::dsp::HarmonyEngine e; e.prepare (48000.0);
+            kural::dsp::LeadParams lp; lp.tune.on = true; lp.tune.scale = kural::dsp::Scale::make (0, kural::dsp::ScaleType::major); lp.tune.retuneMs = 0.0f; lp.tune.vibrato = 0.0f; e.setLead (lp);
+            Signal a { Signal::vocal, 48000.0 }, b { Signal::vocal, 48000.0 };
+            std::vector<float> out; run (p, a, 2.0, 256, false, 2, 2, {}, &out);
+            std::vector<float> x (out.size()), l (out.size()), lead (out.size());
+            for (auto& v : x) v = b.next();
+            e.process (x.data(), l.data(), nullptr, lead.data(), (int) x.size(), [] (const kural::dsp::PitchFrame&, const kural::dsp::HarmonyEngine&) {});
+            float diff = 0; for (size_t i = 0; i < x.size(); ++i) diff = juce::jmax (diff, std::abs (out[i] - lead[i]));
+            report (diff < 1.0e-6f, juce::String::formatted ("a 1.0 session renders through the 1.0 engine, difference %g (the mixer's rounding)", diff));
+        }
+
+        // damaged states do not erase the project
+        {
+            KuralProcessor p; setParam (p, "retune", 77.0f);
+            juce::XmlElement empty ("KURAL"); juce::MemoryBlock mb; juce::AudioProcessor::copyXmlToBinary (empty, mb);
+            p.setStateInformation (mb.getData(), (int) mb.getSize());
+            p.setStateInformation (nullptr, 0);
+            report (std::abs (plain (p, "retune") - 77.0f) < 0.5f, "an empty or missing state leaves the settings alone");
+        }
+
+        // factory presets expand exactly as in 1.0, except Default (the 2.0 Init); all on the current engine
+        {
+            std::map<juce::String, std::map<juce::String, float>> was;
+            for (const auto& l : lines ("factory_1.0.csv")) { const auto f = juce::StringArray::fromTokens (l, ",", ""); was[f[0]][f[1]] = f[2].getFloatValue(); }
+            KuralProcessor p;
+            int same = 0; juce::StringArray wrong;
+            for (int i = 0; i < p.presets.list().size(); ++i)
+            {
+                const auto info = p.presets.list()[i];
+                if (! info.factory) continue;
+                p.presets.load (i);
+                bool ok = p.engineRevision() == kural::engineCurrent;
+                if (info.name == "Default") ok = ok && plain (p, "tuneOn") > 0.5f && plain (p, "harmonyOn") < 0.5f;
+                else for (const auto& [id, v] : was[info.name]) if (std::abs (plain (p, id) - v) > 0.011f) { ok = false; wrong.add (info.name + ":" + id); }
+                same += ok;
+            }
+            report (same == (int) was.size() && was.size() == 31, juce::String (same) + " of 31 factory presets hold exactly the 1.0 values (Default: the new Init)" + (wrong.isEmpty() ? juce::String() : "; WRONG: " + wrong.joinIntoString (" ")));
+        }
+
+        // user presets of 1.0, A/B with a different engine on each side, upgrade and undo
+        {
+            const auto tmp = juce::File::getSpecialLocation (juce::File::tempDirectory).getChildFile ("kural-legacy-preset-test");
+            tmp.deleteRecursively(); tmp.createDirectory();
+            juce::XmlElement root ("KuralPreset"); root.setAttribute ("formatVersion", 1); root.setAttribute ("name", "Old Friend");
+            root.addChildElement (juce::XmlDocument::parse (dir.getChildFile ("state_1.0_two_part.xml")).release());
+            root.writeTo (tmp.getChildFile ("Old Friend.kuralpreset"));
+            kural::PresetManager::setUserFolderForTests (tmp);
+            KuralProcessor p;
+            auto& pm = p.presets;
+            int idx = -1;
+            for (int i = 0; i < pm.list().size(); ++i) if (pm.list()[i].name == "Old Friend") idx = i;
+            pm.selectSlot (1);
+            const bool loaded = pm.load (idx) && p.engineRevision() == kural::engineLegacy && plain (p, "harmonyOn") > 0.5f && std::abs (plain (p, "leadPitch") - 2.0f) < 0.02f;
+            pm.selectSlot (0);
+            const bool a = p.engineRevision() == kural::engineCurrent && plain (p, "harmonyOn") < 0.5f;
+            pm.selectSlot (1);
+            const bool b = p.engineRevision() == kural::engineLegacy && plain (p, "harmonyOn") > 0.5f;
+            const bool saved = pm.saveUser ("Old Friend 2");
+            pm.load (0);
+            for (int i = 0; i < pm.list().size(); ++i) if (pm.list()[i].name == "Old Friend 2") idx = i;
+            const bool resaved = pm.load (idx) && p.engineRevision() == kural::engineLegacy;
+            p.upgradeEngine();
+            const bool up = p.engineRevision() == kural::engineCurrent && p.canUndoUpgrade() && plain (p, "harmonyOn") > 0.5f;
+            setParam (p, "retune", 5.0f);
+            p.undoUpgrade();
+            const bool undone = p.engineRevision() == kural::engineLegacy && ! p.canUndoUpgrade() && std::abs (plain (p, "retune")) < 0.5f;
+            report (loaded && a && b && saved && resaved && up && undone, "1.0 user preset keeps engine 1 through load, A/B against a 2.0 sound, save and reload; upgrade and undo restore it");
+            kural::PresetManager::setUserFolderForTests ({});
+            tmp.deleteRecursively();
+        }
+    }
+
+    // 7c. switching engines while playing: no gap longer than the cross-fade, no jump, no allocation
+    {
+        KuralProcessor p;
+        setParam (p, "retune", 0.0f);
+        p.prepareToPlay (48000.0, 256);
+        std::vector<float> out;
+        double ph = 0.0;
+        juce::AudioBuffer<float> buf (2, 256); juce::MidiBuffer midi;
+        long allocs = 0;
+        for (int b = 0; b < 900; ++b)
+        {
+            if (b % 150 == 149) p.setEngineRevision ((b / 150) % 2 == 0 ? 1 : 2);
+            for (int i = 0; i < 256; ++i) { ph += 2.0 * juce::MathConstants<double>::pi * 222.0 / 48000.0; const float v = (float) (0.3 * std::sin (ph)); buf.setSample (0, i, v); buf.setSample (1, i, v); }
+            allocsInAudio.store (0); trackAllocs = true; p.processBlock (buf, midi); trackAllocs = false; allocs += allocsInAudio.load();
+            for (int i = 0; i < 256; ++i) out.push_back (buf.getSample (0, i));
+        }
+        float jump = 0; double quiet = 0, worstQuiet = 0;
+        for (size_t i = 9600; i < out.size(); ++i)
+        {
+            jump = juce::jmax (jump, std::abs (out[i] - out[i - 1]));
+            quiet = std::abs (out[i]) < 0.01f ? quiet + 1 : 0; worstQuiet = juce::jmax (worstQuiet, quiet);
+        }
+        report (allocs == 0 && jump < 0.05f && worstQuiet < 100, juce::String::formatted ("engine switched 5 times while playing: largest step %.3f, longest quiet stretch %.1f ms, %ld allocs", jump, worstQuiet / 48.0, allocs));
+    }
+
+    // 7d. cold starts: 100 fresh instances each, alone and five at a time, sound from the first sample on
+    {
+        std::atomic<int> silent { 0 }, broken { 0 };
+        auto start = [&] (int k)
+        {
+            KuralProcessor p;
+            const double fs = k % 3 == 0 ? 44100.0 : k % 3 == 1 ? 48000.0 : 96000.0;
+            const int lead = (k % 5) * 777;                                      // silence first, or none
+            const int blk = 64 << (k % 4);
+            setParam (p, "retune", k % 2 == 0 ? 0.0f : 25.0f);
+            p.prepareToPlay (fs, blk);
+            const int lat = p.getLatencySamples(), total = lead + lat + (int) (0.25 * fs);
+            juce::AudioBuffer<float> buf (2, blk); juce::MidiBuffer midi;
+            double ph = 0.3, energy = 0.0; int first = -1;
+            for (int t = 0; t < total; t += blk)
+            {
+                for (int i = 0; i < blk; ++i)
+                {
+                    ph += 2.0 * juce::MathConstants<double>::pi * (150.0 + 10.0 * (k % 30)) / fs;
+                    const float v = t + i < lead ? 0.0f : (float) (0.2 * std::sin (ph) + 0.1 * std::sin (2.0 * ph));
+                    buf.setSample (0, i, v); buf.setSample (1, i, v);
+                }
+                p.processBlock (buf, midi);
+                for (int i = 0; i < blk; ++i)
+                {
+                    const float y = buf.getSample (0, i);
+                    if (! std::isfinite (y)) { ++broken; return; }
+                    if (first < 0 && std::abs (y) > 0.02f) first = t + i;
+                    if (t + i > lead + lat + 2000) energy += y * y;
+                }
+            }
+            if (first < lead + lat - 2 || first > lead + lat + 200 || energy < 1.0) ++silent;
+        };
+        for (int k = 0; k < 100; ++k) start (k);
+        const int alone = silent.load() + broken.load();
+        for (int round = 0; round < 20; ++round)
+        {
+            std::vector<std::thread> ts;
+            for (int k = 0; k < 5; ++k) ts.emplace_back (start, round * 5 + k);
+            for (auto& t : ts) t.join();
+        }
+        report (alone == 0 && silent + broken == 0, juce::String::formatted ("100 cold starts alone and 20 x 5 at once: %d silent or late, %d non-finite", silent.load(), broken.load()));
+    }
+
+    // 7e. not-a-number and infinity in the input do not survive the block they arrive in
+    {
+        KuralProcessor p;
+        for (const char* id : { "delayMix", "reverbMix", "tubeDrive", "compAmount" }) setParam (p, id, 40.0f);
+        p.prepareToPlay (48000.0, 256);
+        juce::AudioBuffer<float> buf (2, 256); juce::MidiBuffer midi;
+        bool finite = true; double energy = 0; double ph = 0;
+        for (int b = 0; b < 400; ++b)
+        {
+            for (int i = 0; i < 256; ++i) { ph += 0.03; const float v = (float) (0.2 * std::sin (ph)); buf.setSample (0, i, v); buf.setSample (1, i, v); }
+            if (b % 50 == 10) { buf.setSample (0, 7, std::numeric_limits<float>::quiet_NaN()); buf.setSample (1, 9, std::numeric_limits<float>::infinity()); }
+            p.processBlock (buf, midi);
+            for (int i = 0; i < 256; ++i) { finite = finite && std::isfinite (buf.getSample (0, i)) && std::isfinite (buf.getSample (1, i)); if (b > 350) energy += std::abs (buf.getSample (0, i)); }
+        }
+        report (finite && energy > 100.0, "NaN and infinity in the input: output stays finite and keeps playing");
+    }
+
     // 8. changing sample rate and block size on a running instance
     {
         KuralProcessor p;
@@ -492,6 +743,34 @@ int main (int argc, char** argv)
                 allocs += st.allocs;
             }
         report (fine && allocs == 0, "re-prepared at changing sample rates and block sizes: finite, no allocation");
+    }
+
+    // 8b. header: nothing overlaps, and every entry of every menu fits its box
+    {
+        KuralProcessor p;
+        std::unique_ptr<juce::AudioProcessorEditor> ed (p.createEditor());
+        juce::StringArray bad;
+        std::vector<juce::Component*> header;
+        std::function<void (juce::Component&)> visit = [&] (juce::Component& c)
+        {
+            for (auto* k : c.getChildren())
+            {
+                if (auto* b = dynamic_cast<juce::ComboBox*> (k))
+                {
+                    const auto f = b->getLookAndFeel().getComboBoxFont (*b);
+                    if (b->getHeight() == 32)
+                        for (int i = 0; i < b->getNumItems(); ++i)
+                            if (juce::GlyphArrangement::getStringWidth (f, b->getItemText (i)) > (float) b->getWidth() - 30.0f) bad.add ("cut: " + b->getItemText (i));
+                }
+                else visit (*k);
+                if (k->getHeight() == 32 && k->getY() == 8) header.push_back (k);
+            }
+        };
+        visit (*ed);
+        for (size_t i = 0; i < header.size(); ++i)
+            for (size_t j = i + 1; j < header.size(); ++j)
+                if (header[i]->getBounds().intersects (header[j]->getBounds())) bad.add ("overlap");
+        report (header.size() == 10 && bad.isEmpty(), "header: 10 controls, no overlap, every input type, key and scale name fits " + bad.joinIntoString (", "));
     }
 
     // 9. the editor opens and closes repeatedly without leaks or crashes (headless)

@@ -5,12 +5,15 @@
 //
 // A preset is the full parameter state (every parameter, so loading one never leaves a setting from
 // the previous sound behind) plus a name and a category. Factory presets are defined in code
-// (Presets.cpp) as differences from the defaults and cannot be overwritten; user presets are XML
+// (Presets.cpp) as differences from the 1.0 defaults they were written against ("Default" is the 2.0
+// Init: a tuned lead, harmonies off) and cannot be overwritten; user presets are XML
 // files (".kuralpreset") in the user's documents folder, with a format version so later versions
 // can read them. Everything here runs on the message thread; the audio thread only sees parameter
 // values change, as with host automation.
 //
 // A/B: two complete snapshots of the state; switching copies the other one in.
+class KuralProcessor;
+
 namespace kural
 {
 struct PresetInfo
@@ -23,9 +26,9 @@ struct PresetInfo
 class PresetManager
 {
 public:
-    explicit PresetManager (juce::AudioProcessorValueTreeState&);
+    PresetManager (KuralProcessor&, juce::AudioProcessorValueTreeState&);
 
-    static constexpr int formatVersion = 1;
+    static constexpr int formatVersion = 1;            // the state inside carries its own version and engine
     static juce::File userFolder();
     static void setUserFolderForTests (const juce::File& f);
 
@@ -48,10 +51,11 @@ public:
     static const std::vector<Factory>& factory();
 
 private:
-    void applyDefaults();
+    void applyFactory (const Factory&);
     void apply (const juce::ValueTree& state);
     juce::ValueTree snapshot() const;
 
+    KuralProcessor& processor;
     juce::AudioProcessorValueTreeState& apvts;
     juce::Array<PresetInfo> presets;
     int current = -1;

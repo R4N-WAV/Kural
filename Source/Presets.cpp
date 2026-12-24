@@ -1,5 +1,6 @@
 #include "Presets.h"
 #include "Params.h"
+#include "PluginProcessor.h"
 #include <deque>
 
 namespace kural
@@ -116,7 +117,7 @@ juce::File PresetManager::userFolder()
     return juce::File::getSpecialLocation (juce::File::userDocumentsDirectory).getChildFile ("R4N").getChildFile ("Kural").getChildFile ("Presets");
 }
 
-PresetManager::PresetManager (juce::AudioProcessorValueTreeState& s) : apvts (s)
+PresetManager::PresetManager (KuralProcessor& p, juce::AudioProcessorValueTreeState& s) : processor (p), apvts (s)
 {
     refresh();
     slots[0] = snapshot();
@@ -140,33 +141,42 @@ void PresetManager::refresh()
 
 juce::ValueTree PresetManager::snapshot() const { return apvts.copyState(); }
 
-void PresetManager::applyDefaults()
+namespace
 {
-    for (auto* p : apvts.processor.getParameters())
-        if (auto* r = dynamic_cast<juce::RangedAudioParameter*> (p))
-            if (r->getParameterID() != ids::bypass)
-            {
-                r->beginChangeGesture();
-                r->setValueNotifyingHost (r->getDefaultValue());
-                r->endChangeGesture();
-            }
+void setParam (juce::RangedAudioParameter& r, float v01)
+{
+    r.beginChangeGesture();
+    r.setValueNotifyingHost (v01);
+    r.endChangeGesture();
+}
 }
 
-void PresetManager::apply (const juce::ValueTree& state)
+// "Default" is the product's own starting point. Every other factory preset was written against the 1.0
+// defaults, so those are laid down first and nothing it relied on silently depends on Init.
+void PresetManager::applyFactory (const Factory& f)
 {
-    // every parameter is set: from the state when present, else its default
+    const bool init = f.values.empty();
     for (auto* p : apvts.processor.getParameters())
         if (auto* r = dynamic_cast<juce::RangedAudioParameter*> (p))
         {
             if (r->getParameterID() == ids::bypass) continue;
-            float v01 = r->getDefaultValue();
-            const auto child = state.getChildWithProperty ("id", r->getParameterID());
-            if (child.isValid() && child.hasProperty ("value"))
-                v01 = r->convertTo0to1 ((float) child.getProperty ("value"));
-            r->beginChangeGesture();
-            r->setValueNotifyingHost (v01);
-            r->endChangeGesture();
+            float v = init ? r->convertFrom0to1 (r->getDefaultValue()) : legacyDefault (*r);
+            for (const auto& [id, val] : f.values)
+                if (r->getParameterID() == id) v = val;
+            setParam (*r, r->convertTo0to1 (v));
         }
+    processor.setEngineRevision (engineCurrent);
+}
+
+void PresetManager::apply (const juce::ValueTree& saved)
+{
+    // every parameter is set: from the state when present, else the default of the version that saved it
+    const auto state = migrateState (saved, apvts);
+    for (auto* p : apvts.processor.getParameters())
+        if (auto* r = dynamic_cast<juce::RangedAudioParameter*> (p))
+            if (r->getParameterID() != ids::bypass)
+                setParam (*r, r->convertTo0to1 ((float) state.getChildWithProperty ("id", r->getParameterID()).getProperty ("value")));
+    processor.setEngineRevision (engineRevisionOf (state));
 }
 
 bool PresetManager::load (int index)
@@ -175,16 +185,8 @@ bool PresetManager::load (int index)
     const auto& info = presets.getReference (index);
     if (info.factory)
     {
-        applyDefaults();
         for (const auto& f : factory())
-            if (info.name == f.name)
-                for (auto [id, val] : f.values)
-                    if (auto* r = dynamic_cast<juce::RangedAudioParameter*> (apvts.getParameter (id)))
-                    {
-                        r->beginChangeGesture();
-                        r->setValueNotifyingHost (r->convertTo0to1 (val));
-                        r->endChangeGesture();
-                    }
+            if (info.name == f.name) { applyFactory (f); break; }
     }
     else
     {

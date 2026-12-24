@@ -8,7 +8,7 @@
 // one content component that is scaled as a whole when the window is resized, so every size looks
 // the same and stays sharp at any display scale.
 //
-//   header        logo (குரல் by R4N), presets (browse, save, A/B), key, scale, bypass
+//   header        logo (குரல் by R4N), presets (browse, save, A/B), input type, key, scale, bypass
 //   meters        input (left), output (right)
 //   display well  live pitch: lead as heard, lead as sung, every harmony voice (real engine data)
 //   tune          on, natural / hard, retune speed, vibrato kept, humanize, flex-tune
@@ -36,6 +36,7 @@ private:
     void timerCallback() override;
     void refreshDynamic();
     void showPresetMenu();
+    void offerUpgrade();               // Input Type was changed on a sound that still uses the 1.0 engine
     void savePresetDialog();
 
     struct Look : public juce::LookAndFeel_V4
@@ -127,8 +128,9 @@ private:
     // header
     juce::TextButton prevPreset { juce::String::fromUTF8 ("\xe2\x97\x80") }, nextPreset { juce::String::fromUTF8 ("\xe2\x96\xb6") },
                      presetName, savePreset { "Save" }, slotA { "A" }, slotB { "B" }, bypassButton { "BYPASS" };
-    juce::ComboBox keyBox, scaleBox;
-    std::unique_ptr<ComboAtt> keyAtt, scaleAtt;
+    juce::ComboBox inputBox, keyBox, scaleBox;
+    std::unique_ptr<ComboAtt> inputAtt, keyAtt, scaleAtt;
+    int shownEngine = 0;
     std::unique_ptr<ButtonAtt> bypassAtt;
 
     // tune

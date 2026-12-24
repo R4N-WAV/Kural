@@ -1,6 +1,11 @@
 cmake_minimum_required(VERSION 3.22)
 
-project(Kural VERSION 1.0.0 LANGUAGES C CXX)
+# VERSION holds the one version string (2.0.0-beta.1). CMake, the VST3 and Windows version fields need plain
+# numbers, so they get the part before the dash; the plugin, the installer and the archives show the whole.
+file(STRINGS ${CMAKE_CURRENT_SOURCE_DIR}/VERSION KURAL_VERSION_FULL LIMIT_COUNT 1)
+string(REGEX MATCH "^[0-9]+\\.[0-9]+\\.[0-9]+" KURAL_VERSION_NUMBER "${KURAL_VERSION_FULL}")
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/VERSION)
+project(Kural VERSION ${KURAL_VERSION_NUMBER} LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -22,12 +27,21 @@ add_library(KuralDsp STATIC
     Source/DSP/PhaseVocoder.cpp
     Source/DSP/PitchCorrector.cpp
     Source/DSP/Fx.cpp
-    Source/DSP/HarmonyEngine.cpp)
+    Source/DSP/HarmonyEngine.cpp
+    # engine 2 (2.0); the files above also render sessions saved by 1.0 and stay as they were
+    Source/DSP/PitchTracker.cpp
+    Source/DSP/NoteTuner.cpp
+    Source/DSP/LinkedPsola.cpp
+    Source/DSP/TuneEngine.cpp)
 target_include_directories(KuralDsp PUBLIC Source)
+option(KURAL_TRACE "Diagnostic builds: record every pitch decision in a ring buffer (never shipped)" OFF)
+if(KURAL_TRACE)
+    target_compile_definitions(KuralDsp PUBLIC KURAL_TRACE=1)
+endif()
 
 option(KURAL_BUILD_TESTS "Build the DSP unit tests" ON)
 if(KURAL_BUILD_TESTS)
-    add_executable(KuralDspTests Tests/DspTests.cpp Tests/PitchTests.cpp Tests/HarmonyTests.cpp Tests/ShifterTests.cpp Tests/CorrectionTests.cpp Tests/FxTests.cpp)
+    add_executable(KuralDspTests Tests/DspTests.cpp Tests/PitchTests.cpp Tests/HarmonyTests.cpp Tests/ShifterTests.cpp Tests/CorrectionTests.cpp Tests/FxTests.cpp Tests/TuneTests.cpp)
     target_include_directories(KuralDspTests PRIVATE Tests)
     target_link_libraries(KuralDspTests PRIVATE KuralDsp)
 
@@ -60,7 +74,7 @@ set(KURAL_COMMON_DEFS
     JUCE_REPORT_APP_USAGE=0
     JUCE_VST3_CAN_REPLACE_VST2=0
     JUCE_DISPLAY_SPLASH_SCREEN=0
-    KURAL_VERSION_STRING="${PROJECT_VERSION}")
+    KURAL_VERSION_STRING="${KURAL_VERSION_FULL}")
 
 if(UNIX AND NOT APPLE)   # Linux is only used for test builds (CI and development), not shipped
     list(APPEND KURAL_COMMON_DEFS
@@ -109,7 +123,8 @@ if(KURAL_BUILD_TOOLS)
     juce_add_console_app(KuralStress PRODUCT_NAME "KuralStress")
     target_sources(KuralStress PRIVATE Tests/KuralStress.cpp ${KURAL_PLUGIN_SOURCES})
     target_include_directories(KuralStress PRIVATE Source)
-    target_compile_definitions(KuralStress PRIVATE ${KURAL_COMMON_DEFS} JUCE_MODAL_LOOPS_PERMITTED=0)
+    target_compile_definitions(KuralStress PRIVATE ${KURAL_COMMON_DEFS} JUCE_MODAL_LOOPS_PERMITTED=0
+        KURAL_FIXTURES="${CMAKE_CURRENT_SOURCE_DIR}/Tests/fixtures")
     target_link_libraries(KuralStress PRIVATE KuralDsp KuralAssets juce::juce_audio_utils juce::juce_dsp juce::juce_recommended_config_flags)
 
     # headless render of the real editor fed by the real processor (checks layout and Tamil shaping)
@@ -118,4 +133,11 @@ if(KURAL_BUILD_TOOLS)
     target_include_directories(KuralSnapshot PRIVATE Source)
     target_compile_definitions(KuralSnapshot PRIVATE ${KURAL_COMMON_DEFS} JUCE_MODAL_LOOPS_PERMITTED=1)
     target_link_libraries(KuralSnapshot PRIVATE KuralDsp KuralAssets juce::juce_audio_utils juce::juce_dsp juce::juce_recommended_config_flags)
+
+    # offline measurement host for tools/qa: renders WAV files through the real processor
+    juce_add_console_app(KuralRender PRODUCT_NAME "KuralRender")
+    target_sources(KuralRender PRIVATE tools/qa/KuralRender.cpp ${KURAL_PLUGIN_SOURCES})
+    target_include_directories(KuralRender PRIVATE Source)
+    target_compile_definitions(KuralRender PRIVATE ${KURAL_COMMON_DEFS} JUCE_MODAL_LOOPS_PERMITTED=0)
+    target_link_libraries(KuralRender PRIVATE KuralDsp KuralAssets juce::juce_audio_utils juce::juce_dsp juce::juce_recommended_config_flags)
 endif()

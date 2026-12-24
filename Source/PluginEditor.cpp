@@ -21,6 +21,12 @@ juce::Rectangle<int> moduleR (int i)
 }
 const char* moduleNames[] = { "TONE", "DYNAMICS & COLOUR", "MUTATE", "DELAY", "REVERB", "STEREO" };
 
+// header, one table for the controls and the labels painted beside them
+const juce::Rectangle<int> prevR { 190, 8, 30, 32 }, presetR { 220, 8, 180, 32 }, nextR { 400, 8, 30, 32 }, saveR { 438, 8, 52, 32 },
+                           slotAR { 498, 8, 32, 32 }, slotBR { 530, 8, 32, 32 }, inputLabelR { 568, 8, 38, 32 }, inputR { 610, 8, 122, 32 },
+                           keyLabelR { 736, 8, 26, 32 }, keyR { 766, 8, 54, 32 }, scaleLabelR { 824, 8, 40, 32 }, scaleR { 868, 8, 130, 32 },
+                           bypassR { 1006, 8, 80, 32 };
+
 juce::String upperSpaced (const juce::String& s) { return s.toUpperCase(); }
 }
 
@@ -39,9 +45,9 @@ KuralEditor::KuralEditor (KuralProcessor& p) : AudioProcessorEditor (p), proc (p
         b->getProperties().set ("style", "well");
         content.addAndMakeVisible (*b);
     }
-    prevPreset.setBounds (190, 8, 30, 32);
-    presetName.setBounds (220, 8, 260, 32);
-    nextPreset.setBounds (480, 8, 30, 32);
+    prevPreset.setBounds (prevR);
+    presetName.setBounds (presetR);
+    nextPreset.setBounds (nextR);
     prevPreset.setTooltip ("Previous preset");
     nextPreset.setTooltip ("Next preset");
     presetName.setTooltip ("Browse presets by category");
@@ -52,7 +58,7 @@ KuralEditor::KuralEditor (KuralProcessor& p) : AudioProcessorEditor (p), proc (p
     savePreset.setTooltip ("Save the current sound as a user preset");
     savePreset.onClick = [this] { savePresetDialog(); };
     content.addAndMakeVisible (savePreset);
-    savePreset.setBounds (518, 8, 52, 32);
+    savePreset.setBounds (saveR);
     for (auto* b : { &slotA, &slotB })
     {
         b->getProperties().set ("style", "chip");
@@ -60,15 +66,25 @@ KuralEditor::KuralEditor (KuralProcessor& p) : AudioProcessorEditor (p), proc (p
         b->setTooltip ("Compare two settings: changes are kept separately in A and B");
         content.addAndMakeVisible (*b);
     }
-    slotA.setBounds (578, 8, 32, 32);
-    slotB.setBounds (610, 8, 32, 32);
+    slotA.setBounds (slotAR);
+    slotB.setBounds (slotBR);
     slotA.onClick = [this] { proc.presets.selectSlot (0); refreshDynamic(); };
     slotB.onClick = [this] { proc.presets.selectSlot (1); refreshDynamic(); };
 
-    combo (keyBox, keyAtt, ids::key, { 740, 8, 58, 32 }, false, "Key of the song: tuning and harmonies follow its scale");
-    combo (scaleBox, scaleAtt, ids::scale, { 852, 8, 146, 32 }, false,
+    combo (inputBox, inputAtt, ids::inputType, inputR, false,
+           "What is singing or playing. Its range helps the pitch detection choose the right octave of one musical line; nothing is transposed");
+    inputBox.onChange = [this]
+    {
+        // only for a choice made here, not for automation or a preset
+        if (proc.engineRevision() == engineLegacy && inputBox.isShowing() && (inputBox.hasKeyboardFocus (true) || inputBox.isMouseOver (true))) offerUpgrade();
+    };
+    combo (keyBox, keyAtt, ids::key, keyR, false, "Key of the song: tuning and harmonies follow its scale");
+    combo (scaleBox, scaleAtt, ids::scale, scaleR, false,
            "Scale: tuning snaps to its notes; harmony intervals are counted along it (a third is major or minor as the key requires)");
-    toggle (bypassButton, bypassAtt, ids::bypass, { 1006, 8, 80, 32 }, "chip",
+    inputBox.setTitle ("Input Type");
+    keyBox.setTitle ("Key");
+    scaleBox.setTitle ("Scale");
+    toggle (bypassButton, bypassAtt, ids::bypass, bypassR, "chip",
             "Pass the input through untouched (delayed by the same latency, crossfaded, no click)");
 
     // ---- tune
@@ -302,6 +318,12 @@ void KuralEditor::refreshDynamic()
     const bool natural = proc.apvts.getRawParameterValue (ids::tuneVibrato)->load() >= 50.0f;
     naturalButton.setToggleState (tuneIsOn && natural, juce::dontSendNotification);
     hardButton.setToggleState (tuneIsOn && ! natural, juce::dontSendNotification);
+    if (const int e = proc.engineRevision(); e != shownEngine)
+    {
+        shownEngine = e;
+        inputBox.setAlpha (e == engineLegacy ? 0.5f : 1.0f);
+        content.repaint (statusR);
+    }
     slotA.setToggleState (proc.presets.slot() == 0, juce::dontSendNotification);
     slotB.setToggleState (proc.presets.slot() == 1, juce::dontSendNotification);
     auto name = proc.presets.currentName() + (proc.presets.isModified() ? " *" : "");
@@ -309,6 +331,7 @@ void KuralEditor::refreshDynamic()
     {
         shownPreset = name;
         presetName.setButtonText (name);
+        presetName.setTooltip (name + "\nBrowse presets by category");
         const int i = proc.presets.currentIndex();
         presetName.getProperties().set ("category", i >= 0 ? proc.presets.list()[i].category : juce::String ("Init"));
         presetName.repaint();
@@ -329,13 +352,29 @@ void KuralEditor::showPresetMenu()
         menu.addSubMenu (c, sub);
     }
     menu.addSeparator();
+    if (proc.engineRevision() == engineLegacy) menu.addItem (10003, "Upgrade this sound to the 2.0 engine");
+    else if (proc.canUndoUpgrade())            menu.addItem (10004, "Undo the upgrade (back to the 1.0 engine)");
     menu.addItem (10001, "Rescan user presets");
     menu.addItem (10002, "Show preset folder");
     menu.showMenuAsync (juce::PopupMenu::Options().withTargetComponent (&presetName), [this] (int r)
     {
         if (r == 10001) { proc.presets.refresh(); return; }
         if (r == 10002) { auto d = PresetManager::userFolder(); d.createDirectory(); d.startAsProcess(); return; }
+        if (r == 10003) { proc.upgradeEngine(); refreshDynamic(); return; }
+        if (r == 10004) { proc.undoUpgrade(); refreshDynamic(); return; }
         if (r > 0) { proc.presets.load (r - 1); refreshDynamic(); }
+    });
+}
+
+void KuralEditor::offerUpgrade()
+{
+    juce::PopupMenu menu;
+    menu.addSectionHeader ("This sound was saved with Kural 1.0 and still plays through its engine, which has no input types.");
+    menu.addItem (1, "Upgrade it to the 2.0 engine (can be undone in the preset menu)");
+    menu.addItem (2, "Keep the 1.0 sound");
+    menu.showMenuAsync (juce::PopupMenu::Options().withTargetComponent (&inputBox), [this] (int r)
+    {
+        if (r == 1) { proc.upgradeEngine(); refreshDynamic(); }
     });
 }
 
@@ -437,8 +476,9 @@ void KuralEditor::Content::renderBackground (float scale)
 
     // header labels
     g.setFont (f.ui (600, 11.0f));
-    g.drawText ("KEY", juce::Rectangle<float> (708.0f, 8.0f, 28.0f, 32.0f), juce::Justification::centredRight);
-    g.drawText ("SCALE", juce::Rectangle<float> (806.0f, 8.0f, 42.0f, 32.0f), juce::Justification::centredRight);
+    g.drawText ("INPUT", inputLabelR, juce::Justification::centredRight);
+    g.drawText ("KEY", keyLabelR, juce::Justification::centredRight);
+    g.drawText ("SCALE", scaleLabelR, juce::Justification::centredRight);
 
     // panels
     for (auto r : { tuneR, lowerR, throatR })
@@ -508,7 +548,8 @@ void KuralEditor::Content::paint (juce::Graphics& g)
         g.setFont (f.ui (500, 12.0f));
         int onCount = 0;
         for (auto& c : ed.cards) onCount += c.onValue != nullptr && c.onValue->load() > 0.5f;
-        g.drawText (juce::String (onCount) + " of 16 voices on", juce::Rectangle<float> ((float) lowerR.getRight() - 190.0f, (float) lowerR.getY() + 12.0f, 150.0f, 20.0f),
+        const bool harmoniesOn = ed.proc.apvts.getRawParameterValue (ids::harmonyOn)->load() > 0.5f;
+        g.drawText (harmoniesOn ? juce::String (onCount) + " of 16 voices on" : juce::String ("harmonies off"), juce::Rectangle<float> ((float) lowerR.getRight() - 190.0f, (float) lowerR.getY() + 12.0f, 150.0f, 20.0f),
                     juce::Justification::centredRight);
     }
     else
@@ -581,7 +622,8 @@ void KuralEditor::Content::paintOverChildren (juce::Graphics& g)
     g.setColour (T.muted);
     g.setFont (f.ui (500, 12.0f));
     const auto s = juce::String (sr / 1000.0, 1) + " kHz     latency " + juce::String (1000.0 * lat / sr, 1) + " ms (" + juce::String (lat)
-                   + " samples)     CPU " + juce::String (100.0f * ed.proc.cpuLoad.load (std::memory_order_relaxed), 1) + " %";
+                   + " samples)     CPU " + juce::String (100.0f * ed.proc.cpuLoad.load (std::memory_order_relaxed), 1) + " %"
+                   + (ed.proc.engineRevision() == engineLegacy ? "     1.0 engine (as saved; upgrade in the preset menu)" : "");
     g.drawText (s, statusR.toFloat().withTrimmedLeft (16.0f), juce::Justification::centredLeft);
     g.drawText ("v" KURAL_VERSION_STRING, statusR.toFloat().withTrimmedRight (16.0f), juce::Justification::centredRight);
 }
@@ -819,6 +861,11 @@ void KuralEditor::Look::drawComboBox (juce::Graphics& g, int w, int h, bool, int
     {
         g.setColour (T.cardLine.darker (box.isMouseOver (true) ? 0.15f : 0.0f));
         g.drawRoundedRectangle (r, 5.0f, 1.0f);
+    }
+    if (box.hasKeyboardFocus (true))
+    {
+        g.setColour (T.accent);
+        g.drawRoundedRectangle (r.reduced (0.75f), 5.0f, 1.5f);
     }
     juce::Path arrow;
     const float ax = (float) w - 11.0f, ay = (float) h * 0.5f;

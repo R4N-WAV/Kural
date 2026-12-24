@@ -1,7 +1,7 @@
 // Headless editor snapshot: runs the real processor over a synthetic sung phrase, lets the real
 // editor pull the analysis frames, and renders the editor to a PNG. Used to check the layout, the
 // pitch display and the Tamil logo shaping on CI machines without a DAW.
-// usage: KuralSnapshot <out.png> [scale] [seconds]
+// usage: KuralSnapshot <out.png> [scale] [seconds] [preset] [page] [id=value;...|engine=1]
 #include <juce_audio_utils/juce_audio_utils.h>
 #include "PluginProcessor.h"
 #include "PluginEditor.h"
@@ -22,6 +22,14 @@ int main (int argc, char** argv)
     const int page = argc > 5 ? juce::String (argv[5]).getIntValue() : 0;
     for (int i = 0; i < p.presets.list().size(); ++i)
         if (p.presets.list()[i].name == preset) p.presets.load (i);
+    if (argc > 6)
+        for (auto& kv : juce::StringArray::fromTokens (juce::String (argv[6]), ";", ""))
+        {
+            const auto id = kv.upToFirstOccurrenceOf ("=", false, false);
+            const float v = kv.fromFirstOccurrenceOf ("=", false, false).getFloatValue();
+            if (id == "engine") p.setEngineRevision ((int) v);
+            else if (auto* prm = p.apvts.getParameter (id)) prm->setValueNotifyingHost (prm->convertTo0to1 (v));
+        }
     p.prepareToPlay (fs, blk);
     std::unique_ptr<KuralEditor> ed (dynamic_cast<KuralEditor*> (p.createEditor()));
     ed->showPage (page);
