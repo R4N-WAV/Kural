@@ -77,6 +77,7 @@ public:
     // returns the scale degree in use. Call reset() after a long gap (a new phrase).
     int update (float leadMidi, float dtSec = 0.005f) noexcept;
     int currentDegree() const noexcept { return current; }
+    void follow (int degree) noexcept { current = degree; dwell = 0.0f; dwellDegree = noDegree; }   // engine 2: the tuner's note leads
     bool hasNote() const noexcept { return current != noDegree; }
 
     // result for one voice: target = note + expression. `note` changes in steps (glide it);

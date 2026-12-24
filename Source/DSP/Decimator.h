@@ -3,6 +3,7 @@
 // Plain C++17, no framework dependency. prepare() allocates; push() is real-time safe.
 #include <cmath>
 #include <vector>
+#include "Simd.h"
 
 namespace kural::dsp
 {
@@ -42,7 +43,9 @@ public:
         phase = 0;
     }
 
-    // feeds one input sample; returns true (and writes out) when an output sample is produced
+    // feeds one input sample; returns true (and writes out) when an output sample is produced.
+    // Vector = true sums with SSE2: faster, last-bit different; engine 1 keeps the plain sum so old renders null
+    template <bool Vector = false>
     bool push (float x, float& out) noexcept
     {
         if (factor == 1) { out = x; return true; }
@@ -52,6 +55,7 @@ public:
         if (++phase < factor) return false;
         phase = 0;
         const float* h = hist.data() + pos;                        // oldest .. newest
+        if constexpr (Vector) { out = simd::dot (h, taps.data(), numTaps); return true; }
         float acc = 0.0f;
         for (int i = 0; i < numTaps; ++i) acc += h[i] * taps[(size_t) i];
         out = acc;
