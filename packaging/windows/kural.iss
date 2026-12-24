@@ -1,14 +1,17 @@
 ; Kural for Windows: setup wizard (Inno Setup 6.7 or newer: dark style, custom colours, PNG artwork).
 ; Artwork: packaging/windows/make_images.py (wizard.png, wizard-small.png, kural.ico).
 ; Built by GitHub Actions (.github/workflows/build.yml) after the plugin has passed its checks:
-;   iscc /DAppVersion=0.1.0 /DPluginDir=<folder holding Kural.vst3> /DOutDir=<output folder> packaging\windows\kural.iss
+;   iscc /DAppVersion=2.0.0-beta.1 /DPluginDir=<folder holding Kural.vst3> /DOutDir=<output folder> packaging\windows\kural.iss
 ; Installs Kural.vst3 into the VST3 folder (C:\Program Files\Common Files\VST3 unless chosen otherwise),
 ; replaces an earlier version cleanly and registers an uninstaller (Settings -> Apps).
 ; Administrator rights are needed because the standard VST3 folder is a system folder.
 
 #ifndef AppVersion
-  #define AppVersion "0.1.0"
+  #define AppVersion "0.0.0"
 #endif
+; Windows version fields hold numbers only: the part before "-beta.1"
+#define Dash Pos("-", AppVersion)
+#define NumericVersion Dash > 0 ? Copy(AppVersion, 1, Dash - 1) : AppVersion
 #ifndef PluginDir
   #define PluginDir "..\..\dist"
 #endif
@@ -24,7 +27,9 @@ AppVerName=Kural {#AppVersion}
 AppPublisher=R4N
 AppPublisherURL=https://github.com/R4N-WAV/Kural
 AppSupportURL=https://github.com/R4N-WAV/Kural/releases/tag/latest
-VersionInfoVersion={#AppVersion}
+VersionInfoVersion={#NumericVersion}
+VersionInfoTextVersion={#AppVersion}
+VersionInfoProductTextVersion={#AppVersion}
 VersionInfoCompany=R4N
 VersionInfoDescription=Kural setup
 DefaultDirName={commoncf64}\VST3
@@ -49,14 +54,14 @@ WizardSmallImageFile=wizard-small.png
 WizardSmallImageBackColor=#030c13
 SetupIconFile=kural.ico
 OutputDir={#OutDir}
-OutputBaseFilename=Kural-Setup-Windows
+OutputBaseFilename=Kural-v{#AppVersion}-Setup-Windows
 Compression=lzma2/max
 SolidCompression=yes
 CloseApplications=no
 
 [Messages]
 WelcomeLabel1=Welcome to Kural
-WelcomeLabel2=The vocal harmonizer by R4N.%n%nKural {#AppVersion} has four harmony voices: it follows your vocal and sings harmonies in the key you choose. More voices, presets and MIDI control arrive in coming versions.%n%nThis installs Kural (VST3, 64-bit) for FL Studio, Cubase, Reaper and other VST3 hosts.%n%nPlease close your music app before you continue.
+WelcomeLabel2=The vocal tuner and harmonizer by R4N.%n%nKural {#AppVersion} tunes a single voice the moment you insert it: choose the input type, key and scale. Harmonies, a duet voice and effects are there when you want them. Projects and presets from Kural 1.0 keep their sound.%n%nThis is a beta. It installs Kural (VST3, 64-bit) for FL Studio, Cubase, Reaper and other VST3 hosts, and replaces an earlier version.%n%nPlease close your music app before you continue.
 SelectDirLabel3=Kural.vst3 goes into this VST3 folder. The standard folder is right for almost every host; only change it if your host scans a different one.
 FinishedHeadingLabel=Kural is installed
 FinishedLabelNoIcons=Open your music app and rescan your plugins:%n%nFL Studio: Options > Manage plugins > Find installed plugins.%nCubase: Studio > VST Plug-in Manager > Rescan (or restart Cubase).%nReaper: Options > Preferences > Plug-ins > VST > Re-scan.%n%nKural is listed under R4N. Put it on a vocal track, set the key, and play the track.

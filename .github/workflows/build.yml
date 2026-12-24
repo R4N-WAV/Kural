@@ -29,7 +29,7 @@ jobs:
 
   windows-vst3:
     runs-on: windows-2022
-    timeout-minutes: 75
+    timeout-minutes: 90
     steps:
       - name: Get source
         uses: actions/checkout@v4
@@ -38,7 +38,7 @@ jobs:
         run: cmake -S . -B build -G "Visual Studio 17 2022" -A x64
 
       - name: Build VST3, tests and tools (Release, 64-bit)
-        run: cmake --build build --config Release --target Kural_VST3 KuralDspTests KuralStress KuralSnapshot --parallel
+        run: cmake --build build --config Release --target Kural_VST3 KuralDspTests KuralStress KuralSnapshot KuralRender --parallel
 
       - name: DSP tests (pitch detection accuracy)
         shell: pwsh
@@ -52,12 +52,31 @@ jobs:
           & "build/KuralStress_artefacts/Release/KuralStress.exe"
           if ($LASTEXITCODE -ne 0) { throw "KuralStress failed" }
 
+      # the 1.0 engine is still on board, so both run on the same machine, compiler and callback; a guard
+      # against losing the speed-up, not a benchmark of the runner
+      - name: Cost of tuning alone (current engine against the 1.0 engine, 64-sample callbacks)
+        shell: pwsh
+        run: |
+          $exe = "build/KuralRender_artefacts/Release/KuralRender.exe"
+          $set = "tuneOn=1;retune=0;tuneVibrato=0;scale=7"
+          $mean = @{ 1 = @(); 2 = @() }
+          foreach ($k in 1..5) { foreach ($e in 1, 2) {
+            $l = & $exe bench - 64 10 1 $set "engine=$e"
+            Write-Output "engine $e  p50 p95 p99.9 max (us)  mean (ns/sample)  callbacks:  $l"
+            $mean[$e] += [double]($l -split " ")[4]
+          } }
+          $a = ($mean[1] | Sort-Object)[2]; $b = ($mean[2] | Sort-Object)[2]
+          Write-Output ("median: 1.0 engine {0:N1} ns/sample, current {1:N1} ns/sample, ratio {2:N3}" -f $a, $b, ($b / $a))
+          if ($b / $a -gt 0.6) { throw "tuning alone lost its speed-up over 1.0" }
+
       - name: Editor snapshots (layout and Tamil shaping as rendered on Windows)
         shell: pwsh
         run: |
           & "build/KuralSnapshot_artefacts/Release/KuralSnapshot.exe" kural-editor-1x.png 1
           if ($LASTEXITCODE -ne 0) { throw "snapshot failed" }
           & "build/KuralSnapshot_artefacts/Release/KuralSnapshot.exe" kural-editor-2x.png 2
+          if ($LASTEXITCODE -ne 0) { throw "snapshot failed" }
+          & "build/KuralSnapshot_artefacts/Release/KuralSnapshot.exe" kural-editor-longest-names.png 1.25 4.9 "Shoulder to Shoulder" 0 "inputType=5;key=1;scale=4"
           if ($LASTEXITCODE -ne 0) { throw "snapshot failed" }
 
       - name: Keep the snapshots
@@ -117,7 +136,14 @@ jobs:
 
       - name: Zip (portable package)
         shell: pwsh
-        run: Compress-Archive -Path dist/* -DestinationPath Kural-VST3-Windows.zip -Force
+        run: |
+          $version = (Get-Content VERSION -TotalCount 1).Trim()
+          Compress-Archive -Path dist/* -DestinationPath "Kural-v$version-VST3-Windows.zip" -Force
+          # product strings of the module that ships
+          $v = (Get-Item dist/Kural.vst3/Contents/x86_64-win/Kural.vst3).VersionInfo
+          Write-Output "file version $($v.FileVersion), product $($v.ProductName) $($v.ProductVersion)"
+          if (-not $v.FileVersion.StartsWith(($version -split "-")[0])) { throw "the module does not carry version $version" }
+          Get-FileHash dist/Kural.vst3/Contents/x86_64-win/Kural.vst3, "Kural-v$version-VST3-Windows.zip" | Format-List
 
       - name: Build the setup wizard (Inno Setup)
         shell: pwsh
@@ -131,19 +157,20 @@ jobs:
           }
           if (-not (Test-Path $iscc)) { throw "Inno Setup not found" }
           Write-Output "Inno Setup $((Get-Item $iscc).VersionInfo.ProductVersion)"
-          $version = (Select-String -Path CMakeLists.txt -Pattern 'project\(Kural VERSION ([0-9.]+)').Matches[0].Groups[1].Value
+          $version = (Get-Content VERSION -TotalCount 1).Trim()
           & $iscc "/DAppVersion=$version" "/DPluginDir=$PWD\dist" "/DOutDir=$PWD\installer" packaging\windows\kural.iss
           if ($LASTEXITCODE -ne 0) { throw "ISCC failed" }
-          Get-ChildItem installer
+          Get-ChildItem installer | Get-FileHash | Format-List
 
       - name: Test the setup wizard on this clean machine (install, verify, uninstall)
         shell: pwsh
         run: |
           $vst = "$env:CommonProgramFiles\VST3\Kural.vst3"
           $bin = "$vst\Contents\x86_64-win\Kural.vst3"
+          $setup = (Get-ChildItem installer\Kural-v*-Setup-Windows.exe | Select-Object -First 1).FullName
           # an older copy is replaced
           New-Item -ItemType Directory -Force -Path "$vst\Contents\stale" | Out-Null
-          $p = Start-Process installer\Kural-Setup-Windows.exe -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART","/LOG=setup.log" -Wait -PassThru
+          $p = Start-Process $setup -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART","/LOG=setup.log" -Wait -PassThru
           if ($p.ExitCode -ne 0) { Get-Content setup.log | Select-Object -Last 30; throw "setup failed ($($p.ExitCode))" }
           if (-not (Test-Path $bin)) { throw "not installed: $bin" }
           if (Test-Path "$vst\Contents\stale") { throw "the old version was not replaced" }
@@ -171,7 +198,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Kural-Setup-Windows
-          path: installer/Kural-Setup-Windows.exe
+          path: installer/Kural-v*-Setup-Windows.exe
           if-no-files-found: error
           retention-days: 90
 
@@ -180,15 +207,15 @@ jobs:
         with:
           name: release-windows
           path: |
-            Kural-VST3-Windows.zip
-            installer/Kural-Setup-Windows.exe
+            Kural-v*-VST3-Windows.zip
+            installer/Kural-v*-Setup-Windows.exe
           if-no-files-found: error
           retention-days: 7
 
   # Publishes an immutable GitHub release vX.Y.Z from any branch, when asked to by one of:
   #   a pushed tag (git tag v1.0.1 && git push origin v1.0.1), Run workflow with release = 1.0.1,
   #   or .github/r4n/release.json {"version": "1.0.1"} committed on the branch (published once).
-  # The version must equal project(Kural VERSION ...). Ordinary branch pushes still build and test, but publish nothing.
+  # The version must equal the VERSION file. Ordinary branch pushes still build and test, but publish nothing.
   # The release carries r4n-manifest.json, which the R4N Launcher uses to install, verify and repair this build.
   publish:
     needs: [dsp-tests, windows-vst3]
@@ -224,9 +251,9 @@ jobs:
           FAMILY: inno
           UNINSTALL_KEY: "{5E2B9C71-4F0A-4D8E-9B3C-71A6D2E84F19}_is1"
           BUNDLE_NAME: Kural.vst3
-          SETUP: build-out/installer/Kural-Setup-Windows.exe
-          ZIP: build-out/Kural-VST3-Windows.zip
           ARTWORK: build-out/kural-editor-1x.png
-          VERSION_FILE: CMakeLists.txt
-          VERSION_REGEX: 'project\(Kural VERSION ([0-9][0-9A-Za-z.-]*)'
-        run: bash .github/r4n/publish.sh
+          VERSION_FILE: VERSION
+          VERSION_REGEX: '^([0-9][0-9A-Za-z.-]*)'
+        run: |
+          export SETUP=$(ls build-out/installer/Kural-v*-Setup-Windows.exe) ZIP=$(ls build-out/Kural-v*-VST3-Windows.zip)
+          bash .github/r4n/publish.sh
